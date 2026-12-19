@@ -1,124 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ferro</title>
-    <meta name="description" content="Terms of Service for Ferro account-based outbound lead generation services.">
-    <link rel="icon" type="image/png" href="/favicon.png">
-
-    <!-- Google Fonts: DM Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-                    }
-                },
-            },
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service · Ferro</title>
+<meta name="description" content="The terms that apply to ferrohq.com and, alongside each signed agreement, to Ferro's services.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ferrohq.com/terms/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161512;--ink-2:#3d3a34;--muted:#6b675f;--line:#e7e4dd;--paper:#fbfaf7;--card:#fff;--accent:#ff4d12;
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:16px}
+.top{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-weight:700;font-size:24px;letter-spacing:-.05em;text-decoration:none;display:flex;align-items:center;gap:7px}
+.wordmark i{display:block;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:translateY(5px)}
+.back{font-size:15px;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid rgba(22,21,18,.16)}
+.back:hover{border-color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px;margin:0 0 16px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
+h1{margin:0 0 12px;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.03em}
+.updated{margin:0 0 32px;color:var(--muted);font-size:15px}
+.summary{margin:0 0 40px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.summary h2{margin:0 0 8px;font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.summary ul{margin:0;padding-left:20px}
+.summary li{margin:4px 0}
+.toc{margin:0 0 48px;padding:0;list-style:none;columns:2;column-gap:24px;font-size:15px}
+@media (max-width:560px){.toc{columns:1}}
+.toc li{margin:0 0 8px;break-inside:avoid}
+.toc a{color:var(--ink-2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+section{padding-top:32px;border-top:1px solid var(--line);margin-top:32px}
+section h2{margin:0 0 12px;font-size:24px;line-height:1.25;letter-spacing:-.02em}
+section h2 span{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:500;margin-right:10px;letter-spacing:0}
+section p,section li{color:var(--ink-2)}
+section ul{padding-left:20px}
+section li{margin:6px 0}
+strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tw table{margin:0}
+.tw tr:last-child td{border-bottom:0}
+footer{border-top:1px solid var(--line)}
+footer .in{max-width:760px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
 </head>
-<body class="bg-[#fafafa] text-black font-sans antialiased min-h-screen flex flex-col justify-between">
-
-    <!-- Header -->
-    <header class="py-8 px-6 lg:px-12 border-b border-black/5 bg-white">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2">
-                <img src="/ferro-logo-transparent.svg" alt="Ferro" class="h-12 md:h-14 w-auto">
-            </a>
-            <a href="/" class="text-xs uppercase tracking-widest font-bold text-gray-500 hover:text-black transition-colors">
-                &larr; Back to Home
-            </a>
-        </div>
-    </header>
-
-    <!-- Content -->
-    <main class="max-w-4xl mx-auto px-6 lg:px-12 py-16 flex-grow w-full">
-        <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-sm">
-            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Terms of Service</h1>
-            <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-10">Last updated: August 7, 2025</p>
-
-            <div class="space-y-8 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">1. Agreement & Who We Are</h2>
-                    <p>By accessing or using ferrohq.com, or by engaging Ferro for services, you agree to be bound by these Terms of Service. Ferro is a B2B sales-development company. We build target prospect lists, run outbound outreach campaigns, and book qualified meetings for our clients. Ferro is operated as a sole proprietorship by Samarth Sharma, based in New Delhi, India.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">2. Our Services</h2>
-                    <p>Ferro provides account-based outbound lead generation services, including identifying target accounts, drafting custom outreach copy, and managing sending infrastructure to secure sales meetings. Every formal engagement is governed by a separate, customized written agreement. These Terms of Service apply to your general use of our website and act as a baseline supplement to any signed agreements.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">3. Eligibility & Client Responsibilities</h2>
-                    <p>You must be at least 18 years old and represent a valid business entity to use our services. You agree to provide accurate information regarding your business, product, and Ideal Customer Profile (ICP). Your product or service must be lawful. You will not ask or require Ferro to send false, deceptive, or misleading claims on your behalf. You remain solely responsible for your own product, service fulfillment, and successfully closing any deals generated from meetings we book.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">4. No Guarantee of Results</h2>
-                    <p>Outbound outreach outcomes inherently vary based on market conditions, product-market fit, and industry trends. Except as expressly and specifically stated in a signed written agreement, Ferro does not guarantee closed deals, specific revenue targets, or a specific minimum number of booked meetings.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">5. Fees & Payment</h2>
-                    <p>Fees are determined and scheduled according to your signed agreement. Unless otherwise specified, all invoices are strictly payable within 15 days of receipt. The client is responsible for bearing any applicable local taxes. Late payments may result in an immediate pause of campaign work until the balance is resolved.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">6. Intellectual Property</h2>
-                    <p>You retain full ownership of your own brand, trademarks, internal data, and the final prospect and meeting data delivered to you for your use. Ferro retains full and exclusive ownership of all proprietary methods, research frameworks, sequence structures, copywriting templates, and website content. Engaging our services does not transfer ownership of Ferro's internal systems or frameworks to the client.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">7. Confidentiality</h2>
-                    <p>Both parties agree to maintain strict mutual confidentiality. Neither party will disclose proprietary strategies, internal metrics, or non-public business information shared during the course of an engagement without prior written consent, except as required by law.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">8. Independent Contractor</h2>
-                    <p>Ferro operates solely as an independent contractor. Nothing in these Terms or any subsequent agreement creates an employer-employee relationship, partnership, joint venture, or agency relationship between Ferro and the client.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">9. Limitation of Liability</h2>
-                    <p>To the maximum extent permitted by applicable law, Ferro's total aggregate liability for any claims arising out of or related to our services is strictly limited to the total fees paid by the client in the three (3) months immediately preceding the claim. Ferro is not liable for any indirect, incidental, or consequential losses, including but not limited to lost profits, lost data, or lost deals.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">10. Compliance With Law</h2>
-                    <p>Both parties agree to comply with all applicable laws related to their operations. This includes strict adherence to anti-spam legislation, such as the CAN-SPAM Act, regarding all commercial communications.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">11. Term & Termination</h2>
-                    <p>The term of our services and conditions for termination are dictated by your signed agreement. Upon termination, any clauses regarding limitation of liability, intellectual property, and confidentiality shall survive indefinitely.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">12. Governing Law</h2>
-                    <p>These Terms shall be governed by and construed in accordance with the laws of India. Any disputes arising from these Terms or our services shall be subject to the exclusive jurisdiction of the courts located in New Delhi, India.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">13. Changes & Contact</h2>
-                    <p>We reserve the right to update these Terms at any time. For any questions, legal notices, or inquiries regarding these Terms, please contact us directly at <a href="mailto:hello@ferrohq.com" class="text-black font-bold underline">hello@ferrohq.com</a>.</p>
-                </section>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-6 px-6 lg:px-12 border-t border-black/5 bg-white text-center text-xs text-gray-400 font-medium">
-        &copy; 2025 Ferro. All rights reserved.
-    </footer>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a href="/" class="wordmark" aria-label="Ferro home">ferro<i aria-hidden="true"></i></a>
+  <a href="/" class="back">← Back to home</a>
+</div></header>
+<main id="main">
+<p class="eyebrow">Legal</p>
+<h1>Terms of Service</h1>
+<p class="updated">Last updated: 19 December 2026</p>
+<div class="summary"><h2>In short</h2><ul>
+<li>These terms cover use of this website and set a baseline for our services.</li>
+<li>Each client engagement also has its own signed agreement, which takes priority.</li>
+<li>We write the emails and you send them. We don't promise replies, meetings or revenue.</li>
+<li>Indian law applies, and disputes go to the courts in New Delhi.</li>
+</ul></div>
+<ol class="toc" aria-label="Contents">
+<li><a href="#agreement">1. Agreement and who we are</a></li>
+<li><a href="#services">2. Our services</a></li>
+<li><a href="#website">3. Using this website</a></li>
+<li><a href="#clients">4. Eligibility and client responsibilities</a></li>
+<li><a href="#results">5. Results</a></li>
+<li><a href="#fees">6. Fees and payment</a></li>
+<li><a href="#data">7. Personal data and compliance</a></li>
+<li><a href="#ip">8. Intellectual property</a></li>
+<li><a href="#confidential">9. Confidentiality</a></li>
+<li><a href="#contractor">10. Independent contractor</a></li>
+<li><a href="#liability">11. Limitation of liability</a></li>
+<li><a href="#termination">12. Term and termination</a></li>
+<li><a href="#law">13. Governing law</a></li>
+<li><a href="#changes">14. Changes and contact</a></li>
+</ol>
+<section id="agreement"><h2><span>01</span>Agreement and who we are</h2>
+<p>These Terms of Service apply when you use ferrohq.com or engage Ferro for services. Ferro is a cold email copywriting business run as a sole proprietorship by Samarth Sharma in New Delhi, India. By using the site or our services, you agree to these terms.</p>
+</section>
+<section id="services"><h2><span>02</span>Our services</h2>
+<p>Ferro writes cold email copy for businesses: rewriting outreach emails a client already uses, writing new email sequences, and the research into the client's work and market that this needs. Clients send the emails themselves, from their own accounts and tools, unless a signed agreement says otherwise.</p>
+<p>Every engagement is governed by a separate signed agreement. If that agreement and these terms conflict, the signed agreement wins.</p>
+</section>
+<section id="website"><h2><span>03</span>Using this website</h2>
+<p>You may use the site to learn about Ferro and contact us. Please don't misuse it: no attempts to break, overload or gain unauthorised access to it, and no copying of its content for commercial use without our permission.</p>
+<p>The site's content is general information, not professional advice. We keep it accurate, but provide it "as is", without guarantees.</p>
+<p>Booking a call opens Calendly, a third-party service with its own terms and privacy policy. We aren't responsible for third-party sites or services we link to.</p>
+</section>
+<section id="clients"><h2><span>04</span>Eligibility and client responsibilities</h2>
+<p>Our services are for businesses only. You must be at least 18 and authorised to act for your business.</p>
+<p>As a client, you agree to:</p>
+<ul>
+<li>give us accurate information about your business, product and ideal customer profile;</li>
+<li>offer a lawful product or service;</li>
+<li>never ask us to make false, misleading or deceptive claims on your behalf;</li>
+<li>send the emails yourself in line with the laws that apply, and handle any replies, meetings and deals that come from them.</li>
+</ul>
+</section>
+<section id="results"><h2><span>05</span>Results</h2>
+<p>Cold email results depend on many things outside our control, including your list, how you send, your market, timing and how you follow up. Unless your signed agreement expressly says otherwise, we do not guarantee replies, meetings, closed deals or revenue. What we deliver, and how many revisions are included, is set out in your signed agreement.</p>
+</section>
+<section id="fees"><h2><span>06</span>Fees and payment</h2>
+<p>Fees, currency and payment schedule are set in your signed agreement. Unless it says otherwise, invoices are due within 15 days. You're responsible for any taxes that apply in your country. If an invoice is overdue, we may pause work until it is paid.</p>
+</section>
+<section id="data"><h2><span>07</span>Personal data and compliance</h2>
+<p>Both parties will follow the laws that apply to their work, including anti-spam and data protection laws such as the US CAN-SPAM Act, the UK GDPR and Privacy and Electronic Communications Regulations, the EU GDPR and India's Digital Personal Data Protection Act, where relevant.</p>
+<p>You decide who receives the emails we write, and you send them, so you're responsible for making sure your list, your sending and your offer are lawful in the markets you choose. If you share prospect details with us so we can tailor the copy, we use them only for that work. Where the law requires a data processing agreement between us, we'll sign one; ask for it at any time.</p>
+<p>How we handle personal data is described in our <a href="/privacy/">Privacy Policy</a>.</p>
+</section>
+<section id="ip"><h2><span>08</span>Intellectual property</h2>
+<p>Once you've paid in full, the email copy we write for you is yours to use and change. You keep ownership of your brand, your internal data and any prospect data you share with us. We keep ownership of our own methods, research frameworks, sequence structures, templates and website content. Working with us doesn't transfer ownership of our internal systems to you.</p>
+</section>
+<section id="confidential"><h2><span>09</span>Confidentiality</h2>
+<p>Each party will keep the other's non-public business information confidential and use it only for the engagement, unless the other party agrees in writing or the law requires disclosure.</p>
+</section>
+<section id="contractor"><h2><span>10</span>Independent contractor</h2>
+<p>Ferro works as an independent contractor. Nothing in these terms or any agreement creates employment, partnership, joint venture or agency between us.</p>
+</section>
+<section id="liability"><h2><span>11</span>Limitation of liability</h2>
+<p>To the extent the law allows, our total liability for any claim connected with our services is limited to the fees you paid us in the three months before the claim. We're not liable for indirect or consequential losses, such as lost profits, lost data or lost deals. Nothing in these terms limits liability that the law does not allow us to limit.</p>
+</section>
+<section id="termination"><h2><span>12</span>Term and termination</h2>
+<p>How long an engagement lasts, and how either party can end it, is set in your signed agreement. The sections on intellectual property, confidentiality and limitation of liability continue to apply after it ends.</p>
+</section>
+<section id="law"><h2><span>13</span>Governing law</h2>
+<p>These terms are governed by the laws of India. Any dispute about them or our services is subject to the exclusive jurisdiction of the courts in New Delhi, India.</p>
+</section>
+<section id="changes"><h2><span>14</span>Changes and contact</h2>
+<p>We may update these terms. The date at the top shows when they last changed. Changes don't affect a signed agreement unless both parties agree. Questions or legal notices: <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a>.</p>
+</section>
+</main>
+<footer><div class="in">
+  <span>&copy; <span id="yr">2026</span> Ferro (Samarth Sharma), sole proprietorship, New Delhi, India.</span>
+  <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a></span>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>

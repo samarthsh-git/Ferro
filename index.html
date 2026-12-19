@@ -1,721 +1,974 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ferro</title>
-    <meta name="description" content="Ferro runs research-driven, 1-on-1 outbound campaigns that put security and compliance decision-makers directly on your calendar.">
-    <link rel="icon" type="image/png" href="/favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferro · Outbound copy for video production studios</title>
+<meta name="description" content="Ferro writes outbound for video production studios: ready-to-send cold email sequences built around your films, your best clients and the work you want more of.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferrohq.com/">
+<meta property="og:title" content="Ferro · Outbound copy for video production studios">
+<meta property="og:description" content="We write outbound for video production studios. Send us the cold email you use today and we'll rewrite it for free.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ferrohq.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   Tokens. One accent, warm neutrals, 8px spacing.
+   ───────────────────────────────────────────── */
+:root{
+  --ink:#161512;
+  --ink-2:#3d3a34;
+  --muted:#6b675f;          /* 5.6:1 on --paper */
+  --line:#e7e4dd;
+  --paper:#fbfaf7;
+  --card:#ffffff;
+  --accent:#ff4d12;
+  --accent-ink:#c2360a;     /* accent dark enough for small text */
+  --night:#161512;
+  --night-muted:#a9a49a;
 
-    <!-- Google Fonts: DM Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+  --r-pill:999px; --r-card:20px;
 
-    <!-- Calendly link widget begin -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <!-- Calendly link widget end -->
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --maxw:1120px;
+}
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ferro: {
-                            dark: '#161512',
-                            orange: '#ff4d12',
-                            light: '#fdfdfd',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    letterSpacing: {
-                        'tightest': '-0.06em',
-                        'hero': '-0.04em',
-                    },
-                },
-            },
-        }
-    </script>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:104px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--s3)}
+@media (min-width:900px){.wrap{padding:0 var(--s5)}}
 
-    <style>
-        /* ── Core Resets & Scroll ── */
-        html {
-            font-family: 'DM Sans', system-ui, sans-serif;
-            background-color: #fdfdfd;
-            scroll-behavior: smooth;
-            scroll-snap-type: y mandatory;
-        }
-        section, footer {
-            scroll-snap-align: start;
-        }
-        body {
-            margin: 0;
-            overflow-x: hidden;
-            background-color: #fdfdfd;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        html.menu-open,
-        html.menu-open body {
-            overflow: hidden;
-            touch-action: none;
-        }
-        ::selection {
-            background-color: #000;
-            color: #fff;
-        }
-        *:focus-visible {
-            outline: 2px solid #ff4d12;
-            outline-offset: 4px;
-        }
+.skip{position:absolute;left:var(--s2);top:-60px;z-index:100;background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;transition:top .2s}
+.skip:focus{top:var(--s2)}
 
-        /* ── Premium Noise Texture Overlay ── */
-        .noise-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 var(--s3)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
 
-        /* ── Sitewide Cursor Glow ── */
-        .glow-wrap {
-            position: fixed; inset: 0; pointer-events: none; z-index: 9998;
-            mix-blend-mode: multiply;
-        }
-        .glow-bg {
-            position: absolute; inset: 0;
-            background: radial-gradient(600px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,77,18,0.12), transparent 65%);
-            will-change: background;
-        }
+/* ─────────────────────────────────────────────
+   Nav: floating pill, gliding section indicator
+   ───────────────────────────────────────────── */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
+  width:calc(100% - 32px);max-width:var(--maxw);height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  padding:0 8px 0 24px;border-radius:var(--r-pill);
+  background:rgba(251,250,247,.82);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
+  border:1px solid rgba(22,21,18,.07);
+  transition:box-shadow .3s var(--ease-out),background .3s;
+}
+.nav.scrolled{box-shadow:0 1px 2px rgba(22,21,18,.04),0 8px 24px -8px rgba(22,21,18,.12)}
+.wordmark{font-weight:700;font-size:26px;letter-spacing:-.05em;text-decoration:none;line-height:1;display:flex;align-items:center;gap:8px;transform-origin:50% 100%;will-change:transform}
+.wordmark i{display:block;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:translateY(5px)}
 
-        /* ── Hero Grid (Hero Only) ── */
-        .grid-wrap {
-            position: fixed; inset: 0; pointer-events: none; z-index: -1;
-            mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 52%, transparent 96%);
-            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 52%, transparent 96%);
-        }
-        .grid-bg {
-            position: absolute; inset: -100px;
-            background-image: linear-gradient(to right, rgba(22,21,18,.075) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(22,21,18,.075) 1px, transparent 1px);
-            background-size: 56px 56px;
-            will-change: transform;
-        }
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:none;align-items:center;padding:4px;
+  border-radius:var(--r-pill);background:rgba(22,21,18,.04)}
+@media (min-width:1000px){.tabs{display:flex}}
+.tabs a{position:relative;z-index:1;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);
+  padding:8px 18px;border-radius:var(--r-pill);transition:color .25s}
+.tabs a[aria-current="true"]{color:var(--ink)}
+.tabs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:var(--r-pill);background:var(--card);
+  box-shadow:0 1px 2px rgba(22,21,18,.08),0 2px 8px -2px rgba(22,21,18,.08);opacity:0;
+  transition:transform .45s var(--ease-spring),width .45s var(--ease-spring),opacity .25s}
 
-        /* ── Elegant Animated Underline ── */
-        .hover-underline {
-            position: relative;
-            display: inline-block;
-        }
-        .hover-underline::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            transform: scaleX(0);
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: currentColor;
-            transform-origin: bottom right;
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .hover-underline:hover::after {
-            transform: scaleX(1);
-            transform-origin: bottom left;
-        }
+.nav-right{display:flex;align-items:center;gap:8px}
 
-        /* ── Premium Button Sweep Animation ── */
-        .btn-sweep {
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            border: 1px solid var(--sweep-border, #000);
-        }
-        .btn-sweep::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--sweep-bg, #fff);
-            z-index: -1;
-            transform: scaleX(0);
-            transform-origin: 100% 50%;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .btn-sweep:hover {
-            color: var(--sweep-text, #000) !important;
-        }
-        .btn-sweep:hover::before {
-            transform: scaleX(1);
-            transform-origin: 0% 50%;
-        }
+/* ─────────────────────────────────────────────
+   Buttons: magnetic, press, button → progress
+   ───────────────────────────────────────────── */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:48px;padding:0 24px;border-radius:var(--r-pill);font:600 15px/1 var(--font);text-decoration:none;
+  cursor:pointer;border:1px solid transparent;white-space:nowrap;overflow:hidden;
+  transition:transform .35s var(--ease-out),background .2s,color .2s,border-color .2s,width .45s var(--ease-out),box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2a2823}
+.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(22,21,18,.16)}
+.mailpick{position:absolute;z-index:60;min-width:240px;padding:6px;background:#fff;border:1px solid rgba(22,21,18,.12);border-radius:16px;
+  box-shadow:0 18px 40px -12px rgba(22,21,18,.25);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease-out);pointer-events:none}
+.mailpick.open{opacity:1;transform:none;pointer-events:auto}
+.mailpick p{margin:6px 12px 8px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(22,21,18,.5)}
+.mailpick a,.mailpick button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;border-radius:10px;font:500 15px/1.2 inherit;color:var(--ink);cursor:pointer;text-decoration:none}
+.mailpick a:hover,.mailpick button:hover,.mailpick a:focus-visible,.mailpick button:focus-visible{background:rgba(22,21,18,.06);outline:none}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{height:48px;padding:0 20px;font-size:14px}
+.btn-lg{height:60px;padding:0 32px;font-size:17px}
+.btn .arrow{transition:transform .3s var(--ease-out)}
+.btn:hover .arrow{transform:translateX(3px)}
+.magnetic{will-change:transform}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#f1eee8}
 
-        .btn-outline {
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-        }
-        .btn-outline:hover {
-            background-color: #000;
-            color: #fff;
-            transform: scale(1.02);
-        }
-        .btn-outline:active {
-            transform: scale(0.98);
-        }
+/* progress state */
+.btn .label{display:inline-flex;align-items:center;gap:10px;transition:opacity .2s,transform .3s var(--ease-out)}
+.btn .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);border-radius:3px}
+.btn .spin{position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;
+  border:2px solid currentColor;border-right-color:transparent;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease-out)}
+.btn.loading{pointer-events:none}
+.btn.loading .label{opacity:0;transform:translateY(-6px)}
+.btn.loading .spin{opacity:1;transform:scale(1);animation:spin .7s linear infinite}
+.btn.loading .bar{width:90%;transition:width 2.4s cubic-bezier(.1,.7,.2,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-        /* ── Scroll Reveal Animations ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+/* hamburger */
+.burger{position:relative;width:48px;height:48px;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.burger span{position:absolute;left:14px;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease-out)}
+.burger span:first-child{top:19px}
+.burger span:last-child{top:27px}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (min-width:1000px){.burger{display:none}}
+@media (max-width:999px){.nav .btn-sm{display:none}}
 
-        /* ── Process Nodes ── */
-        .process-node {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 2px solid #d1d5db;
-            background: white;
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .process-node.active {
-            border-color: #000;
-            background-color: #000;
-            transform: scale(1.35);
-            box-shadow: 0 0 0 4px rgba(0,0,0,0.1);
-        }
+/* origin-aware mobile menu: grows out of the button that opened it */
+.menu{position:fixed;z-index:49;top:88px;right:16px;width:min(320px,calc(100% - 32px));
+  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;
+  box-shadow:0 24px 48px -16px rgba(22,21,18,.25);
+  transform-origin:var(--ox,100%) var(--oy,0%);transform:scale(.6);opacity:0;visibility:hidden;
+  transition:transform .4s var(--ease-spring),opacity .2s,visibility 0s .4s}
+.menu.open{transform:scale(1);opacity:1;visibility:visible;transition:transform .45s var(--ease-spring),opacity .2s,visibility 0s}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;
+  text-decoration:none;font-size:18px;font-weight:600}
+.menu a:hover{background:var(--paper)}
+.menu .btn{width:100%;margin-top:8px}
+.scrim{position:fixed;inset:0;z-index:48;background:rgba(22,21,18,.12);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .3s}
 
-        /* ── Mobile Menu ── */
-        .mobile-menu {
-            transform: translateY(-16px);
-            opacity: 0;
-            pointer-events: none;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .mobile-menu.open {
-            transform: translateY(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
+/* ─────────────────────────────────────────────
+   Hand-drawn marks (drawn in pixel space by JS)
+   ───────────────────────────────────────────── */
+.mark{position:relative;display:inline-block;white-space:nowrap;color:var(--accent)}
+.mark > svg{position:absolute;pointer-events:none;overflow:visible;left:0;top:0}
+.mark path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* outline fill + one underline: both run on the same 1.3s curve */
+/* outer outline only: a thick stroke sits behind, and a paper-coloured copy of the word covers its inner half,
+   so the crossbars of e, f and t don't show inside the letters */
+.mark[data-mark="fill"]{color:transparent;-webkit-text-stroke:.05em var(--accent)}
+.mark[data-mark="fill"]::after{content:attr(data-text);position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;
+  color:transparent;-webkit-text-stroke:0;
+  background:linear-gradient(var(--accent),var(--accent)) left/0% 100% no-repeat,linear-gradient(var(--paper),var(--paper));
+  -webkit-background-clip:text;background-clip:text}
+.mark[data-mark="fill"] path{stroke:var(--accent)}
+.mark[data-mark="fill"]{letter-spacing:.012em}
+.mark[data-mark="fill"].drawn::after{animation:markFill var(--dur,1.8s) cubic-bezier(.65,0,.35,1) var(--delay,.15s) both}
+@keyframes markFill{from{background-size:0% 100%,100% 100%}99%{background-size:100% 100%,100% 100%}to{background-size:100% 100%,0% 0%}}
+.no-js .mark[data-mark="fill"]::after{background:var(--accent);-webkit-background-clip:text;background-clip:text}
+@media (prefers-reduced-motion:reduce){.mark[data-mark="fill"].drawn::after{animation:none;background-size:100% 100%,0% 0%}}
 
-        /* ── Sketch SVG Containers ── */
-        .sketch-container {
-            position: relative;
-            display: inline-block;
-            white-space: nowrap;
-        }
+/* ─────────────────────────────────────────────
+   Hero
+   ───────────────────────────────────────────── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:144px 0 var(--s7)}
 
-        /* Hide all sketch paths by default to prevent flash-of-unstyled-stroke */
-        .sketch-trigger svg {
-            visibility: hidden;
-        }
-        .sketch-trigger.ready svg {
-            visibility: visible;
-        }
-    </style>
+.hero .wrap{text-align:center}
+.hero h1{margin:0 auto var(--s3);max-width:15ch;font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  font-size:clamp(44px,8.4vw,104px)}
+.hero h1 .mark{margin:0}
+.nw{white-space:nowrap}
+.tagline{margin:0 auto var(--s2);font-size:clamp(19px,2.1vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.3;max-width:34ch}
+.lede{margin:0 auto var(--s5);max-width:40ch;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--muted);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta-row .btn{min-width:200px}
+@media (max-width:520px){.cta-row .btn{width:100%}}
+.hero-foot{margin-top:var(--s6);display:flex;justify-content:center;gap:12px var(--s4);flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero-foot span{display:inline-flex;align-items:center;gap:8px}
+.hero-foot span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+
+/* ─────────────────────────────────────────────
+   About
+   ───────────────────────────────────────────── */
+section{position:relative}
+.about{padding:var(--s7) 0 var(--s8)}
+.about h2{margin:0;max-width:22ch;font-size:clamp(32px,4.6vw,60px);line-height:1.22;letter-spacing:-.028em;font-weight:700}
+.about h2 .mark{color:inherit}
+.about h2 .mark svg{color:var(--accent)}
+.nots{margin-top:var(--s6);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s2)}
+.not{display:flex;align-items:center;gap:14px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r-card);
+  font-weight:600;font-size:18px;background:var(--paper)}
+.not svg{flex:none;color:var(--accent)}
+.services{padding:var(--s8) 0}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
+.svc article{padding:32px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.svc article:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(22,21,18,.35)}
+.svc h3{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em;font-weight:700}
+.svc p{margin:0;color:var(--muted);font-size:18px}
+.svc span{margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:var(--accent-ink)}
+.nums{margin-top:var(--s7);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);overflow:hidden}
+.nums div{padding:28px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.nums b{display:block;font-size:clamp(40px,4.6vw,60px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.nums span{display:block;margin-top:10px;color:var(--muted);font-size:16px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3);margin-top:var(--s6)}
+.why article{padding:32px;border-radius:var(--r-card);background:#1d1c18;border:1px solid rgba(255,255,255,.08)}
+.why h3{margin:0 0 14px;font-size:clamp(22px,2.2vw,27px);line-height:1.2;letter-spacing:-.02em;font-weight:700;color:#fff}
+.why p{margin:0;color:#d9d5cc;font-size:17px}
+.commit .lead{margin:0;max-width:52ch;color:#d9d5cc;font-size:clamp(18px,1.8vw,21px)}
+.addon{margin-top:var(--s3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:32px;border-radius:var(--r-card);background:var(--night);color:#fff}
+.addon h3{margin:0 0 8px;font-size:clamp(22px,2.2vw,27px);letter-spacing:-.02em}
+.addon p{margin:0;color:#d9d5cc;max-width:52ch}
+.addon .btn-dark{background:#fff;color:var(--ink)}
+.addon .btn-dark:hover{background:#f1eee8}
+@media (max-width:520px){.addon .btn{width:100%}}
+.icp-cards{margin-top:var(--s6)}
+/* camera viewfinder: four corners that frame the page, then glide to each section's keyword */
+.vf{position:fixed;inset:0;z-index:40;pointer-events:none;--c:rgba(22,21,18,.78);--bw:3px;opacity:0;transition:opacity .7s var(--ease-out)}
+.vf.on{opacity:1}
+.vf i{position:absolute;left:0;top:0;width:var(--arm,48px);height:var(--arm,48px);border:0 solid var(--c);
+  transition:border-color .45s;will-change:transform}
+.vf i:nth-child(1){border-top-width:var(--bw);border-left-width:var(--bw)}
+.vf i:nth-child(2){border-top-width:var(--bw);border-right-width:var(--bw)}
+.vf i:nth-child(3){border-bottom-width:var(--bw);border-left-width:var(--bw)}
+.vf i:nth-child(4){border-bottom-width:var(--bw);border-right-width:var(--bw)}
+.vf.focus{--c:var(--accent);--bw:2.5px}
+.vf .lbl{position:absolute;left:0;top:0;font:500 13px/1 var(--mono);letter-spacing:.08em;color:rgba(22,21,18,.8);opacity:0;transition:opacity .5s;display:flex;align-items:center;gap:8px;will-change:transform}
+.vf.live .lbl{opacity:1}
+.vf.focus .lbl{opacity:0}
+.vf .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:recBlink 1.2s steps(2) infinite}
+@keyframes recBlink{50%{opacity:0}}
+@media (max-width:600px){.vf .lbl{display:none}.vf{--bw:2.5px}}
+@media (prefers-reduced-motion:reduce){.vf .rec::before{animation:none}}
+/* cursor glow, ported from the original ferrohq.com */
+.glow{position:fixed;left:0;top:0;width:1200px;height:1200px;margin:-600px 0 0 -600px;z-index:9998;pointer-events:none;
+  border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,18,.12),transparent 65%);mix-blend-mode:multiply;
+  opacity:0;transition:opacity .6s;will-change:transform}
+.glow.on{opacity:1}
+.icp{margin-top:var(--s6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s2)}
+.icp div{padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper)}
+.icp dt{font-size:14px;font-weight:600;color:var(--accent-ink);margin:0 0 8px}
+.icp dd{margin:0;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.about .sub{margin:var(--s4) 0 0;max-width:60ch;color:var(--muted);font-size:clamp(17px,1.6vw,19px)}
+
+/* ─────────────────────────────────────────────
+   Process
+   ───────────────────────────────────────────── */
+.process{padding:var(--s8) 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s3);margin-bottom:var(--s6)}
+.sec-head h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.1;letter-spacing:-.028em;font-weight:700;max-width:16ch}
+.sec-head p{margin:0;max-width:36ch;color:var(--muted)}
+.steps{position:relative;display:grid;gap:var(--s3)}
+@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.rail{position:absolute;left:28px;top:28px;bottom:28px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+@media (min-width:900px){.rail{left:28px;right:28px;top:27px;bottom:auto;height:2px;width:auto}.rail i{transform-origin:left;transform:scaleX(0)}}
+.step{position:relative;padding:0 0 0 80px}
+@media (min-width:900px){.step{padding:80px 8px 0 0}}
+.node{position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--paper);
+  border:2px solid var(--line);display:grid;place-items:center;font:500 11px/1 var(--mono);color:var(--muted);
+  transition:border-color .4s,background .4s,color .4s,transform .5s var(--ease-spring)}
+@media (min-width:900px){.node{left:16px;top:15px}}
+.step.on .node{border-color:var(--ink);background:var(--ink);color:#fff;transform:scale(1.15)}
+.step h3{margin:0 0 var(--s2);font-size:clamp(22px,2.2vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.step p{margin:0 0 12px;color:var(--muted)}
+.step ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.step li{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--ink-2);background:var(--card)}
+
+/* ─────────────────────────────────────────────
+   Commitment (dark)
+   ───────────────────────────────────────────── */
+.commit{background:var(--night);color:#fff;padding:var(--s8) 0}
+.commit .eyebrow{color:var(--night-muted)}
+.commit h2{margin:0 0 var(--s4);font-size:clamp(36px,5vw,64px);letter-spacing:-.03em;line-height:1.05;font-weight:700}
+.commit-grid{display:grid;gap:var(--s5)}
+@media (min-width:900px){.commit-grid{grid-template-columns:1.1fr 1fr;align-items:end}}
+.commit p.big{margin:0;font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#d9d5cc;max-width:46ch}
+.terms{display:grid;gap:1px;background:rgba(255,255,255,.1);border-radius:var(--r-card);overflow:hidden}
+.terms div{background:#1d1c18;padding:20px 24px;display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.terms dt{color:var(--night-muted);font-size:15px}
+.terms dd{margin:0;font-weight:600;text-align:right}
+
+/* ─────────────────────────────────────────────
+   Let's talk
+   ───────────────────────────────────────────── */
+.talk{padding:var(--s8) 0}
+.talk-card{display:grid;gap:var(--s5);align-items:center}
+@media (min-width:900px){.talk-card{grid-template-columns:1.2fr 1fr}}
+.talk h2{margin:0 0 var(--s3);font-size:clamp(44px,6.4vw,84px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.talk h2 .mark{margin:0}
+.talk p{margin:0;color:var(--muted);font-size:19px;max-width:44ch}
+.agenda{list-style:none;margin:0;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);display:grid;gap:4px}
+.agenda li{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line);font-weight:500}
+.agenda li:last-child{border-bottom:0}
+.agenda b{font:500 12px/1 var(--mono);color:var(--muted);min-width:44px}
+.talk .cta-row{justify-content:flex-start;margin-top:var(--s4)}
+.fine{margin-top:var(--s2) !important;font-size:14px !important;color:var(--muted)}
+
+/* ─────────────────────────────────────────────
+   Footer
+   ───────────────────────────────────────────── */
+footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
+.foot{display:grid;gap:var(--s5)}
+@media (min-width:800px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
+.foot h3{margin:0 0 12px;font-size:20px;letter-spacing:-.02em}
+.foot h4{margin:0 0 12px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.foot p{margin:0;color:var(--muted);max-width:34ch}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot a{text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease-out)}
+.foot a:hover{background-size:100% 1px}
+.giant{margin:var(--s6) 0 0;font-weight:700;letter-spacing:-.045em;line-height:.8;font-size:clamp(96px,26vw,360px);
+  text-align:center;color:var(--ink);user-select:none;transform-origin:50% 100%;will-change:transform}
+.giant span{color:var(--accent)}
+.legal{padding:var(--s3) 0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+/* ─────────────────────────────────────────────
+   Reveal
+   ───────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="vf" id="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="lbl rec">REC</span><span class="lbl tc" id="tc">00:00:00:00</span><span class="lbl meta">4K · 25FPS</span></div>
 
-<body class="text-black font-sans relative">
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark" aria-label="Ferro, back to top">ferro<i aria-hidden="true"></i></a>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <span class="pill" aria-hidden="true"></span>
+    <a href="#about">Who we serve</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#commitment">Why Ferro</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="btn btn-dark btn-sm magnetic js-book" data-book>
+      <span class="label">Book a call</span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
 
-    <!-- Premium Texture Overlay -->
-    <div class="noise-overlay"></div>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="false" aria-label="Menu">
+  <a href="#about">Who we serve <span aria-hidden="true">→</span></a>
+  <a href="#services">Services <span aria-hidden="true">→</span></a>
+  <a href="#process">Process <span aria-hidden="true">→</span></a>
+  <a href="#commitment">Why Ferro <span aria-hidden="true">→</span></a>
+  <button type="button" class="btn btn-dark btn-lg js-book" data-book>
+    <span class="label">Book a call</span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+  </button>
+</div>
 
-    <!-- Sitewide Cursor Glow -->
-    <div class="glow-wrap">
-        <div class="glow-bg" id="glowBg"></div>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" data-focus>referrals</span></span></h1>
+      <p class="tagline rv" style="transition-delay:.06s">Anyone can send a cold email. We write the one that gets opened.</p>
+      <p class="lede rv" style="transition-delay:.1s">We write outbound for video production studios. You get a ready-to-send sequence built around your films, your best clients and the work you want more of.</p>
+      <div class="cta-row rv" style="transition-delay:.16s">
+        <button type="button" class="btn btn-dark btn-lg magnetic" data-book>
+          <span class="label">Book a discovery call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+        </button>
+        <a href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" class="btn btn-ghost btn-lg" data-rewrite>Get a free rewrite</a>
+      </div>
+      <div class="hero-foot rv" style="transition-delay:.24s" aria-label="At a glance">
+        <span>Built only for video studios</span><span>Corporate &amp; brand video</span><span>Founder-led studios</span>
+      </div>
     </div>
+  </section>
 
-    <!-- Interactive Grid Background -->
-    <div class="grid-wrap" id="gridWrap">
-        <div class="grid-bg" id="gridBg"></div>
+  <!-- WHO WE SERVE -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <p class="eyebrow rv">Who we serve</p>
+      <h2 class="rv">Built for studios that sell to <span class="mark" data-mark="underline" data-focus>businesses</span>.</h2>
+      <p class="sub rv">Production studios that make corporate and brand films and want a steady flow of new prospects beyond referrals.</p>
+      <div class="svc icp-cards">
+        <article class="rv"><h3>Corporate video studios</h3><p>Brand films, company stories and internal comms for in-house teams.</p></article>
+        <article class="rv" style="transition-delay:.06s"><h3>Brand content studios</h3><p>Campaign films and social content for marketing departments.</p></article>
+        <article class="rv" style="transition-delay:.12s"><h3>Product and explainer studios</h3><p>Launch videos, demos and explainers for tech and product companies.</p></article>
+      </div>
     </div>
+  </section>
 
-    <div class="relative z-10 flex flex-col">
-
-        <!-- ════════════════════════════════════════════════════════════
-             FLOATING RIBBON NAVBAR
-        ════════════════════════════════════════════════════════════ -->
-        <nav class="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 w-[96%] max-w-7xl bg-white/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-100 rounded-full px-6 lg:px-8 h-16 md:h-[4.5rem] z-[9000] flex items-center transition-all duration-300" id="navbar">
-            <div class="flex items-center justify-between w-full relative">
-                <!-- Logo -->
-                <div class="flex-1 flex justify-start items-center relative">
-                    <a href="#" class="nav-link flex-shrink-0 block rounded-full focus-visible:outline-2 focus-visible:outline-ferro-orange">
-                        <img src="./ferro_logo-removebg-preview.png" alt="Ferro" class="h-16 md:h-24 w-auto drop-shadow-sm" id="nav-logo">
-                    </a>
-                </div>
-
-                <!-- Absolute Centered Links -->
-                <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-10">
-                    <a href="#about" class="nav-link hover-underline text-base font-extrabold text-black">About</a>
-                    <a href="#process" class="nav-link hover-underline text-base font-extrabold text-black">Process</a>
-                    <a href="#guarantee" class="nav-link hover-underline text-base font-extrabold text-black">Guarantee</a>
-                </div>
-
-                <!-- CTA -->
-                <div class="hidden md:flex flex-1 justify-end items-center">
-                    <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ferro-intro-call/30min'});return false;" class="nav-link bg-black text-white text-sm font-bold px-8 py-3.5 rounded-full transition-transform duration-300 ease-out hover:scale-[1.03]" id="nav-cta">
-                        Book a Call
-                    </a>
-                </div>
-
-                <!-- Mobile Hamburger -->
-                <div class="md:hidden flex justify-end items-center flex-1">
-                    <button id="menu-toggle" class="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-ferro-orange" aria-label="Toggle menu">
-                        <span class="block w-6 h-[2px] bg-black transition-all duration-300" id="bar-1"></span>
-                        <span class="block w-6 h-[2px] bg-black transition-all duration-300" id="bar-2"></span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Mobile Menu Backdrop -->
-        <div id="menu-backdrop" class="md:hidden fixed inset-0 bg-black/10 backdrop-blur-sm z-[8000] opacity-0 pointer-events-none transition-opacity duration-300"></div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="mobile-menu md:hidden fixed top-24 left-0 right-0 mx-auto w-[92%] max-w-sm bg-white/95 backdrop-blur-2xl border border-gray-100 shadow-xl rounded-3xl px-6 py-8 z-[8500]">
-            <div class="flex flex-col gap-6 items-center">
-                <a href="#about" class="mobile-link text-lg font-extrabold text-black hover-underline">About</a>
-                <a href="#process" class="mobile-link text-lg font-extrabold text-black hover-underline">Process</a>
-                <a href="#guarantee" class="mobile-link text-lg font-extrabold text-black hover-underline">Guarantee</a>
-                <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ferro-intro-call/30min'});return false;" class="mobile-link btn-sweep bg-black text-white text-base font-bold px-8 py-3.5 rounded-full text-center mt-2 w-full">Book a Call</a>
-            </div>
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow rv">Services</p>
+          <h2 class="rv">What we <span data-focus>write</span>.</h2>
         </div>
-
-        <!-- ════════════════════════════════════════════════════════════
-             HERO SECTION
-        ════════════════════════════════════════════════════════════ -->
-        <section id="hero" class="min-h-screen flex items-center justify-center px-6 lg:px-16 relative bg-transparent overflow-hidden pt-10">
-
-            <div class="max-w-5xl mx-auto text-center w-full relative z-10">
-                <h1 class="reveal text-[clamp(1.8rem,7.5vw,2.75rem)] sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-hero mb-8 md:mb-10 text-transparent bg-clip-text bg-gradient-to-b from-black to-gray-800">
-                    <span class="whitespace-nowrap">You need <span class="sketch-container text-ferro-orange sketch-trigger" style="--sd: 0.2s; padding: 0 0.15em;">pipeline<svg class="absolute pointer-events-none" style="top: -15%; left: -2%; width: 104%; height: 130%; stroke: currentColor; fill: none; overflow: visible;" viewBox="0 0 240 100" preserveAspectRatio="none"><path stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M122 9 C171 5 224 20 227 47 C230 75 183 94 121 94 C61 94 12 79 11 51 C10 24 59 9 118 8 C133 7.7 148 9 161 12"/></svg></span>.</span><br/>We build it.
-                </h1>
-                <p class="reveal text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium leading-[1.15] tracking-tight text-gray-500 mb-12 md:mb-14" style="transition-delay: 0.1s;">
-                    We put security and compliance decision-makers directly on your calendar — without burning your domain or your reputation.
-                </p>
-                <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 0.2s;">
-                    <a href="#process" class="btn-sweep px-8 py-3.5 rounded-full text-black text-sm font-bold bg-white/20 backdrop-blur-md w-full sm:w-[200px] text-center" style="--sweep-bg: #000; --sweep-text: #fff; --sweep-border: #000;">
-                        See The Process
-                    </a>
-                    <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ferro-intro-call/30min'});return false;" class="btn-sweep px-8 py-3.5 rounded-full bg-black text-white text-sm font-bold w-full sm:w-[200px] text-center">
-                        Book a Call
-                    </a>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ════════════════════════════════════════════════════════════
-             ABOUT / THE PROBLEM
-        ════════════════════════════════════════════════════════════ -->
-        <section id="about" class="min-h-[75vh] md:min-h-screen flex items-center px-6 lg:px-16 bg-white border-t border-gray-100 relative z-10 py-24 lg:py-32">
-            <div class="max-w-6xl mx-auto w-full">
-                <div class="max-w-4xl mx-auto text-center">
-                    <h2 class="reveal text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tightest mb-10 md:mb-14">
-                        We run <span class="sketch-container sketch-trigger" style="--sd: 0.1s;">research-driven<!-- Properly positioned underline sitting below the text baseline --><svg class="absolute pointer-events-none bottom-[-11px] md:bottom-[-8px]" style="left: 0; width: 100%; height: 24px; stroke: var(--ferro-orange, #ff4d12); fill: none;" viewBox="0 0 200 40" preserveAspectRatio="none"><path stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M 5 20 Q 100 8 195 24"/><path stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.6" d="M 15 28 Q 100 16 185 26"/></svg></span>, 1-on-1 outbound campaigns that get replies from the buyers who actually sign the contract.
-                    </h2>
-                    <div class="reveal flex flex-col sm:flex-row items-center justify-center sm:gap-10" style="transition-delay: 0.15s;">
-                        <p class="text-xl md:text-2xl text-gray-500 font-bold leading-relaxed">No automated spam.</p>
-                        <p class="text-xl md:text-2xl text-gray-500 font-bold leading-relaxed">No burnt domains.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ════════════════════════════════════════════════════════════
-             THE MECHANISM / PROCESS
-        ════════════════════════════════════════════════════════════ -->
-        <section id="process" class="min-h-screen flex items-center px-6 lg:px-16 border-t border-gray-100 bg-white relative z-10 py-24 lg:py-32">
-            <div class="max-w-6xl mx-auto w-full">
-
-                <div class="md:w-5/12 reveal">
-                    <div class="process-node mb-6" data-node="0"></div>
-                    <h3 class="text-xl md:text-3xl font-bold tracking-tight mb-4">Precision Targeting, Not Bulk Scraping.</h3>
-                    <p class="text-base md:text-lg text-gray-500 leading-relaxed font-medium">
-                        No purchased lists.<br>
-                        We identify accounts using signals that matter — new CISO hires, recent funding, security audits in progress, compliance framework announcements, and verified tech-stack data.<br>
-                        Every account is hand-selected against your ICP.
-                    </p>
-                </div>
-
-                <div class="hidden md:block my-6" style="height: 100px;">
-                    <svg class="w-full h-full curve-svg" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none">
-                        <path class="curve-path" d="M 30,20 C 30,300 970,100 970,380" stroke="#e0e0e0" stroke-width="2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                    </svg>
-                </div>
-                <div class="md:hidden py-4">
-                    <div class="w-[2px] h-12 bg-gray-200" style="margin-left: 6px;"></div>
-                </div>
-
-                <div class="md:w-5/12 md:ml-auto md:text-right reveal">
-                    <div class="process-node mb-6 md:ml-auto" data-node="1"></div>
-                    <h3 class="text-xl md:text-3xl font-bold tracking-tight mb-4">Copy That Sounds Like a Peer.</h3>
-                    <p class="text-base md:text-lg text-gray-500 leading-relaxed font-medium">
-                        Security and compliance buyers can smell a template in three seconds.<br>
-                        Every first-touch message references a real, company-specific trigger and speaks the language your buyers actually use.<br>
-                        Replies come from relevance, not volume.
-                    </p>
-                </div>
-
-                <div class="hidden md:block my-6" style="height: 100px;">
-                    <svg class="w-full h-full curve-svg" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none">
-                        <path class="curve-path" d="M 970,20 C 970,300 30,100 30,380" stroke="#e0e0e0" stroke-width="2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                    </svg>
-                </div>
-                <div class="md:hidden py-4">
-                    <div class="w-[2px] h-12 bg-gray-200" style="margin-left: 6px;"></div>
-                </div>
-
-                <div class="md:w-5/12 reveal">
-                    <div class="process-node mb-6" data-node="2"></div>
-                    <h3 class="text-xl md:text-3xl font-bold tracking-tight mb-4">Deliverability, Handled.</h3>
-                    <p class="text-base md:text-lg text-gray-500 leading-relaxed font-medium">
-                        We build and manage a completely separate sending infrastructure for your campaign.<br>
-                        Your primary domain stays clean. Our emails land in the primary inbox — or they don't go out.
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ════════════════════════════════════════════════════════════
-             THE GUARANTEE
-        ════════════════════════════════════════════════════════════ -->
-        <section id="guarantee" class="min-h-screen flex items-center px-6 lg:px-16 bg-[#161512] text-white relative z-10 py-24 lg:py-32">
-            
-            <div class="max-w-6xl mx-auto w-full relative z-30">
-                <div class="max-w-4xl">
-                    <h2 class="reveal text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] tracking-tightest mb-10 md:mb-14 text-white">
-                        The <span class="sketch-container text-ferro-orange sketch-trigger" style="--sd: 0.1s;">Commitment<svg class="absolute pointer-events-none" style="bottom: -12px; left: -2%; width: 104%; height: 24px; stroke: currentColor; fill: none;" viewBox="0 0 200 40" preserveAspectRatio="none"><path stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M 5 20 Q 100 5 195 25"/><path stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.6" d="M 10 30 Q 100 15 185 28"/></svg></span>
-                    </h2>
-                    <p class="reveal text-xl md:text-2xl text-gray-300 font-medium leading-relaxed" style="transition-delay: 0.1s;">
-                        We partner exclusively with companies that have a validated product and a defined ICP. Because we control every variable — targeting, copy, infrastructure, and cadence — we back our work with a focus on outcomes, not activity. We book qualified meetings with decision-makers who match your ICP. Specific targets and remedies are defined in your written agreement.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ════════════════════════════════════════════════════════════
-             BOOK AN AUDIT — Contact Form
-        ════════════════════════════════════════════════════════════ -->
-        <section id="book-audit" class="flex items-center px-6 lg:px-16 bg-white relative z-10 py-24 lg:py-32">
-            
-            <div class="max-w-6xl mx-auto w-full relative z-30">
-                <div class="max-w-2xl">
-
-                    <h2 class="reveal text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] tracking-tightest mb-6">
-                        <span class="sketch-container text-ferro-orange sketch-trigger" style="--sd: 0.1s; padding: 0 0.3em;">Let's Talk<svg class="absolute pointer-events-none" style="top: -18%; left: -6%; width: 112%; height: 140%; stroke: currentColor; fill: none; overflow: visible;" viewBox="0 0 540 100" preserveAspectRatio="none"><path stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M274 9 C384 5 504 20 510 47 C517 75 411 94 272 94 C137 94 27 79 24 51 C22 24 132 9 265 8 C299 7.7 333 9 362 12"/></svg></span>
-                    </h2>
-                    <p class="reveal text-lg md:text-xl text-gray-500 font-medium mb-10" style="transition-delay: 0.1s;">
-                        A 30-minute call where we'll pressure-test your current outbound motion — ICP, targeting, messaging, deliverability, and cadence — and show you exactly where the leaks are. No pitch unless it makes sense for both of us.
-                    </p>
-
-                    <div class="reveal" style="transition-delay: 0.15s;">
-                        <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ferro-intro-call/30min'});return false;" class="inline-block btn-sweep bg-black text-white text-lg font-bold px-10 py-5 rounded-full text-center transition-transform duration-300 ease-out hover:scale-[1.03]">
-                            Schedule a Call &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ════════════════════════════════════════════════════════════
-             FOOTER
-        ════════════════════════════════════════════════════════════ -->
-        <footer id="contact" class="border-t border-gray-100 bg-white pt-20 md:pt-32 relative z-10 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 lg:px-16 w-full mb-16 md:mb-24">
-                <div class="flex flex-col md:flex-row justify-between gap-12 md:gap-8">
-                    <!-- Column 1: Brand -->
-                    <div class="md:w-1/2">
-                        <h3 class="text-2xl md:text-xl font-bold text-black mb-4">in a nutshell</h3>
-                        <p class="text-lg md:text-base text-gray-500 font-medium leading-relaxed max-w-sm">
-                            we run account-based outbound for B2B SaaS companies that are done with spray-and-pray.
-                        </p>
-                    </div>
-                    <!-- Column 2: Connect -->
-                    <div class="md:w-1/2 flex flex-col md:items-end">
-                        <h4 class="text-sm md:text-xs uppercase tracking-widest text-black font-extrabold mb-2">Connect</h4>
-                        <div class="flex flex-col gap-3 items-start md:items-end">
-                            <a href="mailto:hello@ferrohq.com" class="hover-underline text-base md:text-sm font-medium text-black mb-3">hello@ferrohq.com</a>
-                            <a href="/privacy/" class="hover-underline text-base md:text-sm font-bold text-black">Privacy Policy</a>
-                            <a href="/terms/" class="hover-underline text-base md:text-sm font-bold text-black">Terms of Service</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Giant "ferro" Typographic Element -->
-            <div class="w-full px-6 lg:px-16 flex justify-center pb-4 md:pb-8">
-                <p class="text-[clamp(5rem,25vw,25rem)] font-bold text-black select-none leading-[0.8] tracking-[-0.05em]" aria-hidden="true">ferro</p>
-            </div>
-            
-            <div class="border-t border-gray-100 px-6 lg:px-16 py-6 w-full bg-white relative z-10">
-                <p class="text-xs text-gray-400 font-medium text-center">&copy; 2025 Ferro. All rights reserved.</p>
-            </div>
-        </footer>
-
+        <p class="rv">We write the emails. You send them, and the replies come straight to you.</p>
+      </div>
+      <div class="svc">
+        <article class="rv"><h3>The Rewrite</h3><p>Send us the cold email you use today. We rebuild it so it gets read.</p></article>
+        <article class="rv" style="transition-delay:.06s"><h3>The Sequence</h3><p>A first email and follow-ups, written around the work you want more of.</p></article>
+        <article class="rv" style="transition-delay:.12s"><h3>The Playbook</h3><p>How to open every email with something true about the company you're writing to.</p></article>
+      </div>
+      <div class="addon rv">
+        <div><h3>Want us to run the campaign too?</h3><p>We can also find the companies, send the emails and book the meetings into your calendar. Ask about it on the call.</p></div>
+        <button type="button" class="btn btn-dark btn-lg magnetic" data-book><span class="label">Ask on a call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
+      </div>
     </div>
+  </section>
 
-    <!-- ════════════════════════════════════════════════════════════
-         JAVASCRIPT
-    ════════════════════════════════════════════════════════════ -->
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow rv">Process</p>
+          <h2 class="rv">From your portfolio to their <span data-focus>inbox</span>.</h2>
+        </div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+        <article class="step rv">
+          <span class="node" aria-hidden="true">01</span>
+          <h3>We study your work</h3>
+          <p>Your films, your best clients and the work you want more of.</p>
+        </article>
+        <article class="step rv" style="transition-delay:.08s">
+          <span class="node" aria-hidden="true">02</span>
+          <h3>We write the emails</h3>
+          <p>The first email, follow-ups and subject lines, each with one clear reason to reply.</p>
+        </article>
+        <article class="step rv" style="transition-delay:.16s">
+          <span class="node" aria-hidden="true">03</span>
+          <h3>You hit send</h3>
+          <p>From your own inbox, with a playbook for tailoring every email.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        /* ── MOBILE MENU ── */
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuBackdrop = document.getElementById('menu-backdrop');
-        const bar1 = document.getElementById('bar-1');
-        const bar2 = document.getElementById('bar-2');
-        let menuOpen = false;
+  <!-- WHY FERRO -->
+  <section class="commit" id="commitment">
+    <div class="wrap">
+      <p class="eyebrow rv">Why Ferro</p>
+      <h2 class="rv">Why <span class="nw" data-focus>growing studios</span> work with <span class="mark" data-mark="underline">Ferro</span>.</h2>
+      <div class="why">
+        <article class="rv"><h3>We speak video, not SaaS.</h3><p>We know a brand film from an explainer, and we write like it.</p></article>
+        <article class="rv" style="transition-delay:.06s"><h3>Every email starts from scratch.</h3><p>No templates and no recycled copy. Written for your studio and the work you want.</p></article>
+        <article class="rv" style="transition-delay:.12s"><h3>You see the work before you pay.</h3><p>Send us your current cold email. We'll rewrite it for free.</p></article>
+      </div>
+    </div>
+  </section>
 
-        function preventDefaultScroll(e) { e.preventDefault(); }
+  <!-- LET'S TALK -->
+  <section class="talk" id="talk">
+    <div class="wrap talk-card">
+      <div>
+        <h2 class="rv"><span class="mark" data-mark="fill" data-text="Let's talk" data-focus>Let's talk</span></h2>
+        <p class="rv">Tell us about your studio and the clients you want next. We'll tell you straight whether outbound can get you there.</p>
+        <div class="cta-row rv">
+          <button type="button" class="btn btn-dark btn-lg magnetic" data-book data-focus="box">
+            <span class="label">Schedule a call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" data-rewrite>Get a free rewrite</a>
+        </div>
+        <p class="fine rv">For the free rewrite, paste your current cold email into the message. Booking opens Calendly, which has its own privacy policy.</p>
+      </div>
+      <ol class="agenda rv" aria-label="What the call covers" style="transition-delay:.1s">
+        <li><b>00–05</b>Your studio and the work you want more of</li>
+        <li><b>05–15</b>Where new clients come from today</li>
+        <li><b>15–25</b>A look at your current outreach</li>
+        <li><b>25–30</b>Writing only, or the full campaign</li>
+      </ol>
+    </div>
+  </section>
+</main>
 
-        function openMobileMenu() {
-            menuOpen = true;
-            mobileMenu.classList.add('open');
-            if (menuBackdrop) {
-                menuBackdrop.style.opacity = '1';
-                menuBackdrop.style.pointerEvents = 'auto';
-            }
-            document.documentElement.classList.add('menu-open');
-            document.addEventListener('touchmove', preventDefaultScroll, { passive: false });
-            bar1.style.transform = 'rotate(45deg) translate(2px, 3px)';
-            bar2.style.transform = 'rotate(-45deg) translate(2px, -3px)';
-        }
-        function closeMobileMenu() {
-            menuOpen = false;
-            mobileMenu.classList.remove('open');
-            if (menuBackdrop) {
-                menuBackdrop.style.opacity = '0';
-                menuBackdrop.style.pointerEvents = 'none';
-            }
-            document.documentElement.classList.remove('menu-open');
-            document.removeEventListener('touchmove', preventDefaultScroll, { passive: false });
-            bar1.style.transform = '';
-            bar2.style.transform = '';
-        }
-        menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            menuOpen ? closeMobileMenu() : openMobileMenu();
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-        document.addEventListener('click', (e) => {
-            if (menuOpen && !mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-                closeMobileMenu();
-            }
-        });
-        // Handle resize: close menu if resized past mobile breakpoint
-        window.addEventListener('resize', () => {
-            if (menuOpen && window.innerWidth >= 768) {
-                closeMobileMenu();
-            }
-        });
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>In a nutshell</h3>
+        <p>Outbound for video production studios that want more than referrals.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a></li>
+          <li>New Delhi, India</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="giant" id="giant" aria-hidden="true" data-focus="text">ferro<span>.</span></p>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Ferro (Samarth Sharma), sole proprietorship, New Delhi, India.</span>
+      <span>No tracking cookies on this site.</span>
+    </div>
+  </div>
+</footer>
 
-        /* ── INTERSECTION OBSERVERS ── */
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        revealElements.forEach(el => revealObserver.observe(el));
+<script>
+(() => {
+  document.body.classList.remove('no-js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $('#yr').textContent = new Date().getFullYear();
 
-        const processNodes = document.querySelectorAll('.process-node');
-        const nodeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                } else {
-                    entry.target.classList.remove('active');
-                }
-            });
-        }, { threshold: 0.8 });
-        processNodes.forEach(node => nodeObserver.observe(node));
-
-        /* ── CURVE ANIMATION ── */
-        const curveSVGs = document.querySelectorAll('.curve-svg');
-        curveSVGs.forEach(svg => {
-            const path = svg.querySelector('.curve-path');
-            if (path) {
-                // Bypass getTotalLength bugs for reliable cross-device rendering
-                path.setAttribute('pathLength', '100');
-                path.style.strokeDasharray = '100';
-                path.style.strokeDashoffset = '100';
-            }
-        });
-
-        function updateCurveDrawing() {
-            const vh = window.innerHeight;
-            curveSVGs.forEach(svg => {
-                const path = svg.querySelector('.curve-path');
-                if (!path) return;
-                const rect = svg.getBoundingClientRect();
-                const drawStart = vh * 0.85;
-                const drawEnd = vh * 0.25;
-                const progress = Math.max(0, Math.min(1, (drawStart - rect.top) / (drawStart - drawEnd)));
-                path.style.strokeDashoffset = 100 * (1 - progress);
-            });
-        }
-        let scrollTicking = false;
-        window.addEventListener('scroll', () => {
-            if (!scrollTicking) {
-                window.requestAnimationFrame(() => {
-                    updateCurveDrawing();
-                    scrollTicking = false;
-                });
-                scrollTicking = true;
-            }
-        }, { passive: true });
-        updateCurveDrawing();
-
-        /* ── INTERACTIVE BACKGROUND SYSTEMS ── */
-        const glowBg = document.getElementById('glowBg');
-        const gridBg = document.getElementById('gridBg');
-        
-        let tx = 0, ty = 0, cx = 0, cy = 0;
-        let gx = 50, gy = 50, cgx = 50, cgy = 50;
-        let rafId = null;
-        
-        if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            let mouseTicking = false;
-            window.addEventListener('mousemove', function(e) {
-                if (!mouseTicking) {
-                    window.requestAnimationFrame(() => {
-                        let nx = e.clientX / window.innerWidth - 0.5;
-                        let ny = e.clientY / window.innerHeight - 0.5;
-                        tx = nx * 36;
-                        ty = ny * 28;
-                        gx = (e.clientX / window.innerWidth) * 100;
-                        gy = (e.clientY / window.innerHeight) * 100;
-                        mouseTicking = false;
-                    });
-                    mouseTicking = true;
-                }
-            }, { passive: true });
-
-            function loopAnimations() {
-                cx += (tx - cx) * 0.06;
-                cy += (ty - cy) * 0.06;
-                cgx += (gx - cgx) * 0.08;
-                cgy += (gy - cgy) * 0.08;
-                
-                if (gridBg) gridBg.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
-                
-                if (glowBg) {
-                    glowBg.style.setProperty('--gx', cgx.toFixed(2) + '%');
-                    glowBg.style.setProperty('--gy', cgy.toFixed(2) + '%');
-                }
-                rafId = requestAnimationFrame(loopAnimations);
-            }
-            loopAnimations();
-        }
-
-        const sketchElements = document.querySelectorAll('.sketch-trigger');
-        
-        sketchElements.forEach(el => {
-            const paths = el.querySelectorAll('path');
-            paths.forEach(p => {
-                // Bulletproof SVG drawing: use pathLength="100" to bypass all browser rounding bugs
-                p.setAttribute('pathLength', '100');
-                p.style.strokeDasharray = '100 200';
-                p.style.strokeDashoffset = '100';
-                p.style.transition = 'none';
-            });
-            // Mark as ready so visibility kicks in via CSS
-            el.classList.add('ready');
-        });
-
-        const sketchObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const paths = entry.target.querySelectorAll('path');
-                    setTimeout(() => {
-                        paths.forEach((p, index) => {
-                            const delay = parseFloat(entry.target.style.getPropertyValue('--sd') || '0');
-                            p.style.transition = `stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) ${delay + (index * 0.35)}s`;
-                            p.style.strokeDashoffset = '0';
-                        });
-                    }, 80);
-                    sketchObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.4 });
-        
-        sketchElements.forEach(el => sketchObserver.observe(el));
-
-        /* ── AJAX FORM SUBMISSION ── */
-        // Replaced with Calendly Popup Widget
-        
-        /* ── GUARANTEE ONE-TIME SNAP ── */
-        const theGuaranteeSection = document.getElementById('guarantee');
-        let hasSnappedGuarantee = false;
-        let snapTimer = null;
-
-        if (theGuaranteeSection) {
-            const snapObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !hasSnappedGuarantee) {
-                        // Pause briefly to ensure the user intentionally stopped here
-                        snapTimer = setTimeout(() => {
-                            if (!hasSnappedGuarantee) {
-                                hasSnappedGuarantee = true;
-                                theGuaranteeSection.scrollIntoView({ behavior: 'smooth' });
-                                snapObserver.unobserve(theGuaranteeSection);
-                            }
-                        }, 250); 
-                    } else {
-                        clearTimeout(snapTimer);
-                    }
-                });
-            }, { threshold: 0.5 }); // Require 50% visibility to trigger
-            
-            snapObserver.observe(theGuaranteeSection);
-        }
-
-        /* ── CLEAN URL SCROLLING (NO HASHTAGS) ── */
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                
-                if (targetId === '#') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth' });
-                    }
-                }
-                
-                // Keep the URL completely clean
-                history.replaceState(null, null, window.location.pathname);
-            });
-        });
-
+  /* ── Calendly: loaded only when someone asks to book (no third-party code on page load).
+        Button turns into a progress state while it loads; falls back to a new tab. ── */
+  const CAL_URL = 'https://calendly.com/ferro-intro-call/30min';
+  let calPromise = null;
+  function loadCalendly() {
+    if (window.Calendly) return Promise.resolve();
+    if (calPromise) return calPromise;
+    calPromise = new Promise((res, rej) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(css);
+      const s = document.createElement('script');
+      s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
+      s.onload = () => window.Calendly ? res() : rej();
+      s.onerror = rej;
+      document.head.appendChild(s);
+      setTimeout(rej, 8000);
+    }).catch(err => { calPromise = null; throw err; });
+    return calPromise;
+  }
+  $$('[data-book]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      closeMenu();
+      if (btn.classList.contains('loading')) return;
+      const done = () => btn.classList.remove('loading');
+      if (!window.Calendly) btn.classList.add('loading');
+      try {
+        await loadCalendly();
+        window.Calendly.initPopupWidget({ url: CAL_URL });
+      } catch (e) {
+        window.open(CAL_URL, '_blank', 'noopener');
+      }
+      setTimeout(done, 300);
     });
-    </script>
+  });
+
+  /* ── Nav shadow on scroll ── */
+  const nav = $('#nav');
+  const onScrollNav = () => nav.classList.toggle('scrolled', scrollY > 8);
+
+  /* ── Gliding section pill ── */
+  const tabs = $('#tabs'), pill = $('.pill', tabs);
+  const tabLinks = $$('a', tabs);
+  const sections = tabLinks.map(a => $(a.getAttribute('href')));
+  let current = null;
+  function movePill(a, force) {
+    if (!a) { pill.style.opacity = '0'; tabLinks.forEach(l => l.removeAttribute('aria-current')); current = null; return; }
+    if (a === current && !force) return;
+    current = a;
+    tabLinks.forEach(l => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    pill.style.opacity = '1';
+  }
+  function activeSection() {
+    const y = innerHeight * 0.4;
+    let hit = null;
+    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) hit = tabLinks[i]; });
+    movePill(hit);
+  }
+
+  /* ── Origin-aware mobile menu ── */
+  const burger = $('#burger'), menu = $('#menu'), scrim = $('#scrim');
+  function openMenu() {
+    const b = burger.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    menu.style.setProperty('--ox', (b.left + b.width / 2 - m.left) + 'px');
+    menu.style.setProperty('--oy', (b.top + b.height / 2 - m.top) + 'px');
+    menu.classList.add('open'); scrim.classList.add('open');
+    burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
+  }
+  function closeMenu() {
+    if (!menu.classList.contains('open')) return;
+    menu.classList.remove('open'); scrim.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
+  }
+  burger.addEventListener('click', () => menu.classList.contains('open') ? closeMenu() : openMenu());
+  scrim.addEventListener('click', closeMenu);
+  $$('a', menu).forEach(a => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); burger.focus(); } });
+  addEventListener('resize', () => { if (innerWidth >= 1000) closeMenu(); });
+
+  /* ── Magnetic buttons (mouse only) ── */
+  if (fine && !reduce) {
+    $$('.magnetic').forEach(el => {
+      const strength = 0.28;
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * strength;
+        const y = (e.clientY - r.top - r.height / 2) * strength;
+        el.style.transition = 'transform .15s ease-out';
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)';
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ── Hand-drawn marks: drawn in real pixels, redrawn on resize, animated once ── */
+  const NS = 'http://www.w3.org/2000/svg';
+  function shapeFor(type, w, h, em, box) {
+    if (type === 'ellipse') {
+      // box = the ink of the letters. A hand-drawn pill that hugs it:
+      // straight-ish top and bottom, round ends, sized so the corners of the
+      // letters stay just inside the line.
+      const py = em * 0.12, px = em * 0.18;
+      const L = box.x0 - px, R = box.x1 + px, T = box.y0 - py, B = box.y1 + py;
+      const r = (B - T) / 2, cy = (T + B) / 2, c = r * 0.5523, wob = em * 0.025;
+      const l = L + r, rr = R - r, run = rr - l;
+      return `M ${l + run*0.06} ${T + wob}
+              C ${l + run*0.4} ${T - wob}, ${l + run*0.75} ${T - wob*0.4}, ${rr} ${T}
+              C ${rr + c} ${T}, ${R} ${cy - c}, ${R} ${cy}
+              C ${R} ${cy + c}, ${rr + c} ${B}, ${rr} ${B}
+              C ${l + run*0.7} ${B + wob}, ${l + run*0.3} ${B + wob*0.6}, ${l} ${B}
+              C ${l - c} ${B}, ${L} ${cy + c}, ${L} ${cy}
+              C ${L} ${cy - c}, ${l - c} ${T - wob*0.6}, ${l} ${T - wob*0.6}
+              C ${l + run*0.08} ${T - wob*0.8}, ${l + run*0.16} ${T - wob*0.2}, ${l + run*0.24} ${T + wob*0.4}`;
+    }
+    const y = h + em * 0.06;
+    return `M ${w*0.01} ${y + em*0.04} Q ${w*0.5} ${y - em*0.1} ${w*0.99} ${y + em*0.02}
+            M ${w*0.06} ${y + em*0.16} Q ${w*0.5} ${y + em*0.04} ${w*0.93} ${y + em*0.12}`;
+  }
+  // measure where the letters actually sit inside a mark (not the line box)
+  const ctx2d = document.createElement('canvas').getContext('2d');
+  function inkBox(el) {
+    const cs = getComputedStyle(el);
+    const text = (el.firstChild && el.firstChild.nodeType === 3) ? el.firstChild.nodeValue : el.textContent;
+    ctx2d.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    ctx2d.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+    const mt = ctx2d.measureText(text);
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(probe, el.firstChild);
+    const base = probe.offsetTop, left = probe.offsetLeft;
+    probe.remove();
+    return { x0: left - mt.actualBoundingBoxLeft, x1: left + mt.actualBoundingBoxRight,
+             y0: base - mt.actualBoundingBoxAscent, y1: base + mt.actualBoundingBoxDescent };
+  }
+  const marks = $$('[data-mark]').map(el => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS(NS, 'path');
+    svg.appendChild(path); el.appendChild(svg);
+    // outline-fill words: each underline stroke gets its own path, so stroke one keeps pace with the fill
+    const path2 = el.dataset.mark === 'fill' ? svg.appendChild(document.createElementNS(NS, 'path')) : null;
+    // start when a reader reaches the word: ~240 ms per word before it in the heading (about 250 words a minute)
+    let delay = 0.15;
+    if (el.dataset.mark === 'fill') {
+      const head = el.closest('h1,h2'), r = document.createRange();
+      r.setStart(head, 0); r.setEndBefore(el);
+      const words = r.toString().trim().split(/\s+/).filter(Boolean).length;
+      delay = 0.15 + words * 0.24;
+      el.style.setProperty('--delay', delay + 's');
+    }
+    return { el, svg, path, path2, type: el.dataset.mark, drawn: false, done: false, delay, dur: el.dataset.mark === 'fill' ? 1.8 : 1.3 };
+  });
+  function layoutMark(m) {
+    // measure the text box only (svg is absolutely positioned, so it doesn't affect size)
+    const w = m.el.offsetWidth, h = m.el.offsetHeight;
+    if (!w || !h) return;
+    const em = parseFloat(getComputedStyle(m.el).fontSize);
+    m.svg.setAttribute('width', w); m.svg.setAttribute('height', h);
+    m.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const d = shapeFor(m.type, w, h, em, m.type === 'ellipse' ? inkBox(m.el) : null);
+    const parts = m.path2 ? d.trim().split(/\s+(?=M)/) : [d];
+    [m.path, m.path2].forEach((p, i) => {
+      if (!p) return;
+      p.setAttribute('d', parts[i]);
+      p.style.strokeWidth = Math.max(2, em * (m.type === 'ellipse' ? 0.035 : 0.07)) + 'px';
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = `${len} ${len + 10}`;
+      if (!m.drawn) { p.style.transition = 'none'; p.style.strokeDashoffset = len; }
+      else if (m.done) { p.style.transition = 'none'; p.style.strokeDashoffset = 0; }
+    });
+  }
+  function drawMark(m) {
+    if (m.drawn) return;
+    m.drawn = true;
+    m.el.classList.add('drawn');
+    const paths = [m.path, m.path2].filter(Boolean);
+    if (reduce) { m.done = true; paths.forEach(p => p.style.strokeDashoffset = 0); m.el.dispatchEvent(new CustomEvent('markstart', { detail: { end: 0 } })); return; }
+    m.path.getBoundingClientRect(); // commit the start state before animating
+    paths.forEach((p, i) => {
+      p.style.transition = `stroke-dashoffset ${m.dur}s cubic-bezier(.65,0,.35,1) ${m.delay + i * 0.25}s`;
+      p.style.strokeDashoffset = 0;
+    });
+    setTimeout(() => { m.done = true; }, (m.dur + m.delay + 0.3) * 1000 + 100);
+    m.el.dispatchEvent(new CustomEvent('markstart', { detail: { end: m.delay + m.dur + (m.path2 ? 0.25 : 0) } }));
+  }
+  const relayout = () => marks.forEach(layoutMark);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => entries.forEach(en => { const m = marks.find(x => x.el === en.target); if (m) layoutMark(m); }));
+    marks.forEach(m => ro.observe(m.el));
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
+  relayout();
+
+  /* ── Reveal + mark drawing on enter ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+  const fontsReady = (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve());
+  const mio = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const m = marks.find(x => x.el === en.target);
+      if (m) fontsReady.then(() => { layoutMark(m); setTimeout(() => drawMark(m), 250); });
+      mio.unobserve(en.target);
+    });
+  }, { threshold: 0.6 });
+  marks.forEach(m => mio.observe(m.el));
+
+  /* ── Process rail + steps light up as you scroll ── */
+  const steps = $$('.step'), railFill = $('#railFill'), stepsBox = $('#steps');
+  function updateSteps() {
+    const r = stepsBox.getBoundingClientRect();
+    const vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.1)));
+    const horizontal = innerWidth >= 900;
+    railFill.style.transform = horizontal ? `scaleX(${p})` : `scaleY(${p})`;
+    steps.forEach((s, i) => s.classList.toggle('on', p >= (horizontal ? i / 2.2 : i / 3) + 0.02));
+  }
+
+  /* ── Footer wordmark and nav logo lean with scroll speed (velocity tilt) ── */
+  const giant = $('#giant'), logo = $('.nav .wordmark');
+  let lastY = scrollY, lastT = performance.now(), skew = 0, skewTarget = 0, raf = null;
+  function tiltLoop() {
+    skew += (skewTarget - skew) * 0.12;
+    skewTarget *= 0.88;
+    giant.style.transform = logo.style.transform = `skewX(${skew.toFixed(2)}deg)`;
+    if (Math.abs(skew) > 0.02 || Math.abs(skewTarget) > 0.02) raf = requestAnimationFrame(tiltLoop);
+    else { giant.style.transform = logo.style.transform = ''; raf = null; }
+  }
+
+  /* ── Cursor glow: a faint orange light that eases after the pointer ── */
+  const glow = $('#glow');
+  if (fine && !reduce) {
+    let gx = innerWidth / 2, gy = innerHeight / 2, cx = gx, cy = gy, glowRaf = null;
+    const glowLoop = () => {
+      cx += (gx - cx) * 0.08; cy += (gy - cy) * 0.08;
+      glow.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      glowRaf = (Math.abs(gx - cx) > 0.3 || Math.abs(gy - cy) > 0.3) ? requestAnimationFrame(glowLoop) : null;
+    };
+    addEventListener('pointermove', e => {
+      gx = e.clientX; gy = e.clientY;
+      glow.classList.add('on');
+      if (!glowRaf) glowRaf = requestAnimationFrame(glowLoop);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
+  }
+
+  /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
+  const vf = $('#vf'), corners = $$('i', vf), focusEls = $$('[data-focus]'), tc = $('#tc');
+  const lbls = { rec: $('.rec', vf), tc, meta: $('.meta', vf) };
+  const heroWord = focusEls[0];
+  const t0 = performance.now(), pad2 = n => String(n).padStart(2, '0');
+  setInterval(() => { const f = Math.floor((performance.now() - t0) / 40), sec = Math.floor(f / 25);
+    tc.textContent = `00:${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}:${pad2(f % 25)}`; }, 40);
+  // the hero word only takes focus once a reader has reached it (same timing as its fill)
+  let heroReady = false;
+  // once "referrals" has filled and its underline has drawn, hold the full frame 0.5s, then pull focus onto it
+  heroWord.addEventListener('markstart', e => {
+    setTimeout(() => { heroReady = true; kick(); }, reduce ? 0 : (e.detail.end + 0.5) * 1000);
+  }, { once: true });
+  if (!heroWord.dataset.mark) heroReady = true;
+  const small = () => innerWidth < 600;
+  const frame = () => {
+    const m = small() ? 12 : 24, top = small() ? 92 : 104;
+    return { x: m, y: top, w: innerWidth - m * 2, h: innerHeight - top - m };
+  };
+  const vfLogo = $('#giant');
+  // the box a keyword takes up: text extent for words, the element itself for a button
+  function rectOf(el) {
+    if (el.dataset.focus === 'text') { // width from the letters, height from the tight line box
+      const r = document.createRange(); r.selectNodeContents(el);
+      const t = r.getBoundingClientRect(), e = el.getBoundingClientRect();
+      return { left: t.left, width: t.width, top: e.top, height: e.height };
+    }
+    return el.getBoundingClientRect();
+  }
+  function target() {
+    const mid = innerHeight * 0.5, band = innerHeight * 0.36;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 48;
+    let best = null, bestD = Infinity, bestEl = null;
+    if (atEnd) { best = rectOf(vfLogo); bestEl = vfLogo; }
+    else focusEls.forEach(el => {
+      if (el === heroWord && !heroReady) return;
+      if (el === vfLogo) return; // the logo is the last stop, held for the end of the page
+      const r = rectOf(el);
+      if (!r.width) return;
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < band && d < bestD) { best = r; bestD = d; bestEl = el; }
+    });
+    if (!best) return { box: frame(), focus: false };
+    let px, pt, pb;
+    if (bestEl.dataset.focus === 'box') { px = pt = pb = small() ? 8 : 12; }
+    else if (bestEl === vfLogo) { const em = parseFloat(getComputedStyle(vfLogo).fontSize); px = em * 0.05; pt = em * 0.02; pb = em * 0.02; }
+    else { const em = parseFloat(getComputedStyle(bestEl).fontSize); px = em * 0.22; pt = em * 0.06; pb = bestEl.dataset.mark ? em * 0.34 : em * 0.16; }
+    return { box: { x: best.left - px, y: best.top - pt, w: best.width + px * 2, h: best.height + pt + pb }, focus: true };
+  }
+  // start as a small box in the middle, like a camera powering on, then open out to the full frame
+  const f0 = frame();
+  let cur = { x: f0.x + f0.w * 0.35, y: f0.y + f0.h * 0.35, w: f0.w * 0.3, h: f0.h * 0.3 };
+  const vel = { x: 0, y: 0, w: 0, h: 0 };
+  let vfRaf = null, lastFrame = 0, started = false;
+  function place(b, focus) {
+    const arm = focus ? Math.max(12, Math.min(34, b.h * 0.3)) : (small() ? 28 : 48);
+    vf.style.setProperty('--arm', arm + 'px');
+    corners[0].style.transform = `translate3d(${b.x}px,${b.y}px,0)`;
+    corners[1].style.transform = `translate3d(${b.x + b.w - arm}px,${b.y}px,0)`;
+    corners[2].style.transform = `translate3d(${b.x}px,${b.y + b.h - arm}px,0)`;
+    corners[3].style.transform = `translate3d(${b.x + b.w - arm}px,${b.y + b.h - arm}px,0)`;
+    lbls.rec.style.transform = `translate3d(${b.x + arm + 14}px,${b.y + 12}px,0)`;
+    lbls.tc.style.transform = `translate3d(${b.x + b.w - arm - 14 - lbls.tc.offsetWidth}px,${b.y + 12}px,0)`;
+    lbls.meta.style.transform = `translate3d(${b.x + arm + 14}px,${b.y + b.h - 25}px,0)`;
+  }
+  // a soft spring: settles with a slight overshoot, so each lock-on reads as a focus pull
+  const K = 150, D = 19;
+  function vfLoop(now) {
+    const dt = Math.min(0.034, lastFrame ? (now - lastFrame) / 1000 : 0.016); lastFrame = now;
+    const t = target();
+    vf.classList.toggle('focus', t.focus);
+    if (!t.focus && !reduce) { // full frame breathes a few pixels, like a lens hunting for focus
+      const br = Math.sin(now / 900) * (small() ? 3 : 6);
+      t.box = { x: t.box.x + br, y: t.box.y + br, w: t.box.w - br * 2, h: t.box.h - br * 2 };
+    }
+    let moving = !t.focus && !reduce;
+    for (const key of ['x', 'y', 'w', 'h']) {
+      if (reduce) { cur[key] = t.box[key]; continue; }
+      const d = t.box[key] - cur[key];
+      vel[key] += (d * K - vel[key] * D) * dt;
+      cur[key] += vel[key] * dt;
+      if (Math.abs(d) > 0.3 || Math.abs(vel[key]) > 0.3) moving = true;
+      else { cur[key] = t.box[key]; vel[key] = 0; }
+    }
+    place(cur, t.focus);
+    if (moving) vfRaf = requestAnimationFrame(vfLoop); else { vfRaf = null; lastFrame = 0; }
+  }
+  function kick() { if (started && !vfRaf) vfRaf = requestAnimationFrame(vfLoop); }
+  place(cur, false);
+  setTimeout(() => { started = true; vf.classList.add('on'); kick(); }, 150);
+  setTimeout(() => vf.classList.add('live'), 900);
+  addEventListener('resize', kick, { passive: true });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(kick);
+  kick();
+
+  /* ── One scroll handler, throttled to frames ── */
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      onScrollNav(); activeSection(); updateSteps(); kick();
+      if (!reduce) {
+        const now = performance.now(), dy = scrollY - lastY, dt = Math.max(16, now - lastT);
+        const v = dy / dt; // px per ms
+        skewTarget = Math.max(-8, Math.min(8, -v * 6));
+        if (!raf) raf = requestAnimationFrame(tiltLoop);
+        lastY = scrollY; lastT = now;
+      }
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { activeSection(); updateSteps(); current && movePill(current, true); }, { passive: true });
+  onScroll();
+})();
+</script>
+<script src="lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  if (!window.Lenis || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -104 } });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+});
+</script>
+<script>
+/* "Get a free rewrite": on a laptop, let the visitor pick Gmail, Outlook or their mail app; on a phone, open the mail app straight away */
+(() => {
+  const TO = 'hello@ferrohq.com', SUBJ = 'Free rewrite';
+  const BODY = "Hi Samarth,\n\nHere's the cold email we send now:\n\n[paste it here]\n\nStudio name:\nWebsite:\n";
+  const e = encodeURIComponent;
+  const links = {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${e(SUBJ)}&body=${e(BODY)}`,
+    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${TO}&subject=${e(SUBJ)}&body=${e(BODY)}`,
+    app: `mailto:${TO}?subject=${e(SUBJ)}&body=${e(BODY)}`
+  };
+  if (!matchMedia('(pointer: fine)').matches) return; // phones: the plain mailto link opens their mail app
+  const pick = document.createElement('div');
+  pick.className = 'mailpick'; pick.setAttribute('role', 'menu');
+  pick.innerHTML = `<p>Email us your current cold email</p>
+    <a role="menuitem" href="${links.gmail}" target="_blank" rel="noopener">Open in Gmail</a>
+    <a role="menuitem" href="${links.outlook}" target="_blank" rel="noopener">Open in Outlook</a>
+    <a role="menuitem" href="${links.app}">Use my mail app</a>
+    <button type="button" role="menuitem" data-copy>Copy ${TO}</button>`;
+  document.body.appendChild(pick);
+  let owner = null;
+  const close = () => { pick.classList.remove('open'); owner && owner.setAttribute('aria-expanded', 'false'); owner = null; };
+  document.querySelectorAll('[data-rewrite]').forEach(btn => {
+    btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      if (owner === btn) return close();
+      owner = btn; btn.setAttribute('aria-expanded', 'true');
+      const r = btn.getBoundingClientRect(), w = Math.max(240, r.width);
+      pick.style.minWidth = w + 'px';
+      pick.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - w - 16) + 'px';
+      pick.style.top = (r.bottom + scrollY + 8) + 'px';
+      openY = scrollY;
+      pick.classList.add('open');
+      pick.querySelector('a').focus({ preventScroll: true });
+    });
+  });
+  pick.addEventListener('click', ev => {
+    const c = ev.target.closest('[data-copy]');
+    if (c) { navigator.clipboard && navigator.clipboard.writeText(TO).then(() => { c.textContent = 'Copied ' + TO; setTimeout(() => { c.textContent = 'Copy ' + TO; close(); }, 1200); }); return; }
+    if (ev.target.closest('a')) close();
+  });
+  document.addEventListener('click', ev => { if (owner && !pick.contains(ev.target) && !owner.contains(ev.target)) close(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && owner) { const b = owner; close(); b.focus(); } });
+  // close only once the page has really moved, so a smooth scroll still settling doesn't shut it straight away
+  let openY = 0;
+  addEventListener('scroll', () => owner && Math.abs(scrollY - openY) > 60 && close(), { passive: true });
+})();
+</script>
 </body>
 </html>

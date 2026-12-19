@@ -1,110 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ferro</title>
-    <meta name="description" content="Privacy Policy for Ferro account-based outbound lead generation services.">
-    <link rel="icon" type="image/png" href="/favicon.png">
-
-    <!-- Google Fonts: DM Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-                    }
-                },
-            },
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy · Ferro</title>
+<meta name="description" content="How Ferro collects, uses and protects personal data, for website visitors, people who book a call, and the professionals we contact.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ferrohq.com/privacy/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161512;--ink-2:#3d3a34;--muted:#6b675f;--line:#e7e4dd;--paper:#fbfaf7;--card:#fff;--accent:#ff4d12;
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:16px}
+.top{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-weight:700;font-size:24px;letter-spacing:-.05em;text-decoration:none;display:flex;align-items:center;gap:7px}
+.wordmark i{display:block;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:translateY(5px)}
+.back{font-size:15px;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid rgba(22,21,18,.16)}
+.back:hover{border-color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px;margin:0 0 16px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
+h1{margin:0 0 12px;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.03em}
+.updated{margin:0 0 32px;color:var(--muted);font-size:15px}
+.summary{margin:0 0 40px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.summary h2{margin:0 0 8px;font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.summary ul{margin:0;padding-left:20px}
+.summary li{margin:4px 0}
+.toc{margin:0 0 48px;padding:0;list-style:none;columns:2;column-gap:24px;font-size:15px}
+@media (max-width:560px){.toc{columns:1}}
+.toc li{margin:0 0 8px;break-inside:avoid}
+.toc a{color:var(--ink-2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+section{padding-top:32px;border-top:1px solid var(--line);margin-top:32px}
+section h2{margin:0 0 12px;font-size:24px;line-height:1.25;letter-spacing:-.02em}
+section h2 span{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:500;margin-right:10px;letter-spacing:0}
+section p,section li{color:var(--ink-2)}
+section ul{padding-left:20px}
+section li{margin:6px 0}
+strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tw table{margin:0}
+.tw tr:last-child td{border-bottom:0}
+footer{border-top:1px solid var(--line)}
+footer .in{max-width:760px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
 </head>
-<body class="bg-[#fafafa] text-black font-sans antialiased min-h-screen flex flex-col justify-between">
-
-    <!-- Header -->
-    <header class="py-8 px-6 lg:px-12 border-b border-black/5 bg-white">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2">
-                <img src="/ferro-logo-transparent.svg" alt="Ferro" class="h-12 md:h-14 w-auto">
-            </a>
-            <a href="/" class="text-xs uppercase tracking-widest font-bold text-gray-500 hover:text-black transition-colors">
-                &larr; Back to Home
-            </a>
-        </div>
-    </header>
-
-    <!-- Content -->
-    <main class="max-w-4xl mx-auto px-6 lg:px-12 py-16 flex-grow w-full">
-        <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-sm">
-            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-            <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-10">Last updated: August 7, 2025</p>
-
-            <div class="space-y-8 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">1. Who We Are</h2>
-                    <p>Ferro is a B2B sales-development company operated as a sole proprietorship by Samarth Sharma, based in New Delhi, India. This Privacy Policy outlines how we collect, use, and protect your information.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">2. Information We Collect</h2>
-                    <p>We collect data through our website and in the course of providing our services:</p>
-                    <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li><strong>Inquiry Data:</strong> When you submit an audit request on our site, we collect your name, work email, company name, website, and any message details you provide about your business pipeline and goals.</li>
-                        <li><strong>Business Contact Data for Outreach:</strong> As part of our service, we source professional B2B contact data (such as name, work email, work phone, and company) from public and professional directories (e.g., LinkedIn, business databases). This data is used strictly for B2B outreach on behalf of our clients.</li>
-                        <li><strong>Site-Usage Data:</strong> We may collect basic, anonymous analytics data regarding website visits to ensure our site functions properly.</li>
-                    </ul>
-                    <p class="mt-2 text-black font-bold">We do not collect sensitive personal data, and we do not sell, rent, or lease personal data.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">3. How We Use It</h2>
-                    <p>We use the collected information strictly for business purposes: to respond to your audit inquiries, to deliver and manage our lead generation services, to run targeted B2B outreach campaigns on behalf of our clients, to improve our website experience, and to comply with legal obligations.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">4. Outreach & Opt-Out</h2>
-                    <p>We contact professionals and businesses under the legal basis of legitimate business interest. Every outreach message we send includes a clear and simple way to opt out or stop further communication. Additionally, anyone may email our contact address with the subject "Opt out" to be promptly and permanently removed from our outreach lists.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">5. Who We Share It With</h2>
-                    <p>We share information only with strictly vetted parties: service providers that power our business operations (such as email hosting, cloud/CDN providers, CRM platforms, and payment processors), and the specific client who engages us (prospect and meeting data is delivered to them as part of our service). We may also share data if explicitly required by law. We do not engage in any other sharing.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">6. Retention & Security</h2>
-                    <p>We keep personal data only for as long as it is necessary to fulfill the purposes outlined in this policy. We implement industry-standard administrative, physical, and technical safeguards to protect your personal and commercial data against unauthorized access, loss, or misuse.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">7. Your Rights</h2>
-                    <p>You have the right to request access to, correction of, or deletion of your personal data. For visitors from the EU and UK, these rights are protected under the GDPR and UK GDPR. Please note that data may be processed in India and in the countries where our clients operate.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">8. Children</h2>
-                    <p>Our website and services are strictly designed for B2B professionals. They are not directed at, nor do we knowingly collect personal data from, anyone under the age of 18.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-black mb-3">9. Changes & Contact</h2>
-                    <p>We reserve the right to update this Privacy Policy as our business practices evolve. If you have any questions or wish to exercise your data rights, please contact us at <a href="mailto:hello@ferrohq.com" class="text-black font-bold underline">hello@ferrohq.com</a>.</p>
-                </section>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-6 px-6 lg:px-12 border-t border-black/5 bg-white text-center text-xs text-gray-400 font-medium">
-        &copy; 2025 Ferro. All rights reserved.
-    </footer>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a href="/" class="wordmark" aria-label="Ferro home">ferro<i aria-hidden="true"></i></a>
+  <a href="/" class="back">← Back to home</a>
+</div></header>
+<main id="main">
+<p class="eyebrow">Legal</p>
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: 19 December 2026</p>
+<div class="summary"><h2>In short</h2><ul>
+<li>This site has no analytics and sets no tracking cookies.</li>
+<li>If you book a call, Calendly collects what you enter, and we use it only to run that call.</li>
+<li>For outreach, we use work contact details from public and professional sources, and every email lets you opt out.</li>
+<li>We never sell personal data. Email <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a> to see, fix or delete yours.</li>
+</ul></div>
+<ol class="toc" aria-label="Contents">
+<li><a href="#who">1. Who we are</a></li>
+<li><a href="#scope">2. Who this policy covers</a></li>
+<li><a href="#collect">3. What we collect</a></li>
+<li><a href="#use">4. How we use it, and why</a></li>
+<li><a href="#optout">5. Opting out of outreach</a></li>
+<li><a href="#share">6. Who we share it with</a></li>
+<li><a href="#transfers">7. International transfers</a></li>
+<li><a href="#retention">8. How long we keep it</a></li>
+<li><a href="#security">9. Security</a></li>
+<li><a href="#rights">10. Your rights</a></li>
+<li><a href="#children">11. Children</a></li>
+<li><a href="#changes">12. Changes to this policy</a></li>
+</ol>
+<section id="who"><h2><span>01</span>Who we are</h2>
+<p>Ferro is a cold email copywriting business run as a sole proprietorship by Samarth Sharma in New Delhi, India ("Ferro", "we", "us"). For the purposes of this policy, Ferro is responsible for the personal data described here, except where we handle data on behalf of a client, as set out in section 4.</p>
+<p>Contact for anything in this policy: <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a>.</p>
+</section>
+<section id="scope"><h2><span>02</span>Who this policy covers</h2>
+<ul>
+<li><strong>Website visitors</strong> to ferrohq.com.</li>
+<li><strong>People who book a call or email us</strong>, including prospective and current clients.</li>
+<li><strong>Professionals we contact</strong> about Ferro's own services.</li>
+<li><strong>People whose work details a client shares with us</strong> so we can tailor the emails we write for that client.</li>
+</ul>
+</section>
+<section id="collect"><h2><span>03</span>What we collect</h2>
+<p><strong>When you visit the site.</strong> The site has no analytics and sets no tracking cookies. Like any website, our hosting provider may record standard server logs (IP address, browser type, the page requested and the time) to keep the site running and secure. The site's fonts are served by Google Fonts, so your browser sends your IP address to Google when the page loads.</p>
+<p><strong>When you book a call.</strong> The booking tool (Calendly) loads only when you press a booking button. Calendly then collects the details you enter, usually your name, work email, company and any notes you add, and shares them with us so we can hold the call. Calendly handles that data under <a href="https://calendly.com/privacy" rel="noopener">its own privacy policy</a>.</p>
+<p><strong>When you email us.</strong> We receive your email address, name and whatever you choose to write.</p>
+<p><strong>For outreach.</strong> We collect professional contact details: name, job title, company, work email address, work phone number and public profile links such as LinkedIn. We also note public business facts about the company, such as recent projects, clients or new hires. We get these from company websites, public professional profiles, press coverage and B2B data providers.</p>
+<p>We do not intend to collect sensitive personal data, such as health, religion or political views, and we ask you not to send it to us.</p>
+</section>
+<section id="use"><h2><span>04</span>How we use it, and why</h2>
+<div class="tw"><table>
+<thead><tr><th>Purpose</th><th>Legal basis (UK and EU)</th></tr></thead>
+<tbody>
+<tr><td>Running and securing the website</td><td>Legitimate interests</td></tr>
+<tr><td>Holding a call you booked and following up</td><td>Steps you asked for before a contract, or legitimate interests</td></tr>
+<tr><td>Delivering services to a client under a signed agreement</td><td>Contract</td></tr>
+<tr><td>Contacting professionals about relevant B2B services</td><td>Legitimate interests</td></tr>
+<tr><td>Keeping records the law requires, such as invoices</td><td>Legal obligation</td></tr>
+</tbody></table></div>
+<p><strong>Details clients share with us.</strong> If a client shares details of the people they plan to email so we can tailor the copy, the client decides who those people are and sends the emails. We use those details only for that work. You can contact the client, or us, to use your rights.</p>
+<p><strong>Legitimate interests for outreach.</strong> We contact people in their professional role, about products relevant to that role, in small, researched volumes. We send a short first email and a limited number of follow-ups. Every message tells you who we are and gives you a simple way to opt out.</p>
+<p>We do not make decisions about you by automated means that have legal or similar effects on you.</p>
+</section>
+<section id="optout"><h2><span>05</span>Opting out of outreach</h2>
+<p>Reply to any of our emails with "unsubscribe" or "opt out", or email <a href="mailto:hello@ferrohq.com?subject=Opt%20out">hello@ferrohq.com</a> with the subject "Opt out". We stop contacting you, and act on the request within 10 business days, usually much sooner.</p>
+<p>To make sure we never contact you again, we keep your email address on a suppression list and nothing else about you.</p>
+</section>
+<section id="share"><h2><span>06</span>Who we share it with</h2>
+<p>We never sell, rent or trade personal data. We share it only with:</p>
+<ul>
+<li><strong>Service providers</strong> that run our business, such as email and document tools (Google Workspace), email-sending and deliverability tools, our CRM, B2B data providers, Calendly, and our website host. They may use the data only to provide their service to us.</li>
+<li><strong>Authorities</strong>, where the law requires it.</li>
+</ul>
+</section>
+<section id="transfers"><h2><span>07</span>International transfers</h2>
+<p>We are based in India, our clients are mainly outside India, and several of our service providers are in the United States. Your data may therefore be processed in those countries. Where UK or EU law requires safeguards for such transfers, we rely on the data processing terms our providers offer, including standard contractual clauses where available.</p>
+</section>
+<section id="retention"><h2><span>08</span>How long we keep it</h2>
+<ul>
+<li><strong>Booking and enquiry details:</strong> up to 24 months after our last contact, unless you become a client.</li>
+<li><strong>Client records and invoices:</strong> for as long as the law requires us to keep them.</li>
+<li><strong>Outreach contact details:</strong> up to 12 months after our last contact, unless you ask us to delete them sooner.</li>
+<li><strong>Details a client shares with us:</strong> until the work for that client ends, or sooner if the client asks.</li>
+<li><strong>Suppression list:</strong> email address only, for as long as needed to respect your opt-out.</li>
+</ul>
+</section>
+<section id="security"><h2><span>09</span>Security</h2>
+<p>We limit access to personal data to the people who need it, use two-factor sign-in on our business accounts, and choose service providers with recognised security practices. No system is perfectly secure, but we will tell you, and the relevant authority, if a breach puts your data at risk where the law requires it.</p>
+</section>
+<section id="rights"><h2><span>10</span>Your rights</h2>
+<p>You can ask us to:</p>
+<ul>
+<li>tell you what personal data we hold about you and give you a copy;</li>
+<li>correct anything that's wrong;</li>
+<li>delete your data;</li>
+<li>stop or limit how we use it, including objecting to outreach at any time.</li>
+</ul>
+<p>Email <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a>. We reply within one month. We may need to confirm who you are first.</p>
+<p>If you're in the UK, you can complain to the Information Commissioner's Office (ico.org.uk). If you're in the EU, you can complain to your local data protection authority. If you're in India, you can raise a grievance with us at the same address, and then with the Data Protection Board of India. We'd appreciate the chance to fix it first.</p>
+</section>
+<section id="children"><h2><span>11</span>Children</h2>
+<p>Our site and services are for business professionals. They are not meant for anyone under 18, and we do not knowingly collect their data.</p>
+</section>
+<section id="changes"><h2><span>12</span>Changes to this policy</h2>
+<p>If we change this policy, we'll update the date at the top. If the change is significant, we'll say so on this page.</p>
+</section>
+</main>
+<footer><div class="in">
+  <span>&copy; <span id="yr">2026</span> Ferro (Samarth Sharma), sole proprietorship, New Delhi, India.</span>
+  <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a></span>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
