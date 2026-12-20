@@ -382,7 +382,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap">
-      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" id="heroMark">referrals</span></span></h1>
+      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" id="heroMark" data-focus>referrals</span></span></h1>
       <p class="tagline rv" style="transition-delay:.06s">Anyone can send a cold email. We write the one that gets opened.</p>
       <p class="lede rv" style="transition-delay:.1s">We write outbound for video production studios. You get a ready-to-send sequence built around your films, your best clients and the work you want more of.</p>
       <div class="cta-row rv" style="transition-delay:.16s">
@@ -799,17 +799,19 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
   const vf = $('#vf'), corners = $$('i', vf), focusEls = $$('[data-focus]'), tc = $('#tc');
   const lbls = { rec: $('.rec', vf), tc, meta: $('.meta', vf) };
-  const heroWord = focusEls[0], heroMark = $('#heroMark');
+  const heroMark = $('#heroMark'), heroBtn = $('[data-rewrite][data-focus]');
   const t0 = performance.now(), pad2 = n => String(n).padStart(2, '0');
   setInterval(() => { const f = Math.floor((performance.now() - t0) / 40), sec = Math.floor(f / 25);
     tc.textContent = `00:${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}:${pad2(f % 25)}`; }, 40);
   // the hero word only takes focus once a reader has reached it (same timing as its fill)
-  let heroReady = false;
+  let heroPhase = 0; // 0: full frame, 1: "referrals", 2: "Get a free rewrite"
   // once "referrals" has filled and its underline has drawn, hold the full frame 0.5s, then pull focus onto it
   heroMark.addEventListener('markstart', e => {
-    setTimeout(() => { heroReady = true; kick(); }, reduce ? 0 : (e.detail.end + 0.5) * 1000);
+    const t1 = reduce ? 0 : (e.detail.end + 0.5) * 1000;
+    setTimeout(() => { heroPhase = Math.max(heroPhase, 1); kick(); }, t1);
+    setTimeout(() => { heroPhase = 2; kick(); }, t1 + 1800);
   }, { once: true });
-  if (!heroMark) heroReady = true;
+  if (!heroMark) heroPhase = 2;
   const small = () => innerWidth < 600;
   const frame = () => {
     const m = small() ? 12 : 24, top = small() ? 92 : 104;
@@ -831,7 +833,8 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     let best = null, bestD = Infinity, bestEl = null;
     if (atEnd) { best = rectOf(vfLogo); bestEl = vfLogo; }
     else focusEls.forEach(el => {
-      if (el === heroWord && !heroReady) return;
+      if (el === heroMark && heroPhase !== 1) return;
+      if (el === heroBtn && heroPhase < 2) return;
       if (el === vfLogo) return; // the logo is the last stop, held for the end of the page
       const r = rectOf(el);
       if (!r.width) return;
