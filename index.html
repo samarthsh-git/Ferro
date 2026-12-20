@@ -382,14 +382,14 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap">
-      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" data-focus>referrals</span></span></h1>
+      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" id="heroMark">referrals</span></span></h1>
       <p class="tagline rv" style="transition-delay:.06s">Anyone can send a cold email. We write the one that gets opened.</p>
       <p class="lede rv" style="transition-delay:.1s">We write outbound for video production studios. You get a ready-to-send sequence built around your films, your best clients and the work you want more of.</p>
       <div class="cta-row rv" style="transition-delay:.16s">
         <button type="button" class="btn btn-dark btn-lg magnetic" data-book>
           <span class="label">Book a discovery call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
         </button>
-        <a href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" class="btn btn-ghost btn-lg" data-rewrite>Get a free rewrite</a>
+        <a href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" class="btn btn-ghost btn-lg" data-rewrite data-focus="box">Get a free rewrite</a>
       </div>
       <div class="hero-foot rv" style="transition-delay:.24s" aria-label="At a glance">
         <span>Built only for video studios</span><span>Corporate &amp; brand video</span><span>Founder-led studios</span>
@@ -401,7 +401,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   <section class="about" id="about">
     <div class="wrap">
       <p class="eyebrow rv">Who we serve</p>
-      <h2 class="rv">Built for studios that sell to <span class="mark" data-mark="underline" data-focus>businesses</span>.</h2>
+      <h2 class="rv">Built for <span data-focus>studios</span> that sell to <span class="mark" data-mark="underline">businesses</span>.</h2>
       <p class="sub rv">Production studios that make corporate and brand films and want a steady flow of new prospects beyond referrals.</p>
       <div class="svc icp-cards">
         <article class="rv"><h3>Corporate video studios</h3><p>Brand films, company stories and internal comms for in-house teams.</p></article>
@@ -480,7 +480,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   <section class="talk" id="talk">
     <div class="wrap talk-card">
       <div>
-        <h2 class="rv"><span class="mark" data-mark="fill" data-text="Let's talk" data-focus>Let's talk</span></h2>
+        <h2 class="rv"><span class="mark" data-mark="fill" data-text="Let's talk">Let's talk</span></h2>
         <p class="rv">Tell us about your studio and the clients you want next. We'll tell you straight whether outbound can get you there.</p>
         <div class="cta-row rv">
           <button type="button" class="btn btn-dark btn-lg magnetic" data-book data-focus="box">
@@ -505,7 +505,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     <div class="foot">
       <div>
         <h3>In a nutshell</h3>
-        <p>Outbound for video production studios that want more than referrals.</p>
+        <p>outbound for video production studios that want more than referrals.</p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -799,17 +799,17 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
   const vf = $('#vf'), corners = $$('i', vf), focusEls = $$('[data-focus]'), tc = $('#tc');
   const lbls = { rec: $('.rec', vf), tc, meta: $('.meta', vf) };
-  const heroWord = focusEls[0];
+  const heroWord = focusEls[0], heroMark = $('#heroMark');
   const t0 = performance.now(), pad2 = n => String(n).padStart(2, '0');
   setInterval(() => { const f = Math.floor((performance.now() - t0) / 40), sec = Math.floor(f / 25);
     tc.textContent = `00:${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}:${pad2(f % 25)}`; }, 40);
   // the hero word only takes focus once a reader has reached it (same timing as its fill)
   let heroReady = false;
   // once "referrals" has filled and its underline has drawn, hold the full frame 0.5s, then pull focus onto it
-  heroWord.addEventListener('markstart', e => {
+  heroMark.addEventListener('markstart', e => {
     setTimeout(() => { heroReady = true; kick(); }, reduce ? 0 : (e.detail.end + 0.5) * 1000);
   }, { once: true });
-  if (!heroWord.dataset.mark) heroReady = true;
+  if (!heroMark) heroReady = true;
   const small = () => innerWidth < 600;
   const frame = () => {
     const m = small() ? 12 : 24, top = small() ? 92 : 104;
@@ -916,7 +916,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
 <script>
 addEventListener('DOMContentLoaded', () => {
   if (!window.Lenis || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -104 } });
+  const lenis = window.__lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 });
@@ -968,6 +968,35 @@ addEventListener('DOMContentLoaded', () => {
   // close only once the page has really moved, so a smooth scroll still settling doesn't shut it straight away
   let openY = 0;
   addEventListener('scroll', () => owner && Math.abs(scrollY - openY) > 60 && close(), { passive: true });
+})();
+</script>
+<script>
+/* In-page links scroll smoothly without putting #top, #about etc. in the address bar */
+(() => {
+  const OFFSET = 104;
+  const go = (id, smooth) => {
+    const el = id === 'top' ? null : document.getElementById(id);
+    if (id !== 'top' && !el) return false;
+    const y = el ? Math.max(0, el.getBoundingClientRect().top + scrollY - OFFSET) : 0;
+    if (window.__lenis && smooth) window.__lenis.scrollTo(y);
+    else scrollTo({ top: y, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    if (el && id === 'main') { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+    return true;
+  };
+  const clean = () => { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); };
+  document.addEventListener('click', ev => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!id) return;
+    if (go(id, true)) { ev.preventDefault(); clean(); }
+  });
+  // an old link with a hash still lands on its section, then the hash is removed
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    addEventListener('load', () => { go(id, false); clean(); }, { once: true });
+  }
 })();
 </script>
 </body>
