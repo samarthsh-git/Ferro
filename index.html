@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ferro · Outbound copy for video production studios</title>
+<title>Ferro · Outbound Copy for Video Production Studios</title>
 <meta name="description" content="Ferro writes outbound for video production studios: ready-to-send cold email sequences built around your films, your best clients and the work you want more of.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ferrohq.com/">
-<meta property="og:title" content="Ferro · Outbound copy for video production studios">
+<meta property="og:title" content="Ferro · Outbound Copy for Video Production Studios">
 <meta property="og:description" content="We write outbound for video production studios. Send us the cold email you use today and we'll rewrite it for free.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#fbfaf7">
@@ -82,6 +82,8 @@ a{color:inherit}
 .nav.scrolled{box-shadow:0 1px 2px rgba(22,21,18,.04),0 8px 24px -8px rgba(22,21,18,.12)}
 .wordmark{font-weight:700;font-size:26px;letter-spacing:-.045em;text-decoration:none;line-height:1;display:flex;align-items:baseline;transform-origin:50% 100%}
 .wordmark span{color:var(--accent)}
+/* the full stop is its own box so it can dodge the cursor (JS) */
+.wordmark span,.giant span{display:inline-block}
 
 .tabs{position:absolute;left:50%;transform:translateX(-50%);display:none;align-items:center;padding:4px;
   border-radius:var(--r-pill);background:rgba(22,21,18,.04)}
@@ -224,6 +226,7 @@ section{position:relative}
 /* camera viewfinder: four corners that frame the page, then glide to each section's keyword */
 .vf{position:fixed;inset:0;z-index:40;pointer-events:none;--c:rgba(22,21,18,.78);--bw:3px;opacity:0;transition:opacity .7s var(--ease-out)}
 .vf.on{opacity:1}
+.vf.top{z-index:51}
 .vf i{position:absolute;left:0;top:0;width:var(--arm,48px);height:var(--arm,48px);border:0 solid var(--c);
   transition:border-color .45s;will-change:transform}
 .vf i:nth-child(1){border-top-width:var(--bw);border-left-width:var(--bw)}
@@ -241,7 +244,7 @@ section{position:relative}
 @media (prefers-reduced-motion:reduce){.vf .rec::before{animation:none}}
 /* cursor glow, ported from the original ferrohq.com */
 .glow{position:fixed;left:0;top:0;width:1200px;height:1200px;margin:-600px 0 0 -600px;z-index:9998;pointer-events:none;
-  border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,18,.22),rgba(255,77,18,.09) 38%,transparent 68%);mix-blend-mode:multiply;
+  border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,18,.15),rgba(255,77,18,.09) 38%,transparent 68%);mix-blend-mode:multiply;
   opacity:0;transition:opacity .6s}
 .glow.on{opacity:1;will-change:transform}
 .about .sub{margin:var(--s4) 0 0;max-width:60ch;color:var(--muted);font-size:clamp(17px,1.6vw,19px)}
@@ -340,7 +343,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     <a href="#commitment">Why Ferro</a>
   </nav>
   <div class="nav-right">
-    <button type="button" class="btn btn-dark btn-sm magnetic js-book" data-book>
+    <button type="button" class="btn btn-dark btn-sm js-book" data-book data-hoverframe>
       <span class="label">Book a call</span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
     </button>
     <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -366,7 +369,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
       <p class="tagline rv" style="transition-delay:.06s">Anyone can send a cold email. We write the one that gets opened.</p>
       <p class="lede rv" style="transition-delay:.1s">We write outbound for video production studios. You get a ready-to-send sequence built around your films, your best clients and the work you want more of.</p>
       <div class="cta-row rv" style="transition-delay:.16s">
-        <button type="button" class="btn btn-dark btn-lg magnetic" data-book>
+        <button type="button" class="btn btn-dark btn-lg" data-book data-hoverframe>
           <span class="label">Book a discovery call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
         </button>
         <a href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" class="btn btn-ghost btn-lg" data-rewrite data-focus="box">Get a free rewrite</a>
@@ -753,6 +756,76 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
   }
 
+  /* ── Playful dot: when the cursor comes near, the orange full stop in both logos flies off and wanders
+        around and over the word on a random, curving path, keeping clear of the cursor. Cursor gone: it flies home ── */
+  if (fine && !reduce) {
+    const dots = [
+      { el: $('.nav .wordmark span'), box: $('.nav .wordmark'), clip: $('#nav') }, // the nav dot stays inside the nav pill
+      { el: $('#giant span'), box: $('#giant'), clip: null }
+    ].filter(d => d.el).map(d => Object.assign(d, { x: 0, y: 0, vx: 0, vy: 0, wx: 0, wy: 0, wt: 0, playing: false, until: 0 }));
+    let mx = -1e4, my = -1e4, dotRaf = null, dotLast = 0;
+    const SK = 260, SD = 13; // the spring home: overshoots and wobbles a little
+    // the dot's resting centre, the area it may roam (relative to rest), and its size
+    function geo(d) {
+      const em = parseFloat(getComputedStyle(d.el).fontSize), r = d.el.getBoundingClientRect(), b = d.box.getBoundingClientRect();
+      const hx = r.left + r.width / 2 - d.x, hy = r.top + r.height * 0.68 - d.y;
+      let pad = Math.max(10, em * 0.12), top = b.top - pad, bot = b.bottom + pad;
+      if (d.clip) { const c = d.clip.getBoundingClientRect(); top = c.top + 10; bot = c.bottom - 10; }
+      return { em, hx, hy, minX: b.left - pad - hx, maxX: b.right + pad - hx, minY: top - hy, maxY: bot - hy,
+               near: Math.max(40, em * 0.35), b };
+    }
+    // next place to fly to: a few random spots in the area, keep the one furthest from the cursor
+    function waypoint(d, g) {
+      let best = null, bestD = -1;
+      for (let i = 0; i < 4; i++) {
+        const x = g.minX + Math.random() * (g.maxX - g.minX), y = g.minY + Math.random() * (g.maxY - g.minY);
+        const dd = Math.hypot(g.hx + x - mx, g.hy + y - my);
+        if (dd > bestD) { bestD = dd; best = [x, y]; }
+      }
+      d.wx = best[0]; d.wy = best[1]; d.wt = performance.now() + 500 + Math.random() * 900;
+    }
+    function dotLoop(now) {
+      const dt = Math.min(0.034, dotLast ? (now - dotLast) / 1000 : 0.016); dotLast = now;
+      let busy = false;
+      for (const d of dots) {
+        const g = geo(d);
+        const inside = mx > g.b.left - g.near && mx < g.b.right + g.near && my > g.b.top - g.near && my < g.b.bottom + g.near;
+        if (inside) { if (!d.playing) waypoint(d, g); d.playing = true; d.until = now + 500; } // keeps buzzing 0.5 s after the cursor leaves
+        else if (d.playing && now > d.until) d.playing = false;
+        if (d.playing) {
+          const speed = Math.max(150, g.em * 2.2);
+          if (now > d.wt || Math.hypot(d.wx - d.x, d.wy - d.y) < g.em * 0.08) waypoint(d, g);
+          let ax = d.wx - d.x, ay = d.wy - d.y; const al = Math.hypot(ax, ay) || 1;
+          let tx = ax / al * speed, ty = ay / al * speed;
+          // flee: the closer the cursor, the harder it veers away
+          const fx = g.hx + d.x - mx, fy = g.hy + d.y - my, fd = Math.hypot(fx, fy) || 1, flee = g.em * 0.9 + 30;
+          if (fd < flee) { const k = (1 - fd / flee) * speed * 2.5; tx += fx / fd * k; ty += fy / fd * k; }
+          // steer rather than snap, so the path curves
+          d.vx += (tx - d.vx) * Math.min(1, dt * 5); d.vy += (ty - d.vy) * Math.min(1, dt * 5);
+          d.x += d.vx * dt; d.y += d.vy * dt;
+          // stay in the area: soft walls
+          if (d.x < g.minX) { d.x = g.minX; d.vx = Math.abs(d.vx) * 0.5; } if (d.x > g.maxX) { d.x = g.maxX; d.vx = -Math.abs(d.vx) * 0.5; }
+          if (d.y < g.minY) { d.y = g.minY; d.vy = Math.abs(d.vy) * 0.5; } if (d.y > g.maxY) { d.y = g.maxY; d.vy = -Math.abs(d.vy) * 0.5; }
+          busy = true;
+        } else { // fly home on the spring
+          d.vx += (-d.x * SK - d.vx * SD) * dt; d.vy += (-d.y * SK - d.vy * SD) * dt;
+          d.x += d.vx * dt; d.y += d.vy * dt;
+          if (Math.abs(d.x) > 0.1 || Math.abs(d.y) > 0.1 || Math.abs(d.vx) > 0.1 || Math.abs(d.vy) > 0.1) busy = true;
+          else { d.x = d.y = d.vx = d.vy = 0; }
+        }
+        d.el.style.transform = d.x || d.y ? `translate(${d.x.toFixed(2)}px,${d.y.toFixed(2)}px)` : '';
+      }
+      if (busy) dotRaf = requestAnimationFrame(dotLoop); else { dotRaf = null; dotLast = 0; }
+    }
+    const dotKick = () => { if (!dotRaf) dotRaf = requestAnimationFrame(dotLoop); };
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      mx = e.clientX; my = e.clientY;
+      if (!dotRaf && dots.some(d => { const b = d.box.getBoundingClientRect(), n = 160; return mx > b.left - n && mx < b.right + n && my > b.top - n && my < b.bottom + n; })) dotKick();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; });
+  }
+
   /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
   const vf = $('#vf'), corners = $$('i', vf), focusEls = $$('[data-focus]'), tc = $('#tc');
   const lbls = { rec: $('.rec', vf), tc, meta: $('.meta', vf) };
@@ -782,12 +855,19 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     return { x: m, y: top, w: innerWidth - m * 2, h: innerHeight - top - m };
   };
   const vfLogo = $('#giant');
+  // hovering a booking button pulls the frame onto it; leaving lets it glide back to where it was
+  let hoverEl = null;
+  if (fine) $$('[data-hoverframe]').forEach(b => {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; hoverEl = b; if (b.closest('#nav')) vf.classList.add('top'); kick(); });
+    b.addEventListener('pointerleave', () => { if (hoverEl === b) { hoverEl = null; kick(); } });
+  });
   // the box a keyword takes up: text extent for words, the element itself for a button
   function rectOf(el) {
     if (el.dataset.focus === 'text') { // width from the letters, height from the tight line box
-      const r = document.createRange(); r.selectNodeContents(el);
+      const r = document.createRange(), dot = $('span', el); r.selectNodeContents(el);
+      if (dot) r.setEndBefore(dot); // the dot may be dodging the cursor: count its resting width, not where it is
       const t = r.getBoundingClientRect(), e = el.getBoundingClientRect();
-      return { left: t.left, width: t.width, top: e.top, height: e.height };
+      return { left: t.left, width: t.width + (dot ? dot.offsetWidth : 0), top: e.top, height: e.height };
     }
     return el.getBoundingClientRect();
   }
@@ -795,7 +875,8 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     const mid = innerHeight * 0.5, band = innerHeight * 0.36;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 48;
     let best = null, bestD = Infinity, bestEl = null;
-    if (atEnd) { best = rectOf(vfLogo); bestEl = vfLogo; }
+    if (hoverEl) { best = hoverEl.getBoundingClientRect(); bestEl = hoverEl; }
+    else if (atEnd) { best = rectOf(vfLogo); bestEl = vfLogo; }
     else focusEls.forEach(el => {
       if (el === heroMark && heroPhase !== 1) return;
       if (el === heroBtn && heroPhase < 2) return;
@@ -807,7 +888,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     });
     if (!best) return { box: frame(), focus: false };
     let px, pt, pb;
-    if (bestEl.dataset.focus === 'box') { px = pt = pb = small() ? 8 : 12; }
+    if (bestEl === hoverEl || bestEl.dataset.focus === 'box') { px = pt = pb = small() ? 8 : 12; }
     else if (bestEl === vfLogo) { const em = parseFloat(getComputedStyle(vfLogo).fontSize); px = em * 0.05; pt = em * 0.02; pb = em * 0.02; }
     else { const em = parseFloat(getComputedStyle(bestEl).fontSize); px = em * 0.22; pt = em * 0.06; pb = bestEl.dataset.mark ? em * 0.34 : em * 0.16; }
     return { box: { x: best.left - px, y: best.top - pt, w: best.width + px * 2, h: best.height + pt + pb }, focus: true };
@@ -852,7 +933,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
       else { cur[key] = t.box[key]; vel[key] = 0; }
     }
     place(cur, t.focus);
-    if (moving) vfRaf = requestAnimationFrame(vfLoop); else { vfRaf = null; lastFrame = 0; }
+    if (moving) vfRaf = requestAnimationFrame(vfLoop); else { vfRaf = null; lastFrame = 0; if (!hoverEl) vf.classList.remove('top'); }
   }
   function kick() { lastActive = performance.now(); if (started && !vfRaf && !document.hidden) vfRaf = requestAnimationFrame(vfLoop); }
   place(cur, false);
