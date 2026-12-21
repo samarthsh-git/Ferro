@@ -756,74 +756,42 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
   }
 
-  /* ── Playful dot: when the cursor comes near, the orange full stop in both logos flies off and wanders
-        around and over the word on a random, curving path, keeping clear of the cursor. Cursor gone: it flies home ── */
+  /* ── Playful dot: the orange full stop in both logos dodges the cursor, then springs home ── */
   if (fine && !reduce) {
-    const dots = [
-      { el: $('.nav .wordmark span'), box: $('.nav .wordmark'), clip: $('#nav') }, // the nav dot stays inside the nav pill
-      { el: $('#giant span'), box: $('#giant'), clip: null }
-    ].filter(d => d.el).map(d => Object.assign(d, { x: 0, y: 0, vx: 0, vy: 0, wx: 0, wy: 0, wt: 0, playing: false, until: 0 }));
-    let mx = -1e4, my = -1e4, dotRaf = null, dotLast = 0;
-    const SK = 260, SD = 13; // the spring home: overshoots and wobbles a little
-    // the dot's resting centre, the area it may roam (relative to rest), and its size
-    function geo(d) {
-      const em = parseFloat(getComputedStyle(d.el).fontSize), r = d.el.getBoundingClientRect(), b = d.box.getBoundingClientRect();
-      const hx = r.left + r.width / 2 - d.x, hy = r.top + r.height * 0.68 - d.y;
-      let pad = Math.max(10, em * 0.12), top = b.top - pad, bot = b.bottom + pad;
-      if (d.clip) { const c = d.clip.getBoundingClientRect(); top = c.top + 10; bot = c.bottom - 10; }
-      return { em, hx, hy, minX: b.left - pad - hx, maxX: b.right + pad - hx, minY: top - hy, maxY: bot - hy,
-               near: Math.max(40, em * 0.35), b };
-    }
-    // next place to fly to: a few random spots in the area, keep the one furthest from the cursor
-    function waypoint(d, g) {
-      let best = null, bestD = -1;
-      for (let i = 0; i < 4; i++) {
-        const x = g.minX + Math.random() * (g.maxX - g.minX), y = g.minY + Math.random() * (g.maxY - g.minY);
-        const dd = Math.hypot(g.hx + x - mx, g.hy + y - my);
-        if (dd > bestD) { bestD = dd; best = [x, y]; }
-      }
-      d.wx = best[0]; d.wy = best[1]; d.wt = performance.now() + 500 + Math.random() * 900;
-    }
-    function dotLoop(now) {
+    const dots = [$('.nav .wordmark span'), $('#giant span')].filter(Boolean).map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }));
+    let dotRaf = null, dotLast = 0;
+    const SK = 260, SD = 13; // a loose spring: overshoots and wobbles a little on the way home
+    const dotLoop = now => {
       const dt = Math.min(0.034, dotLast ? (now - dotLast) / 1000 : 0.016); dotLast = now;
-      let busy = false;
+      let moving = false;
       for (const d of dots) {
-        const g = geo(d);
-        const inside = mx > g.b.left - g.near && mx < g.b.right + g.near && my > g.b.top - g.near && my < g.b.bottom + g.near;
-        if (inside) { if (!d.playing) waypoint(d, g); d.playing = true; d.until = now + 500; } // keeps buzzing 0.5 s after the cursor leaves
-        else if (d.playing && now > d.until) d.playing = false;
-        if (d.playing) {
-          const speed = Math.max(150, g.em * 2.2);
-          if (now > d.wt || Math.hypot(d.wx - d.x, d.wy - d.y) < g.em * 0.08) waypoint(d, g);
-          let ax = d.wx - d.x, ay = d.wy - d.y; const al = Math.hypot(ax, ay) || 1;
-          let tx = ax / al * speed, ty = ay / al * speed;
-          // flee: the closer the cursor, the harder it veers away
-          const fx = g.hx + d.x - mx, fy = g.hy + d.y - my, fd = Math.hypot(fx, fy) || 1, flee = g.em * 0.9 + 30;
-          if (fd < flee) { const k = (1 - fd / flee) * speed * 2.5; tx += fx / fd * k; ty += fy / fd * k; }
-          // steer rather than snap, so the path curves
-          d.vx += (tx - d.vx) * Math.min(1, dt * 5); d.vy += (ty - d.vy) * Math.min(1, dt * 5);
-          d.x += d.vx * dt; d.y += d.vy * dt;
-          // stay in the area: soft walls
-          if (d.x < g.minX) { d.x = g.minX; d.vx = Math.abs(d.vx) * 0.5; } if (d.x > g.maxX) { d.x = g.maxX; d.vx = -Math.abs(d.vx) * 0.5; }
-          if (d.y < g.minY) { d.y = g.minY; d.vy = Math.abs(d.vy) * 0.5; } if (d.y > g.maxY) { d.y = g.maxY; d.vy = -Math.abs(d.vy) * 0.5; }
-          busy = true;
-        } else { // fly home on the spring
-          d.vx += (-d.x * SK - d.vx * SD) * dt; d.vy += (-d.y * SK - d.vy * SD) * dt;
-          d.x += d.vx * dt; d.y += d.vy * dt;
-          if (Math.abs(d.x) > 0.1 || Math.abs(d.y) > 0.1 || Math.abs(d.vx) > 0.1 || Math.abs(d.vy) > 0.1) busy = true;
-          else { d.x = d.y = d.vx = d.vy = 0; }
-        }
+        d.vx += ((d.tx - d.x) * SK - d.vx * SD) * dt; d.vy += ((d.ty - d.y) * SK - d.vy * SD) * dt;
+        d.x += d.vx * dt; d.y += d.vy * dt;
+        if (Math.abs(d.tx - d.x) > 0.1 || Math.abs(d.ty - d.y) > 0.1 || Math.abs(d.vx) > 0.1 || Math.abs(d.vy) > 0.1) moving = true;
+        else { d.x = d.tx; d.y = d.ty; d.vx = d.vy = 0; }
         d.el.style.transform = d.x || d.y ? `translate(${d.x.toFixed(2)}px,${d.y.toFixed(2)}px)` : '';
       }
-      if (busy) dotRaf = requestAnimationFrame(dotLoop); else { dotRaf = null; dotLast = 0; }
-    }
+      if (moving) dotRaf = requestAnimationFrame(dotLoop); else { dotRaf = null; dotLast = 0; }
+    };
     const dotKick = () => { if (!dotRaf) dotRaf = requestAnimationFrame(dotLoop); };
     addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
-      mx = e.clientX; my = e.clientY;
-      if (!dotRaf && dots.some(d => { const b = d.box.getBoundingClientRect(), n = 160; return mx > b.left - n && mx < b.right + n && my > b.top - n && my < b.bottom + n; })) dotKick();
+      for (const d of dots) {
+        const em = parseFloat(getComputedStyle(d.el).fontSize), r = d.el.getBoundingClientRect();
+        // where the dot sits at rest (its box minus the current dodge); the glyph sits low in its box
+        const cx = r.left + r.width / 2 - d.x, cy = r.top + r.height * 0.68 - d.y;
+        const reach = Math.max(70, em * 0.9), most = Math.max(16, em * 0.3);
+        const dx = cx - e.clientX, dy = cy - e.clientY, dist = Math.hypot(dx, dy);
+        let tx = 0, ty = 0;
+        if (dist < reach) {
+          const f = 1 - dist / reach, push = most * f * (2 - f); // stronger the closer the cursor gets
+          const ux = dist > 1 ? dx / dist : 1, uy = dist > 1 ? dy / dist : -1;
+          tx = ux * push; ty = uy * push;
+        }
+        if (tx !== d.tx || ty !== d.ty) { d.tx = tx; d.ty = ty; dotKick(); }
+      }
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; });
+    document.documentElement.addEventListener('pointerleave', () => { dots.forEach(d => { d.tx = d.ty = 0; }); dotKick(); });
   }
 
   /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
