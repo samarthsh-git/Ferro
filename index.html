@@ -9,10 +9,17 @@
 <meta property="og:url" content="https://ferrohq.com/">
 <meta property="og:title" content="Ferro · Outbound Copy for Video Production Studios">
 <meta property="og:description" content="We write outbound for video production studios. Send us the cold email you use today and we'll rewrite it for free.">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Ferro">
+<meta property="og:image" content="https://ferrohq.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ferro. we fill the gaps between referrals. Outbound for founder-led video production studios.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ferrohq.com/og.png">
 <meta name="theme-color" content="#efebe2">
 <link rel="canonical" href="https://ferrohq.com/">
 <link rel="icon" type="image/png" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,10 +31,11 @@
   --ink:#161512;
   --ink-2:#3d3a34;
   --muted:#6b675f;          /* 5.6:1 on --paper */
-  --line:#e7e4dd;
+  --line:#dcd6cb;
   --paper:#efebe2;
   --card:#ffffff;
   --accent:#ff4d12;
+  --accent-text:#fa3e00;   /* same orange, a touch deeper: 3:1 on --paper for large text, marks, focus rings */
   --accent-ink:#c2360a;     /* accent dark enough for small text */
   --night:#161512;
   --night-muted:#a9a49a;
@@ -56,7 +64,7 @@ body{
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 ::selection{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
 .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--s3)}
 @media (min-width:900px){.wrap{padding:0 var(--s5)}}
 
@@ -112,9 +120,10 @@ a{color:inherit}
 .mailpick{position:absolute;top:0;left:0;z-index:60;min-width:240px;padding:6px;background:#fff;border:1px solid rgba(22,21,18,.12);border-radius:16px;
   box-shadow:0 18px 40px -12px rgba(22,21,18,.25);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease-out),visibility 0s .25s;pointer-events:none;visibility:hidden}
 .mailpick.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .25s var(--ease-out),visibility 0s}
-.mailpick p{margin:6px 12px 8px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(22,21,18,.5)}
-.mailpick a,.mailpick button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;border-radius:10px;font:500 15px/1.2 inherit;color:var(--ink);cursor:pointer;text-decoration:none}
+.mailpick p{margin:6px 12px 8px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mailpick a,.mailpick button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;border-radius:10px;font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);cursor:pointer;text-decoration:none}
 .mailpick a:hover,.mailpick button:hover,.mailpick a:focus-visible,.mailpick button:focus-visible{background:rgba(22,21,18,.06);outline:none}
+.mailpick a:focus-visible,.mailpick button:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
 .btn-ghost:hover{border-color:var(--ink)}
 .btn-sm{height:48px;padding:0 20px;font-size:14px}
 .btn-lg{height:60px;padding:0 32px;font-size:17px}
@@ -153,28 +162,30 @@ a{color:inherit}
   text-decoration:none;font-size:18px;font-weight:600}
 .menu a:hover{background:var(--paper)}
 .menu .btn{width:100%;margin-top:8px}
+@media (max-height:500px){.menu{top:76px;max-height:calc(100dvh - 88px)}.menu a{padding:10px 20px;font-size:16px}.menu .btn{height:44px;margin-top:4px}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .scrim{position:fixed;inset:0;z-index:48;background:rgba(22,21,18,.12);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .scrim.open{opacity:1;visibility:visible;transition:opacity .3s}
 
 /* ─────────────────────────────────────────────
    Hand-drawn marks (drawn in pixel space by JS)
    ───────────────────────────────────────────── */
-.mark{position:relative;display:inline-block;white-space:nowrap;color:var(--accent)}
+.mark{position:relative;display:inline-block;white-space:nowrap;color:var(--accent-text)}
 .mark > svg{position:absolute;pointer-events:none;overflow:visible;left:0;top:0}
 .mark path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 /* outline fill + one underline: both run on the same 1.3s curve */
 /* outer outline only: a thick stroke sits behind, and a paper-coloured copy of the word covers its inner half,
    so the crossbars of e, f and t don't show inside the letters */
-.mark[data-mark="fill"]{color:transparent;-webkit-text-stroke:.05em var(--accent)}
+.mark[data-mark="fill"]{color:transparent;-webkit-text-stroke:.05em var(--accent-text)}
 .mark[data-mark="fill"]::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;
   color:transparent;-webkit-text-stroke:0;
-  background:linear-gradient(var(--accent),var(--accent)) left/0% 100% no-repeat,linear-gradient(var(--paper),var(--paper));
+  background:linear-gradient(var(--accent-text),var(--accent-text)) left/0% 100% no-repeat,linear-gradient(var(--paper),var(--paper));
   -webkit-background-clip:text;background-clip:text}
-.mark[data-mark="fill"] path{stroke:var(--accent)}
+.mark[data-mark="fill"] path{stroke:var(--accent-text)}
 .mark[data-mark="fill"]{letter-spacing:.012em}
 .mark[data-mark="fill"].drawn::after{animation:markFill var(--dur,1.8s) cubic-bezier(.65,0,.35,1) var(--delay,.15s) both}
 @keyframes markFill{from{background-size:0% 100%,100% 100%}99%{background-size:100% 100%,100% 100%}to{background-size:100% 100%,0% 0%}}
-.no-js .mark[data-mark="fill"]::after{background:var(--accent);-webkit-background-clip:text;background-clip:text}
+.no-js .mark[data-mark="fill"]::after{background:var(--accent-text);-webkit-background-clip:text;background-clip:text}
 @media (prefers-reduced-motion:reduce){.mark[data-mark="fill"].drawn::after{animation:none;background-size:100% 100%,0% 0%}}
 
 /* ─────────────────────────────────────────────
@@ -204,7 +215,7 @@ section{position:relative}
 .about{padding:var(--s7) 0 var(--s8)}
 .about h2{margin:0;max-width:22ch;font-size:clamp(32px,4.6vw,60px);line-height:1.22;letter-spacing:-.028em;font-weight:700}
 .about h2 .mark{color:inherit}
-.about h2 .mark svg{color:var(--accent)}
+.about h2 .mark svg{color:var(--accent-text)}
 .services{padding:var(--s8) 0}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
 .svc article{padding:32px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
@@ -233,14 +244,16 @@ section{position:relative}
 .vf i:nth-child(2){border-top-width:var(--bw);border-right-width:var(--bw)}
 .vf i:nth-child(3){border-bottom-width:var(--bw);border-left-width:var(--bw)}
 .vf i:nth-child(4){border-bottom-width:var(--bw);border-right-width:var(--bw)}
-.vf.focus{--c:var(--accent);--bw:2.5px}
+.vf.focus{--c:var(--accent-text);--bw:2.5px}
 .vf .lbl{position:absolute;left:0;top:0;font:500 13px/1 var(--mono);letter-spacing:.08em;color:rgba(22,21,18,.8);opacity:0;transition:opacity .5s;display:flex;align-items:center;gap:8px;will-change:transform}
 .vf.live .lbl{opacity:1}
 .vf.focus .lbl{opacity:0}
 .vf .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:recBlink 1.2s steps(2) infinite}
 @keyframes recBlink{50%{opacity:0}}
 .vf:not(.live) .rec::before,.vf.focus .rec::before{animation-play-state:paused}
+.vf.idle .rec::before{animation:none}
 @media (max-width:600px){.vf .lbl{display:none}.vf{--bw:2.5px}}
+@media (max-height:600px){.vf .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.vf .rec::before{animation:none}}
 /* cursor glow, ported from the original ferrohq.com */
 .glow{position:fixed;left:0;top:0;width:1200px;height:1200px;margin:-600px 0 0 -600px;z-index:9998;pointer-events:none;
@@ -351,7 +364,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
 </header>
 
 <div class="scrim" id="scrim" aria-hidden="true"></div>
-<div class="menu" id="menu" role="dialog" aria-modal="false" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <a href="#about">Who we serve <span aria-hidden="true">→</span></a>
   <a href="#services">Services <span aria-hidden="true">→</span></a>
   <a href="#process">Process <span aria-hidden="true">→</span></a>
@@ -599,12 +612,29 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     menu.style.setProperty('--oy', (b.top + b.height / 2 - parseFloat(cs.top)) + 'px');
     menu.classList.add('open'); scrim.classList.add('open');
     burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
+    lockScroll(true);
+    $('a', menu).focus({ preventScroll: true });
   }
   function closeMenu() {
     if (!menu.classList.contains('open')) return;
     menu.classList.remove('open'); scrim.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
+    lockScroll(false);
   }
+  // keep the page behind the open menu still
+  function lockScroll(on) {
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
+  }
+  scrim.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  // Tab stays inside the open menu (burger, links, booking button)
+  addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !menu.classList.contains('open')) return;
+    const f = [burger, ...$$('a,button', menu)], i = f.indexOf(document.activeElement);
+    if (i === -1) return;
+    const n = (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+    e.preventDefault(); f[n].focus();
+  });
   burger.addEventListener('click', () => menu.classList.contains('open') ? closeMenu() : openMenu());
   scrim.addEventListener('click', closeMenu);
   $$('a', menu).forEach(a => a.addEventListener('click', closeMenu));
@@ -717,15 +747,27 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   marks.forEach(m => mio.observe(m.el));
 
   /* ── Process rail + steps light up as you scroll ── */
-  const steps = $$('.step'), railFill = $('#railFill'), stepsBox = $('#steps');
+  const steps = $$('.step'), railFill = $('#railFill'), stepsBox = $('#steps'), rail = railFill.parentNode;
+  // the rail runs from the first step's dot to the last one's; each step lights up as the fill reaches its dot
+  let stops = steps.map((_, i) => i / Math.max(1, steps.length - 1));
+  function layoutRail() {
+    // layout positions (offsetLeft/Top), so the steps' fade-in slide and the lit dot's scale don't skew them
+    const horizontal = innerWidth >= 900, nodes = steps.map(s => $('.node', s)), box = { width: stepsBox.clientWidth, height: stepsBox.clientHeight };
+    const mid = n => horizontal ? n.parentNode.offsetLeft + n.offsetLeft + n.offsetWidth / 2 : n.parentNode.offsetTop + n.offsetTop + n.offsetHeight / 2;
+    const a = mid(nodes[0]), z = mid(nodes[nodes.length - 1]), len = Math.max(1, z - a);
+    rail.style.right = horizontal ? (box.width - z) + 'px' : '';
+    rail.style.bottom = horizontal ? '' : (box.height - z) + 'px';
+    stops = nodes.map(n => (mid(n) - a) / len);
+  }
   function updateSteps() {
     const r = stepsBox.getBoundingClientRect();
     const vh = innerHeight;
     const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.1)));
     const horizontal = innerWidth >= 900;
     railFill.style.transform = horizontal ? `scaleX(${p})` : `scaleY(${p})`;
-    steps.forEach((s, i) => s.classList.toggle('on', p >= (horizontal ? i / 2.2 : i / 3) + 0.02));
+    steps.forEach((s, i) => s.classList.toggle('on', p >= Math.min(0.98, stops[i] + 0.02)));
   }
+  layoutRail(); fontsReady.then(() => { layoutRail(); updateSteps(); });
 
   /* ── Footer wordmark and nav logo lean with scroll speed (velocity tilt) ── */
   const giant = $('#giant'), logo = $('.nav .wordmark');
@@ -774,24 +816,26 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
       if (moving) dotRaf = requestAnimationFrame(dotLoop); else { dotRaf = null; dotLast = 0; }
     };
     const dotKick = () => { if (!dotRaf) dotRaf = requestAnimationFrame(dotLoop); };
-    addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
+    let px = -1e4, py = -1e4; // last cursor position, so scrolling under a still cursor re-checks the dots
+    const aim = () => {
       for (const d of dots) {
         const em = parseFloat(getComputedStyle(d.el).fontSize), r = d.el.getBoundingClientRect();
         // where the dot sits at rest (its box minus the current dodge); the glyph sits low in its box
         const cx = r.left + r.width / 2 - d.x, cy = r.top + r.height * 0.68 - d.y;
         const reach = Math.max(70, em * 0.9), most = Math.max(16, em * 0.3);
-        const dx = cx - e.clientX, dy = cy - e.clientY, dist = Math.hypot(dx, dy);
+        const dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy);
         let tx = 0, ty = 0;
         if (dist < reach) {
           const f = 1 - dist / reach, push = most * f * (2 - f); // stronger the closer the cursor gets
-          const ux = dist > 1 ? dx / dist : 1, uy = dist > 1 ? dy / dist : -1;
+          const ux = dist > 1 ? dx / dist : Math.SQRT1_2, uy = dist > 1 ? dy / dist : -Math.SQRT1_2;
           tx = ux * push; ty = uy * push;
         }
         if (tx !== d.tx || ty !== d.ty) { d.tx = tx; d.ty = ty; dotKick(); }
       }
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { dots.forEach(d => { d.tx = d.ty = 0; }); dotKick(); });
+    };
+    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; aim(); }, { passive: true });
+    addEventListener('scroll', () => { if (dots.some(d => d.tx || d.ty)) aim(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; dots.forEach(d => { d.tx = d.ty = 0; }); dotKick(); });
   }
 
   /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
@@ -803,9 +847,9 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   const tcDraw = () => { const f = Math.floor((performance.now() - t0) / 40), sec = Math.floor(f / 25);
     tc.textContent = `${pad2(Math.floor(sec / 3600) % 100)}:${pad2(Math.floor(sec / 60) % 60)}:${pad2(sec % 60)}:${pad2(f % 25)}`; };
   let tcTimer = null;
-  // runs only while the labels show: full frame, tab visible, wide screen, motion allowed
+  // runs only while the labels show: full frame, tab visible, wide screen, motion allowed, and not idle
   function tcSync() {
-    const show = !reduce && !document.hidden && !small() && vf.classList.contains('live') && !vf.classList.contains('focus');
+    const show = !reduce && !document.hidden && !small() && innerHeight > 600 && vf.classList.contains('live') && !vf.classList.contains('focus') && !vf.classList.contains('idle');
     if (show && !tcTimer) { tcDraw(); tcTimer = setInterval(tcDraw, 40); }
     else if (!show && tcTimer) { clearInterval(tcTimer); tcTimer = null; }
   }
@@ -866,10 +910,11 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
   let cur = { x: f0.x + f0.w * 0.35, y: f0.y + f0.h * 0.35, w: f0.w * 0.3, h: f0.h * 0.3 };
   const vel = { x: 0, y: 0, w: 0, h: 0 };
   let vfRaf = null, lastFrame = 0, started = false, lastActive = performance.now(), amp = 0;
+  let lastArm = -1;
   const BREATHE = 6000, FADE = 2000; // breathe for 6 s after the last scroll or mouse move, then ease to still over 2 s
   function place(b, focus) {
     const arm = focus ? Math.max(12, Math.min(34, b.h * 0.3)) : (small() ? 28 : 48);
-    vf.style.setProperty('--arm', arm + 'px');
+    if (arm !== lastArm) { vf.style.setProperty('--arm', arm + 'px'); lastArm = arm; }
     corners[0].style.transform = `translate3d(${b.x}px,${b.y}px,0)`;
     corners[1].style.transform = `translate3d(${b.x + b.w - arm}px,${b.y}px,0)`;
     corners[2].style.transform = `translate3d(${b.x}px,${b.y + b.h - arm}px,0)`;
@@ -901,15 +946,27 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
       else { cur[key] = t.box[key]; vel[key] = 0; }
     }
     place(cur, t.focus);
-    if (moving) vfRaf = requestAnimationFrame(vfLoop); else { vfRaf = null; lastFrame = 0; if (!hoverEl) vf.classList.remove('top'); }
+    if (moving) vfRaf = requestAnimationFrame(vfLoop);
+    else {
+      vfRaf = null; lastFrame = 0; if (!hoverEl) vf.classList.remove('top');
+      // nothing has moved for 8 s: the camera pauses (timecode holds, REC stops blinking) so an idle tab does no work
+      if (!t.focus) { vf.classList.add('idle'); tcSync(); }
+    }
   }
-  function kick() { lastActive = performance.now(); if (started && !vfRaf && !document.hidden) vfRaf = requestAnimationFrame(vfLoop); }
+  function kick() {
+    lastActive = performance.now();
+    if (vf.classList.contains('idle')) { vf.classList.remove('idle'); tcSync(); }
+    if (started && !vfRaf && !document.hidden) vfRaf = requestAnimationFrame(vfLoop);
+  }
   place(cur, false);
   setTimeout(() => { started = true; vf.classList.add('on'); kick(); }, 150);
   setTimeout(() => { vf.classList.add('live'); tcSync(); }, 900);
   addEventListener('resize', () => { kick(); tcSync(); }, { passive: true });
   if (fine) addEventListener('pointermove', e => { if (e.pointerType !== 'touch') kick(); }, { passive: true });
-  document.addEventListener('visibilitychange', () => { tcSync(); if (!document.hidden) kick(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && vfRaf) { cancelAnimationFrame(vfRaf); vfRaf = null; lastFrame = 0; }
+    tcSync(); if (!document.hidden) kick();
+  });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(kick);
   kick();
 
@@ -930,7 +987,7 @@ footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
     });
   }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { activeSection(); updateSteps(); current && movePill(current, true); }, { passive: true });
+  addEventListener('resize', () => { activeSection(); layoutRail(); updateSteps(); current && movePill(current, true); }, { passive: true });
   onScroll();
 })();
 </script>
@@ -961,40 +1018,88 @@ addEventListener('DOMContentLoaded', () => {
   };
   if (!matchMedia('(pointer: fine)').matches) return; // phones: the plain mailto link opens their mail app
   const pick = document.createElement('div');
-  pick.className = 'mailpick'; pick.setAttribute('role', 'menu');
-  pick.innerHTML = `<p>Email us your current cold email</p>
-    <a role="menuitem" href="${links.gmail}" target="_blank" rel="noopener">Open in Gmail</a>
-    <a role="menuitem" href="${links.outlook}" target="_blank" rel="noopener">Open in Outlook</a>
+  pick.className = 'mailpick'; pick.id = 'mailpick';
+  pick.setAttribute('role', 'menu'); pick.setAttribute('aria-label', 'Email us your current cold email');
+  pick.innerHTML = `<p aria-hidden="true">Email us your current cold email</p>
+    <a role="menuitem" href="${links.gmail}" target="_blank" rel="noopener">Open in Gmail<span class="sr-only"> (opens in a new tab)</span></a>
+    <a role="menuitem" href="${links.outlook}" target="_blank" rel="noopener">Open in Outlook<span class="sr-only"> (opens in a new tab)</span></a>
     <a role="menuitem" href="${links.app}">Use my mail app</a>
     <button type="button" role="menuitem" data-copy>Copy ${TO}</button>`;
   document.body.appendChild(pick);
-  let owner = null;
-  const close = () => { pick.classList.remove('open'); owner && owner.setAttribute('aria-expanded', 'false'); owner = null; };
+  const items = [...pick.querySelectorAll('[role="menuitem"]')], copyBtn = pick.querySelector('[data-copy]');
+  const COPY = 'Copy ' + TO;
+  let owner = null, openY = 0, copyTimer = 0, parkTimer = 0;
+  const close = (refocus) => {
+    if (!owner) return;
+    const b = owner;
+    pick.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); owner = null;
+    clearTimeout(copyTimer); copyBtn.textContent = COPY;
+    // once it has faded out, park it at the top-left so a hidden menu can't widen the page (e.g. after a resize)
+    clearTimeout(parkTimer); parkTimer = setTimeout(() => { if (!owner) { pick.style.left = '0px'; pick.style.top = '0px'; } }, 300);
+    if (refocus) b.focus({ preventScroll: true });
+  };
+  const open = (btn, focusLast) => {
+    clearTimeout(parkTimer);
+    owner = btn; btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect(), w = Math.max(240, r.width);
+    pick.style.minWidth = w + 'px';
+    pick.style.left = Math.max(scrollX + 16, Math.min(r.left + scrollX, scrollX + innerWidth - w - 16)) + 'px';
+    // open below the button, or above it when there isn't room below
+    const h = pick.offsetHeight, below = innerHeight - r.bottom, above = r.top;
+    const up = below < h + 16 && above > below;
+    pick.style.top = (up ? r.top + scrollY - h - 8 : r.bottom + scrollY + 8) + 'px';
+    pick.style.transformOrigin = up ? 'bottom' : 'top';
+    openY = scrollY;
+    pick.classList.add('open');
+    items[focusLast ? items.length - 1 : 0].focus({ preventScroll: true });
+  };
   document.querySelectorAll('[data-rewrite]').forEach(btn => {
-    btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mailpick');
     btn.addEventListener('click', ev => {
       ev.preventDefault();
       if (owner === btn) return close();
-      owner = btn; btn.setAttribute('aria-expanded', 'true');
-      const r = btn.getBoundingClientRect(), w = Math.max(240, r.width);
-      pick.style.minWidth = w + 'px';
-      pick.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - w - 16) + 'px';
-      pick.style.top = (r.bottom + scrollY + 8) + 'px';
-      openY = scrollY;
-      pick.classList.add('open');
-      pick.querySelector('a').focus({ preventScroll: true });
+      if (owner) close();
+      open(btn);
+    });
+    // keyboard: Space / Arrow Down open on the first item, Arrow Up on the last (Enter already clicks)
+    btn.addEventListener('keydown', ev => {
+      if (ev.key === ' ' || ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (owner !== btn) { if (owner) close(); open(btn, ev.key === 'ArrowUp'); } }
     });
   });
+  pick.addEventListener('keydown', ev => {
+    const i = items.indexOf(document.activeElement);
+    const to = k => { ev.preventDefault(); items[(k + items.length) % items.length].focus(); };
+    if (ev.key === 'ArrowDown') to(i + 1);
+    else if (ev.key === 'ArrowUp') to(i - 1);
+    else if (ev.key === 'Home') to(0);
+    else if (ev.key === 'End') to(items.length - 1);
+    else if (ev.key === 'Tab') close(true); // focus goes back to the button, then Tab carries on from there
+  });
+  // copy the address; if the browser won't allow it, show the address so it can be copied by hand
+  const fallbackCopy = () => {
+    const t = document.createElement('textarea'); t.value = TO; t.setAttribute('readonly', '');
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    t.remove(); copyBtn.focus({ preventScroll: true }); return ok;
+  };
+  const copied = ok => {
+    copyBtn.textContent = ok ? 'Copied ' + TO : 'Email us at ' + TO;
+    clearTimeout(copyTimer);
+    if (ok) copyTimer = setTimeout(() => close(true), 1200);
+  };
   pick.addEventListener('click', ev => {
-    const c = ev.target.closest('[data-copy]');
-    if (c) { navigator.clipboard && navigator.clipboard.writeText(TO).then(() => { c.textContent = 'Copied ' + TO; setTimeout(() => { c.textContent = 'Copy ' + TO; close(); }, 1200); }); return; }
+    if (ev.target.closest('[data-copy]')) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(TO).then(() => copied(true), () => copied(fallbackCopy()));
+      else copied(fallbackCopy());
+      return;
+    }
     if (ev.target.closest('a')) close();
   });
   document.addEventListener('click', ev => { if (owner && !pick.contains(ev.target) && !owner.contains(ev.target)) close(); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && owner) { const b = owner; close(); b.focus(); } });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && owner) close(true); });
   // close only once the page has really moved, so a smooth scroll still settling doesn't shut it straight away
-  let openY = 0;
   addEventListener('scroll', () => owner && Math.abs(scrollY - openY) > 60 && close(), { passive: true });
+  addEventListener('resize', () => close());
 })();
 </script>
 <script>
