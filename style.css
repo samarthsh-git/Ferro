@@ -325,3 +325,6 @@ html,body{background:var(--stage)}
 @media (max-width:820px){#theme.lit::before{inset:4px -7px}}
 @media (prefers-reduced-motion:reduce){#theme.lit::before{animation:fade-in-out 1.7s ease-in-out both}}
 html:not(.js) #theme{display:none}
+/* phone credits: everything must end above the big logo */
+@media (max-width:820px) and (max-aspect-ratio:85/100){.js .roll{top:calc(var(--navh) + 4.5vh)}.roll dl{gap:10px}.roll dl div{grid-template-columns:1fr 10em}.roll>p{font-size:15px;line-height:1.4;margin-top:22px}}
+@media (max-width:820px) and (max-height:640px) and (max-aspect-ratio:85/100){.js .roll{top:calc(var(--navh) + 8px)}.roll dl{gap:3px}.roll dl div{font-size:15px}.roll>p{font-size:13.5px;margin-top:10px}}
