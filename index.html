@@ -1,1136 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ferro · Outbound Copy for Video Production Studios</title>
-<meta name="description" content="Ferro writes outbound for video production studios: ready-to-send cold email sequences built around your films, your best clients and the work you want more of.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferro: you make the films, we find who needs them</title>
+<meta name="description" content="Ferro is a matchmaker for films and brands. We find the right ones for you and start the conversation.">
+<link rel="canonical" href="https://ferrohq.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ferrohq.com/">
-<meta property="og:title" content="Ferro · Outbound Copy for Video Production Studios">
-<meta property="og:description" content="We write outbound for video production studios. Send us the cold email you use today and we'll rewrite it for free.">
 <meta property="og:site_name" content="Ferro">
+<meta property="og:url" content="https://ferrohq.com/">
+<meta property="og:title" content="Ferro: you make the films, we find who needs them">
+<meta property="og:description" content="Ferro is a matchmaker for films and brands. We find the right ones for you and start the conversation.">
 <meta property="og:image" content="https://ferrohq.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ferro. we fill the gaps between referrals. Outbound for founder-led video production studios.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ferrohq.com/og.png">
-<meta name="theme-color" content="#efebe2">
-<link rel="canonical" href="https://ferrohq.com/">
-<link rel="icon" type="image/png" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ece6d9">
+<link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ─────────────────────────────────────────────
-   Tokens. One accent, warm neutrals, 8px spacing.
-   ───────────────────────────────────────────── */
-:root{
-  --ink:#161512;
-  --ink-2:#3d3a34;
-  --muted:#6b675f;          /* 5.6:1 on --paper */
-  --line:#dcd6cb;
-  --paper:#efebe2;
-  --card:#ffffff;
-  --accent:#ff4d12;
-  --accent-text:#fa3e00;   /* same orange, a touch deeper: 3:1 on --paper for large text, marks, focus rings */
-  --accent-ink:#c2360a;     /* accent dark enough for small text */
-  --night:#161512;
-  --night-muted:#a9a49a;
-
-  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
-  --r-pill:999px; --r-card:20px;
-
-  --ease-out:cubic-bezier(.22,1,.36,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --maxw:1120px;
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:104px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto !important}
-.lenis.lenis-stopped{overflow:hidden}
-body{
-  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-::selection{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--s3)}
-@media (min-width:900px){.wrap{padding:0 var(--s5)}}
-
-.skip{position:absolute;left:var(--s2);top:-60px;z-index:100;background:var(--ink);color:#fff;
-  padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;transition:top .2s}
-.skip:focus{top:var(--s2)}
-
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  display:inline-flex;align-items:center;gap:10px;margin:0 0 var(--s3)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
-
-/* ─────────────────────────────────────────────
-   Nav: floating pill, gliding section indicator
-   ───────────────────────────────────────────── */
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
-  width:calc(100% - 32px);max-width:var(--maxw);height:64px;
-  display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
-  padding:0 8px 0 24px;border-radius:var(--r-pill);
-  background:rgba(239,235,226,.82);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
-  border:1px solid rgba(22,21,18,.07);
-  transition:box-shadow .3s var(--ease-out),background .3s;
-}
-.nav.scrolled{box-shadow:0 1px 2px rgba(22,21,18,.04),0 8px 24px -8px rgba(22,21,18,.12)}
-.wordmark{font-weight:700;font-size:26px;letter-spacing:-.045em;text-decoration:none;line-height:1;display:flex;align-items:baseline;transform-origin:50% 100%}
-.wordmark span{color:var(--accent)}
-/* the full stop is its own box so it can dodge the cursor (JS) */
-.wordmark span,.giant span{display:inline-block}
-
-.tabs{position:absolute;left:50%;transform:translateX(-50%);display:none;align-items:center;padding:4px;
-  border-radius:var(--r-pill);background:rgba(22,21,18,.04)}
-@media (min-width:1000px){.tabs{display:flex}}
-.tabs a{position:relative;z-index:1;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);
-  padding:8px 18px;border-radius:var(--r-pill);transition:color .25s}
-.tabs a[aria-current="true"]{color:var(--ink)}
-.tabs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:var(--r-pill);background:var(--card);
-  box-shadow:0 1px 2px rgba(22,21,18,.08),0 2px 8px -2px rgba(22,21,18,.08);opacity:0;
-  transition:transform .45s var(--ease-spring),width .45s var(--ease-spring),opacity .25s}
-
-.nav-right{display:flex;align-items:center;gap:8px}
-
-/* ─────────────────────────────────────────────
-   Buttons: magnetic, press, button → progress
-   ───────────────────────────────────────────── */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  height:48px;padding:0 24px;border-radius:var(--r-pill);font:600 15px/1 var(--font);text-decoration:none;
-  cursor:pointer;border:1px solid transparent;white-space:nowrap;overflow:hidden;
-  transition:transform .35s var(--ease-out),background .2s,color .2s,border-color .2s,width .45s var(--ease-out),box-shadow .2s;
-  -webkit-tap-highlight-color:transparent;}
-.btn:active{transform:scale(.97)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#2a2823}
-.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(22,21,18,.16)}
-.mailpick{position:absolute;top:0;left:0;z-index:60;min-width:240px;padding:6px;background:#fff;border:1px solid rgba(22,21,18,.12);border-radius:16px;
-  box-shadow:0 18px 40px -12px rgba(22,21,18,.25);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease-out),visibility 0s .25s;pointer-events:none;visibility:hidden}
-.mailpick.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .25s var(--ease-out),visibility 0s}
-.mailpick p{margin:6px 12px 8px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.mailpick a,.mailpick button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;border-radius:10px;font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);cursor:pointer;text-decoration:none}
-.mailpick a:hover,.mailpick button:hover,.mailpick a:focus-visible,.mailpick button:focus-visible{background:rgba(22,21,18,.06);outline:none}
-.mailpick a:focus-visible,.mailpick button:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
-.btn-ghost:hover{border-color:var(--ink)}
-.btn-sm{height:48px;padding:0 20px;font-size:14px}
-.btn-lg{height:60px;padding:0 32px;font-size:17px}
-.btn .arrow{transition:transform .3s var(--ease-out)}
-.btn:hover .arrow{transform:translateX(3px)}
-
-/* progress state */
-.btn .label{display:inline-flex;align-items:center;gap:10px;transition:opacity .2s,transform .3s var(--ease-out)}
-.btn .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);border-radius:3px}
-.btn .spin{position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;
-  border:2px solid currentColor;border-right-color:transparent;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease-out)}
-.btn.loading{pointer-events:none}
-.btn.loading .label{opacity:0;transform:translateY(-6px)}
-.btn.loading .spin{opacity:1;transform:scale(1);animation:spin .7s linear infinite}
-.btn.loading .bar{width:90%;transition:width 2.4s cubic-bezier(.1,.7,.2,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* hamburger */
-.burger{position:relative;width:48px;height:48px;border-radius:50%;border:0;background:transparent;cursor:pointer}
-.burger span{position:absolute;left:14px;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease-out)}
-.burger span:first-child{top:19px}
-.burger span:last-child{top:27px}
-.burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
-@media (min-width:1000px){.burger{display:none}}
-@media (max-width:999px){.nav .btn-sm{display:none}}
-
-/* origin-aware mobile menu: grows out of the button that opened it */
-.menu{position:fixed;z-index:49;top:88px;right:16px;width:min(320px,calc(100% - 32px));
-  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;
-  box-shadow:0 24px 48px -16px rgba(22,21,18,.25);max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;
-  transform-origin:var(--ox,100%) var(--oy,0%);transform:scale(.6);opacity:0;visibility:hidden;
-  transition:transform .4s var(--ease-spring),opacity .2s,visibility 0s .4s}
-.menu.open{transform:scale(1);opacity:1;visibility:visible;transition:transform .45s var(--ease-spring),opacity .2s,visibility 0s}
-.menu a{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;
-  text-decoration:none;font-size:18px;font-weight:600}
-.menu a:hover{background:var(--paper)}
-.menu .btn{width:100%;margin-top:8px}
-@media (max-height:500px){.menu{top:76px;max-height:calc(100dvh - 88px)}.menu a{padding:10px 20px;font-size:16px}.menu .btn{height:44px;margin-top:4px}}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.scrim{position:fixed;inset:0;z-index:48;background:rgba(22,21,18,.12);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.scrim.open{opacity:1;visibility:visible;transition:opacity .3s}
-
-/* ─────────────────────────────────────────────
-   Hand-drawn marks (drawn in pixel space by JS)
-   ───────────────────────────────────────────── */
-.mark{position:relative;display:inline-block;white-space:nowrap;color:var(--accent-text)}
-.mark > svg{position:absolute;pointer-events:none;overflow:visible;left:0;top:0}
-.mark path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-/* outline fill + one underline: both run on the same 1.3s curve */
-/* outer outline only: a thick stroke sits behind, and a paper-coloured copy of the word covers its inner half,
-   so the crossbars of e, f and t don't show inside the letters */
-.mark[data-mark="fill"]{color:transparent;-webkit-text-stroke:.05em var(--accent-text)}
-.mark[data-mark="fill"]::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;
-  color:transparent;-webkit-text-stroke:0;
-  background:linear-gradient(var(--accent-text),var(--accent-text)) left/0% 100% no-repeat,linear-gradient(var(--paper),var(--paper));
-  -webkit-background-clip:text;background-clip:text}
-.mark[data-mark="fill"] path{stroke:var(--accent-text)}
-.mark[data-mark="fill"]{letter-spacing:.012em}
-.mark[data-mark="fill"].drawn::after{animation:markFill var(--dur,1.8s) cubic-bezier(.65,0,.35,1) var(--delay,.15s) both}
-@keyframes markFill{from{background-size:0% 100%,100% 100%}99%{background-size:100% 100%,100% 100%}to{background-size:100% 100%,0% 0%}}
-.no-js .mark[data-mark="fill"]::after{background:var(--accent-text);-webkit-background-clip:text;background-clip:text}
-@media (prefers-reduced-motion:reduce){.mark[data-mark="fill"].drawn::after{animation:none;background-size:100% 100%,0% 0%}}
-
-/* ─────────────────────────────────────────────
-   Hero
-   ───────────────────────────────────────────── */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:144px 0 var(--s7)}
-
-.hero .wrap{text-align:center}
-.hero h1{margin:0 auto var(--s3);max-width:15ch;font-weight:700;letter-spacing:-.03em;line-height:1.1;
-  font-size:clamp(44px,8.4vw,104px)}
-.hero h1 .mark{margin:0}
-.nw{white-space:nowrap}
-.tagline{margin:0 auto var(--s2);font-size:clamp(19px,2.1vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.3;max-width:34ch}
-.lede{margin:0 auto var(--s5);max-width:40ch;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--muted);font-weight:500}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cta-row .btn{min-width:200px}
-@media (max-width:520px){.cta-row .btn{width:100%}}
-.hero-foot{margin-top:var(--s6);display:flex;justify-content:center;gap:12px var(--s4);flex-wrap:wrap;
-  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.hero-foot span{display:inline-flex;align-items:center;gap:8px}
-.hero-foot span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
-
-/* ─────────────────────────────────────────────
-   About
-   ───────────────────────────────────────────── */
-section{position:relative}
-.about{padding:var(--s7) 0 var(--s8)}
-.about h2{margin:0;max-width:22ch;font-size:clamp(32px,4.6vw,60px);line-height:1.22;letter-spacing:-.028em;font-weight:700}
-.about h2 .mark{color:inherit}
-.about h2 .mark svg{color:var(--accent-text)}
-.services{padding:var(--s8) 0}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
-.svc article{padding:32px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
-.svc article:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(22,21,18,.35)}
-.svc h3{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em;font-weight:700}
-.svc p{margin:0;color:var(--muted);font-size:18px}
-.svc span{margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:var(--accent-ink)}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3);margin-top:var(--s6)}
-.why article{padding:32px;border-radius:var(--r-card);background:#1d1c18;border:1px solid rgba(255,255,255,.08)}
-.why h3{margin:0 0 14px;font-size:clamp(22px,2.2vw,27px);line-height:1.2;letter-spacing:-.02em;font-weight:700;color:#fff}
-.why p{margin:0;color:#d9d5cc;font-size:17px}
-.addon{margin-top:var(--s3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:32px;border-radius:var(--r-card);background:var(--night);color:#fff}
-.addon h3{margin:0 0 8px;font-size:clamp(22px,2.2vw,27px);letter-spacing:-.02em}
-.addon p{margin:0;color:#d9d5cc;max-width:52ch}
-.addon .btn-dark{background:#fff;color:var(--ink)}
-.addon .btn-dark:hover{background:#f1eee8}
-@media (max-width:520px){.addon .btn{width:100%}}
-.icp-cards{margin-top:var(--s6)}
-/* camera viewfinder: four corners that frame the page, then glide to each section's keyword */
-.vf{position:fixed;inset:0;z-index:40;pointer-events:none;--c:rgba(22,21,18,.78);--bw:3px;opacity:0;transition:opacity .7s var(--ease-out)}
-.vf.on{opacity:1}
-.vf.top{z-index:51}
-.vf i{position:absolute;left:0;top:0;width:var(--arm,48px);height:var(--arm,48px);border:0 solid var(--c);
-  transition:border-color .45s;will-change:transform}
-.vf i:nth-child(1){border-top-width:var(--bw);border-left-width:var(--bw)}
-.vf i:nth-child(2){border-top-width:var(--bw);border-right-width:var(--bw)}
-.vf i:nth-child(3){border-bottom-width:var(--bw);border-left-width:var(--bw)}
-.vf i:nth-child(4){border-bottom-width:var(--bw);border-right-width:var(--bw)}
-.vf.focus{--c:var(--accent-text);--bw:2.5px}
-.vf .lbl{position:absolute;left:0;top:0;font:500 13px/1 var(--mono);letter-spacing:.08em;color:rgba(22,21,18,.8);opacity:0;transition:opacity .5s;display:flex;align-items:center;gap:8px;will-change:transform}
-.vf.live .lbl{opacity:1}
-.vf.focus .lbl{opacity:0}
-.vf .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:recBlink 1.2s steps(2) infinite}
-@keyframes recBlink{50%{opacity:0}}
-.vf:not(.live) .rec::before,.vf.focus .rec::before{animation-play-state:paused}
-.vf.idle .rec::before{animation:none}
-@media (max-width:600px){.vf .lbl{display:none}.vf{--bw:2.5px}}
-@media (max-height:600px){.vf .lbl{display:none}}
-@media (prefers-reduced-motion:reduce){.vf .rec::before{animation:none}}
-/* cursor glow, ported from the original ferrohq.com */
-.glow{position:fixed;left:0;top:0;width:1200px;height:1200px;margin:-600px 0 0 -600px;z-index:9998;pointer-events:none;
-  border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,18,.15),rgba(255,77,18,.09) 38%,transparent 68%);mix-blend-mode:multiply;
-  opacity:0;transition:opacity .6s}
-.glow.on{opacity:1;will-change:transform}
-.about .sub{margin:var(--s4) 0 0;max-width:60ch;color:var(--muted);font-size:clamp(17px,1.6vw,19px)}
-
-/* ─────────────────────────────────────────────
-   Process
-   ───────────────────────────────────────────── */
-.process{padding:var(--s8) 0}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s3);margin-bottom:var(--s6)}
-.sec-head h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.1;letter-spacing:-.028em;font-weight:700;max-width:16ch}
-.sec-head p{margin:0;max-width:36ch;color:var(--muted)}
-.steps{position:relative;display:grid;gap:var(--s3)}
-@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
-.rail{position:absolute;left:28px;top:28px;bottom:28px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
-@media (min-width:900px){.rail{left:28px;right:28px;top:27px;bottom:auto;height:2px;width:auto}.rail i{transform-origin:left;transform:scaleX(0)}}
-.step{position:relative;padding:0 0 0 80px}
-@media (min-width:900px){.step{padding:80px 8px 0 0}}
-.node{position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--paper);
-  border:2px solid var(--line);display:grid;place-items:center;font:500 11px/1 var(--mono);color:var(--muted);
-  transition:border-color .4s,background .4s,color .4s,transform .5s var(--ease-spring)}
-@media (min-width:900px){.node{left:16px;top:15px}}
-.step.on .node{border-color:var(--ink);background:var(--ink);color:#fff;transform:scale(1.15)}
-.step h3{margin:0 0 var(--s2);font-size:clamp(22px,2.2vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
-.step p{margin:0 0 12px;color:var(--muted)}
-.step ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.step li{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--ink-2);background:var(--card)}
-
-/* ─────────────────────────────────────────────
-   Commitment (dark)
-   ───────────────────────────────────────────── */
-.commit{background:var(--night);color:#fff;padding:var(--s8) 0}
-.commit .eyebrow{color:var(--night-muted)}
-.commit h2{margin:0 0 var(--s4);font-size:clamp(36px,5vw,64px);letter-spacing:-.03em;line-height:1.05;font-weight:700}
-
-/* ─────────────────────────────────────────────
-   Let's talk
-   ───────────────────────────────────────────── */
-.talk{padding:var(--s8) 0}
-.talk-card{display:grid;gap:var(--s5);align-items:center}
-@media (min-width:900px){.talk-card{grid-template-columns:1.2fr 1fr}}
-.talk h2{margin:0 0 var(--s3);font-size:clamp(44px,6.4vw,84px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
-.talk h2 .mark{margin:0}
-.talk p{margin:0;color:var(--muted);font-size:19px;max-width:44ch}
-.agenda{list-style:none;margin:0;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);display:grid;gap:4px}
-.agenda li{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line);font-weight:500}
-.agenda li:last-child{border-bottom:0}
-.agenda b{font:500 12px/1 var(--mono);color:var(--muted);min-width:44px}
-.talk .cta-row{justify-content:flex-start;margin-top:var(--s4)}
-.fine{margin-top:var(--s2) !important;font-size:14px !important;color:var(--muted)}
-
-/* ─────────────────────────────────────────────
-   Footer
-   ───────────────────────────────────────────── */
-footer{background:var(--paper);padding-top:var(--s7);overflow:hidden}
-.foot{display:grid;gap:var(--s5)}
-@media (min-width:800px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
-.foot h3{margin:0 0 12px;font-size:20px;letter-spacing:-.02em}
-.foot h4{margin:0 0 12px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.foot p{margin:0;color:var(--muted);max-width:34ch}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.foot a{text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease-out)}
-.foot a:hover{background-size:100% 1px}
-.giant{margin:var(--s6) 0 0;font-weight:700;letter-spacing:-.045em;line-height:.8;font-size:clamp(96px,26vw,360px);
-  text-align:center;color:var(--ink);user-select:none;transform-origin:50% 100%}
-.giant span{color:var(--accent)}
-.legal{padding:var(--s3) 0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
-@media (min-width:600px){.legal{padding-bottom:120px}}
-
-/* ─────────────────────────────────────────────
-   Reveal
-   ───────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
-.rv.in{opacity:1;transform:none}
-.no-js .rv{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  .rv{opacity:1;transform:none}
-}
-@media print{.nav,.menu,.scrim,.vf,.glow,.skip{display:none !important}.rv{opacity:1;transform:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=30">
+<script>var r=document.documentElement,t;r.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||'light'</script>
 </head>
-<body class="no-js">
-<a class="skip" href="#main">Skip to content</a>
-<div class="glow" id="glow" aria-hidden="true"></div>
-<div class="vf" id="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="lbl rec">REC</span><span class="lbl tc" id="tc">00:00:00:00</span><span class="lbl meta">4K · 25FPS</span></div>
+<body>
+<a class="skip" href="#talk">Skip to booking a call</a>
 
-<header class="nav" id="nav">
-  <a href="#top" class="wordmark" aria-label="Ferro, back to top">ferro<span aria-hidden="true">.</span></a>
-  <nav class="tabs" id="tabs" aria-label="Sections">
-    <span class="pill" aria-hidden="true"></span>
-    <a href="#about">Who we serve</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#commitment">Why Ferro</a>
+<header id="nav">
+  <a class="logo" href="#top" aria-label="Ferro, back to the start"><svg viewBox="55 50 2095 722" aria-hidden="true"><g id="navlogo"><path transform="translate(50 760) scale(1 -1)" d="M77.4 0V529.2Q77.4 591.8 98.7 629.1Q119.9 666.3 159 683.2Q198.1 700 251 700H306.5V588.1H271.8Q239.9 588.1 226.1 575.1Q212.4 562.1 212.4 531.4V0ZM10 387.9V496H316.8V387.9Z"/><path transform="translate(332 760) scale(1 -1)" d="M284.2 -12Q208 -12 149.4 20.2Q90.9 52.4 58 110Q25 167.7 25 243.3Q25 321.1 57.5 380.6Q89.9 440.1 148.4 474Q206.8 508 284.5 508Q358.7 508 415.1 475.8Q471.4 443.6 503.3 388.4Q535.1 333.3 535.1 263.1Q535.1 253.1 534.8 240.7Q534.5 228.3 532.9 214.9H121.4V297.5H398.1Q395.1 345.1 363.5 373.2Q331.8 401.4 284.8 401.4Q250 401.4 220.9 385.9Q191.9 370.4 174.9 338.9Q158 307.3 158 258.7V229.5Q158 189.2 174 159.6Q189.9 130.1 218.6 114Q247.3 97.9 283.1 97.9Q319.8 97.9 344.9 114.2Q369.9 130.6 383 157.4H520.5Q506.3 109.6 473.1 71.3Q439.9 32.9 391.8 10.5Q343.8 -12 284.2 -12Z"/><path transform="translate(842 760) scale(1 -1)" d="M40 0V496H155L166.5 387.4H170.5Q192.6 439.7 218.7 465.4Q244.7 491.2 278.3 499.6Q311.8 508 354.1 508V365.5H317.5Q283.3 365.5 256.4 357.6Q229.5 349.8 211.6 333.3Q193.7 316.8 184.3 290.1Q175 263.4 175 225.3V0Z"/><path transform="translate(1156 760) scale(1 -1)" d="M40 0V496H155L166.5 387.4H170.5Q192.6 439.7 218.7 465.4Q244.7 491.2 278.3 499.6Q311.8 508 354.1 508V365.5H317.5Q283.3 365.5 256.4 357.6Q229.5 349.8 211.6 333.3Q193.7 316.8 184.3 290.1Q175 263.4 175 225.3V0Z"/><path transform="translate(1470 760) scale(1 -1)" d="M279.7 -12Q207.9 -12 150.1 21.2Q92.3 54.3 58.7 113Q25 171.6 25 248Q25 324.7 58.9 383.4Q92.8 442.2 150.7 475.1Q208.6 508 280.4 508Q352.2 508 410 475.1Q467.7 442.2 501.4 383.4Q535.1 324.7 535.1 248Q535.1 171.3 501.2 112.8Q467.3 54.3 409.4 21.2Q351.5 -12 279.7 -12ZM279.4 101.7Q312.1 101.7 338.5 117.9Q365 134.1 381.2 166.7Q397.5 199.2 397.5 247.9Q397.5 297 381.4 329.7Q365.4 362.3 338.9 378.3Q312.4 394.3 280.8 394.3Q249 394.3 222.1 378.3Q195.1 362.3 178.8 329.7Q162.6 297 162.6 247.9Q162.6 199.2 178.8 166.7Q195.1 134.1 221.6 117.9Q248.2 101.7 279.4 101.7Z"/><path transform="translate(1985 760) scale(1 -1)" d="M118 -5Q81.5 -5 58.2 17.7Q35 40.3 35 72.1Q35 105.1 58.2 127.5Q81.5 150 118 150Q153.9 150 176.9 127.5Q199.9 105.1 199.9 72.1Q199.9 40.3 176.9 17.7Q153.9 -5 118 -5Z"/></g></svg></a>
+  <button id="play" type="button" aria-pressed="false" aria-label="Play the film"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M4 1.5 18 10 4 18.5Z"/><path class="i-pause" d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><span>Play the film</span></button>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7h4l6-5v16l-6-5H1z"/><path class="i-pause" d="M13 6l2-2v12l-2-2zM17 3l2-1v16l-2-1z"/><path class="i-play" d="M13.2 6.2l5.6 7.6M18.8 6.2l-5.6 7.6" stroke="currentColor" stroke-width="2"/></svg><span>Sound off</span></button>
+  <nav aria-label="Main">
+    <button id="theme" type="button">Day mode</button>
+    <a class="strong" href="https://calendly.com/ferro-intro-call/30min" target="_blank" rel="noopener">Book a call</a>
   </nav>
-  <div class="nav-right">
-    <button type="button" class="btn btn-dark btn-sm js-book" data-book data-hoverframe>
-      <span class="label">Book a call</span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  </div>
 </header>
 
-<div class="scrim" id="scrim" aria-hidden="true"></div>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
-  <a href="#about">Who we serve <span aria-hidden="true">→</span></a>
-  <a href="#services">Services <span aria-hidden="true">→</span></a>
-  <a href="#process">Process <span aria-hidden="true">→</span></a>
-  <a href="#commitment">Why Ferro <span aria-hidden="true">→</span></a>
-  <button type="button" class="btn btn-dark btn-lg js-book" data-book>
-    <span class="label">Book a call</span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-  </button>
-</div>
+<canvas id="film" aria-hidden="true"></canvas>
+<button id="dot" type="button" aria-label="Next scene"></button>
 
-<main id="main">
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <h1 class="rv">we fill the gaps between <span class="nw"><span class="mark" data-mark="fill" data-text="referrals" id="heroMark" data-focus>referrals</span></span></h1>
-      <p class="tagline rv" style="transition-delay:.06s">Anyone can send a cold email. We write the one that gets opened.</p>
-      <p class="lede rv" style="transition-delay:.1s">We write outbound for video production studios. You get a ready-to-send sequence built around your films, your best clients and the work you want more of.</p>
-      <div class="cta-row rv" style="transition-delay:.16s">
-        <button type="button" class="btn btn-dark btn-lg" data-book data-hoverframe>
-          <span class="label">Book a discovery call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-        </button>
-        <a href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" class="btn btn-ghost btn-lg" data-rewrite data-focus="box">Get a free rewrite</a>
-      </div>
-      <div class="hero-foot rv" style="transition-delay:.24s" role="group" aria-label="At a glance">
-        <span>Built only for video studios</span><span>Corporate &amp; brand video</span><span>Founder-led studios</span>
+<svg id="pm" aria-hidden="true"><g fill="none" stroke="#100e0e" stroke-width="3.5"><circle r="68"/><path d="M-77.5 -37.5 L-82.3 -35.5 L-87.1 -33.9 L-91.9 -33.1 L-96.7 -33.2 L-101.5 -34.1 L-106.2 -35.8 L-111.0 -37.8 L-115.8 -39.8 L-120.6 -41.2 L-125.4 -42.0 L-130.2 -41.8 L-135.0 -40.7 L-139.8 -38.9 L-144.6 -36.9 L-149.4 -35.0 L-154.2 -33.6 L-159.0 -33.0 L-163.8 -33.3 L-168.5 -34.5 L-173.3 -36.4 L-178.1 -38.4 L-182.9 -40.3 L-187.7 -41.5 L-192.5 -42.0M-77.5 -12.5 L-82.3 -10.5 L-87.1 -8.9 L-91.9 -8.1 L-96.7 -8.2 L-101.5 -9.1 L-106.2 -10.8 L-111.0 -12.8 L-115.8 -14.8 L-120.6 -16.2 L-125.4 -17.0 L-130.2 -16.8 L-135.0 -15.7 L-139.8 -13.9 L-144.6 -11.9 L-149.4 -10.0 L-154.2 -8.6 L-159.0 -8.0 L-163.8 -8.3 L-168.5 -9.5 L-173.3 -11.4 L-178.1 -13.4 L-182.9 -15.3 L-187.7 -16.5 L-192.5 -17.0M-77.5 12.5 L-82.3 14.5 L-87.1 16.1 L-91.9 16.9 L-96.7 16.8 L-101.5 15.9 L-106.2 14.2 L-111.0 12.2 L-115.8 10.2 L-120.6 8.8 L-125.4 8.0 L-130.2 8.2 L-135.0 9.3 L-139.8 11.1 L-144.6 13.1 L-149.4 15.0 L-154.2 16.4 L-159.0 17.0 L-163.8 16.7 L-168.5 15.5 L-173.3 13.6 L-178.1 11.6 L-182.9 9.7 L-187.7 8.5 L-192.5 8.0M-77.5 37.5 L-82.3 39.5 L-87.1 41.1 L-91.9 41.9 L-96.7 41.8 L-101.5 40.9 L-106.2 39.2 L-111.0 37.2 L-115.8 35.2 L-120.6 33.8 L-125.4 33.0 L-130.2 33.2 L-135.0 34.3 L-139.8 36.1 L-144.6 38.1 L-149.4 40.0 L-154.2 41.4 L-159.0 42.0 L-163.8 41.7 L-168.5 40.5 L-173.3 38.6 L-178.1 36.6 L-182.9 34.7 L-187.7 33.5 L-192.5 33.0"/></g><circle r="50" fill="#ff4d12"/></svg>
+<main id="top">
+
+  <section class="s s1" data-poster="0">
+    <h1 class="cut" data-lines="You make|the films.|We find who|needs them.">You make the films. We find who needs them.</h1>
+    <div class="disc" data-t="-1,-1,.35,.6">
+      <p><span>Ferro is a matchmaker for films and brands.</span> <span>We find the right ones for you and start the conversation.</span> <span>No awkward dinners.</span></p>
+    </div>
+    <div class="acts" data-t="-1,-1,.4,.65">
+      <a class="btn" href="https://calendly.com/ferro-intro-call/30min" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn b2" href="mailto:hello@ferrohq.com?subject=A%20film%20for%20Ferro&amp;body=The%20film%3A%0A%5Bpaste%20the%20link%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A">Send us a film<span class="more">&nbsp;(it’s free)</span></a>
+    </div>
+    <button class="hint" id="more" type="button" data-t="-1,-1,.08,.3"><span>Scroll down</span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3v40M4 27l16 16 16-16" fill="none" stroke="currentColor" stroke-width="7"/></svg></button>
+  </section>
+
+  <section class="s s2" data-poster="1.8">
+    <h2 class="cut" data-lines="Your|films got|you here" data-plines="Your films|got you here">Your films got you here</h2>
+    <p class="copy" data-t="1.4,1.6,2.05,2.15">Good work gets talked about. So people called.</p>
+  </section>
+
+  <section class="s s3" data-poster="3.1">
+    <h2 class="cut" data-lines="THEN|IT GOES|QUIET" data-plines="THEN IT|GOES QUIET">Then it goes quiet</h2>
+    <p class="copy" data-t="2.8,2.98,3.35,3.45">Word of mouth takes weeks off. It never says which ones.</p>
+  </section>
+
+  <section class="s s4" data-poster="4.3">
+    <h2 class="cut" data-lines="They haven’t seen your work" data-plines="They haven’t|seen your work">They haven’t seen your work</h2>
+    <p class="copy" data-t="4.05,4.2,4.72,4.82">It’s good. Nobody’s told them.</p>
+  </section>
+
+  <section class="s s5" data-poster="5.65">
+    <h2 class="cut" data-lines="So we|write|to them">So we write to them</h2>
+    <p class="copy" data-t="5.35,5.5,5.78,5.88">By name, like people do. And we never “just bump this up”.</p>
+  </section>
+
+  <div class="s s6 unused" aria-hidden="true"><div class="six-heads"><b class="cut a" data-lines="A"></b><b class="cut b" data-lines="A"></b></div><div class="letter la" id="la"></div><div class="letter lb" id="lb"></div></div>
+  <div class="s s8 c1 unused" aria-hidden="true"><div class="credit"><b class="cut" data-lines="A"></b></div></div>
+  <section class="s s8 c2" data-poster="13.12">
+    <div class="credit">
+      <p class="role" data-t="12.78,12.9,13.53,13.6">Pitched by</p>
+      <h3 class="cut" data-lines="Ferro">Ferro</h3>
+      <p class="copy" data-t="12.86,13,13.44,13.56">We write, we call, and we tell you what people really said. Even the rude bits.</p>
+    </div>
+  </section>
+
+  <section class="s s8 c3" data-poster="14.08">
+    <div class="credit">
+      <p class="role" data-t="13.72,13.84,14.4,14.46">Shot by</p>
+      <h3 class="cut" data-lines="YOU">You</h3>
+      <p class="copy" data-t="13.8,13.95,14.4,14.46">The fun part. You really don’t want us holding the camera.</p>
+    </div>
+  </section>
+
+  <section class="s s9" id="talk" data-poster="15.3" tabindex="-1">
+    <h2 class="cut" data-lines="Let’s|talk">Let’s talk</h2>
+    <div class="offer">
+      <p class="copy" data-t="14.95,15.1,15.62,15.75">Half an hour, no slides. Or send us a film, and we’ll send back three brands that should see it, and why.</p>
+      <div class="acts" data-t="15,15.15,15.62,15.75">
+      <a class="btn" href="https://calendly.com/ferro-intro-call/30min" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn b2" href="mailto:hello@ferrohq.com?subject=A%20film%20for%20Ferro&amp;body=The%20film%3A%0A%5Bpaste%20the%20link%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A">Send us a film<span class="more">&nbsp;(it’s free)</span></a>
       </div>
     </div>
   </section>
 
-  <!-- WHO WE SERVE -->
-  <section class="about" id="about">
-    <div class="wrap">
-      <p class="eyebrow rv">Who we serve</p>
-      <h2 class="rv">Built for <span data-focus>studios</span> that sell to <span class="mark" data-mark="underline">businesses</span>.</h2>
-      <p class="sub rv">Production studios that make corporate and brand films and want a steady flow of new prospects beyond referrals.</p>
-      <div class="svc icp-cards">
-        <article class="rv"><h3>Corporate video studios</h3><p>Brand films, company stories and internal comms for in-house teams.</p></article>
-        <article class="rv" style="transition-delay:.06s"><h3>Brand content studios</h3><p>Campaign films and social content for marketing departments.</p></article>
-        <article class="rv" style="transition-delay:.12s"><h3>Product and explainer studios</h3><p>Launch videos, demos and explainers for tech and product companies.</p></article>
-      </div>
+  <div id="after" hidden></div>
+  <section class="s s10" id="end" data-poster="16.6">
+    <h2 class="sr">End credits</h2>
+    <div class="roll">
+      <dl>
+        <div><dt>Starring</dt><dd>Your films</dd></div>
+        <div><dt>Written and produced by</dt><dd>You</dd></div>
+        <div><dt>Powered by</dt><dd>Ferro</dd></div>
+        <div><dt>Catering</dt><dd>That one coffee</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a></dd></div>
+      </dl>
+      <p>Nobody was circled back to in the making of this film. Any resemblance to your last quiet month is purely coincidental.</p>
     </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow rv">Services</p>
-          <h2 class="rv">What we <span data-focus>write</span>.</h2>
-        </div>
-        <p class="rv">We write the emails. You send them, and the replies come straight to you.</p>
-      </div>
-      <div class="svc">
-        <article class="rv"><h3>The Rewrite</h3><p>Send us the cold email you use today. We rebuild it so it gets read.</p></article>
-        <article class="rv" style="transition-delay:.06s"><h3>The Sequence</h3><p>A first email and follow-ups, written around the work you want more of.</p></article>
-        <article class="rv" style="transition-delay:.12s"><h3>The Playbook</h3><p>How to open every email with something true about the company you're writing to.</p></article>
-      </div>
-      <div class="addon rv">
-        <div><h3>Want us to run the campaign too?</h3><p>We can also find the companies, send the emails and book the meetings into your calendar. Ask about it on the call.</p></div>
-        <button type="button" class="btn btn-dark btn-lg magnetic" data-book><span class="label">Ask on a call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="process" id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow rv">Process</p>
-          <h2 class="rv">From your portfolio to their <span data-focus>inbox</span>.</h2>
-        </div>
-      </div>
-      <div class="steps" id="steps">
-        <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
-        <article class="step rv">
-          <span class="node" aria-hidden="true">01</span>
-          <h3>We study your work</h3>
-          <p>Your films, your best clients and the work you want more of.</p>
-        </article>
-        <article class="step rv" style="transition-delay:.08s">
-          <span class="node" aria-hidden="true">02</span>
-          <h3>We write the emails</h3>
-          <p>The first email, follow-ups and subject lines, each with one clear reason to reply.</p>
-        </article>
-        <article class="step rv" style="transition-delay:.16s">
-          <span class="node" aria-hidden="true">03</span>
-          <h3>You hit send</h3>
-          <p>From your own inbox, with a playbook for tailoring every email.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY FERRO -->
-  <section class="commit" id="commitment">
-    <div class="wrap">
-      <p class="eyebrow rv">Why Ferro</p>
-      <h2 class="rv">Why <span class="nw" data-focus>growing studios</span> work with <span class="mark" data-mark="underline">Ferro</span>.</h2>
-      <div class="why">
-        <article class="rv"><h3>We speak video, not SaaS.</h3><p>We know a brand film from an explainer, and we write like it.</p></article>
-        <article class="rv" style="transition-delay:.06s"><h3>Every email starts from scratch.</h3><p>No templates and no recycled copy. Written for your studio and the work you want.</p></article>
-        <article class="rv" style="transition-delay:.12s"><h3>You see the work before you pay.</h3><p>Send us your current cold email. We'll rewrite it for free.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- LET'S TALK -->
-  <section class="talk" id="talk">
-    <div class="wrap talk-card">
-      <div>
-        <h2 class="rv"><span class="mark" data-mark="fill" data-text="Let's talk">Let's talk</span></h2>
-        <p class="rv">Tell us about your studio and the clients you want next. We'll tell you straight whether outbound can get you there.</p>
-        <div class="cta-row rv">
-          <button type="button" class="btn btn-dark btn-lg magnetic" data-book data-focus="box">
-            <span class="label">Schedule a call <span class="arrow" aria-hidden="true">→</span></span><span class="spin" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-          </button>
-          <a class="btn btn-ghost btn-lg" href="mailto:hello@ferrohq.com?subject=Free%20rewrite&amp;body=Hi%20Samarth%2C%0A%0AHere%27s%20the%20cold%20email%20we%20send%20now%3A%0A%0A%5Bpaste%20it%20here%5D%0A%0AStudio%20name%3A%0AWebsite%3A%0A" data-rewrite>Get a free rewrite</a>
-        </div>
-        <p class="fine rv">For the free rewrite, paste your current cold email into the message. Booking opens Calendly, which has its own privacy policy.</p>
-      </div>
-      <ol class="agenda rv" aria-label="What the call covers" style="transition-delay:.1s">
-        <li><b>00–05</b>Your studio and the work you want more of</li>
-        <li><b>05–15</b>Where new clients come from today</li>
-        <li><b>15–25</b>A look at your current outreach</li>
-        <li><b>25–30</b>Writing only, or the full campaign</li>
-      </ol>
-    </div>
+    <div class="biglogo" id="biglogo" role="img" aria-label="ferro."></div>
+    <footer data-t="16.2,16.4,99,99">
+      <span>© 2026 Ferro</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <button id="rewind" type="button">Rewind the film</button>
+    </footer>
   </section>
 </main>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <h3>In a nutshell</h3>
-        <p>outbound for video production studios that want more than referrals.</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hello@ferrohq.com">hello@ferrohq.com</a></li>
-          <li>New Delhi, India</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="/privacy/">Privacy policy</a></li>
-          <li><a href="/terms/">Terms of service</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="giant" id="giant" aria-hidden="true" data-focus="text">ferro<span>.</span></p>
-    <div class="legal">
-      <span>&copy; <span id="yr">2026</span> Ferro (Samarth Sharma), sole proprietorship, New Delhi, India.</span>
-      <span>No tracking cookies on this site.</span>
-    </div>
-  </div>
-</footer>
 
-<script>
-(() => {
-  document.body.classList.remove('no-js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  $('#yr').textContent = new Date().getFullYear();
+<div id="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="aim" aria-hidden="true"></div>
 
-  /* ── Calendly: loaded only when someone asks to book (no third-party code on page load).
-        Button turns into a progress state while it loads; falls back to a new tab. ── */
-  const CAL_URL = 'https://calendly.com/ferro-intro-call/30min';
-  let calPromise = null;
-  function loadCalendly() {
-    if (window.Calendly) return Promise.resolve();
-    if (calPromise) return calPromise;
-    let css, s, timer;
-    calPromise = new Promise((res, rej) => {
-      css = document.createElement('link');
-      css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css';
-      document.head.appendChild(css);
-      s = document.createElement('script');
-      s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
-      s.onload = () => window.Calendly ? res() : rej();
-      s.onerror = rej;
-      document.head.appendChild(s);
-      timer = setTimeout(rej, 8000);
-    }).then(() => clearTimeout(timer), err => {
-      clearTimeout(timer); calPromise = null;
-      if (!window.Calendly) { css.remove(); s.remove(); } // a retry starts clean instead of stacking tags
-      throw err;
-    });
-    return calPromise;
-  }
-  $$('[data-book]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      closeMenu();
-      if (btn.classList.contains('loading')) return;
-      const done = () => { btn.classList.remove('loading'); btn.removeAttribute('aria-busy'); };
-      if (!window.Calendly) { btn.classList.add('loading'); btn.setAttribute('aria-busy', 'true'); }
-      try {
-        await loadCalendly();
-        window.Calendly.initPopupWidget({ url: CAL_URL });
-      } catch (e) {
-        // after a slow load the browser may block a new tab, so fall back to this tab
-        const w = window.open(CAL_URL, '_blank');
-        if (w) w.opener = null; else location.href = CAL_URL;
-      }
-      setTimeout(done, 300);
-    });
-  });
-
-  /* ── Nav shadow on scroll ── */
-  const nav = $('#nav');
-  const onScrollNav = () => nav.classList.toggle('scrolled', scrollY > 8);
-
-  /* ── Gliding section pill ── */
-  const tabs = $('#tabs'), pill = $('.pill', tabs);
-  const tabLinks = $$('a', tabs);
-  const sections = tabLinks.map(a => $(a.getAttribute('href')));
-  let current = null;
-  function movePill(a, force) {
-    if (!a) { pill.style.opacity = '0'; tabLinks.forEach(l => l.removeAttribute('aria-current')); current = null; return; }
-    if (a === current && !force) return;
-    current = a;
-    tabLinks.forEach(l => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
-    pill.style.width = a.offsetWidth + 'px';
-    pill.style.transform = `translateX(${a.offsetLeft}px)`;
-    pill.style.opacity = '1';
-  }
-  if (document.fonts) document.fonts.ready.then(() => current && movePill(current, true));
-  function activeSection() {
-    const y = innerHeight * 0.4;
-    let hit = null;
-    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) hit = tabLinks[i]; });
-    movePill(hit);
-  }
-
-  /* ── Origin-aware mobile menu ── */
-  const burger = $('#burger'), menu = $('#menu'), scrim = $('#scrim');
-  function openMenu() {
-    const b = burger.getBoundingClientRect(), cs = getComputedStyle(menu); // computed left/top ignore the scale(.6)
-    menu.style.setProperty('--ox', (b.left + b.width / 2 - parseFloat(cs.left)) + 'px');
-    menu.style.setProperty('--oy', (b.top + b.height / 2 - parseFloat(cs.top)) + 'px');
-    menu.classList.add('open'); scrim.classList.add('open');
-    burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
-    lockScroll(true);
-    $('a', menu).focus({ preventScroll: true });
-  }
-  function closeMenu() {
-    if (!menu.classList.contains('open')) return;
-    menu.classList.remove('open'); scrim.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
-    lockScroll(false);
-  }
-  // keep the page behind the open menu still
-  function lockScroll(on) {
-    document.documentElement.style.overflow = on ? 'hidden' : '';
-    if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
-  }
-  scrim.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-  // Tab stays inside the open menu (burger, links, booking button)
-  addEventListener('keydown', e => {
-    if (e.key !== 'Tab' || !menu.classList.contains('open')) return;
-    const f = [burger, ...$$('a,button', menu)], i = f.indexOf(document.activeElement);
-    if (i === -1) return;
-    const n = (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
-    e.preventDefault(); f[n].focus();
-  });
-  burger.addEventListener('click', () => menu.classList.contains('open') ? closeMenu() : openMenu());
-  scrim.addEventListener('click', closeMenu);
-  $$('a', menu).forEach(a => a.addEventListener('click', closeMenu));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); burger.focus(); } });
-  addEventListener('resize', () => { if (innerWidth >= 1000) closeMenu(); });
-
-  /* ── Magnetic buttons (mouse only) ── */
-  if (fine && !reduce) {
-    $$('.magnetic').forEach(el => {
-      const strength = 0.28;
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * strength;
-        const y = (e.clientY - r.top - r.height / 2) * strength;
-        el.style.transition = 'transform .15s ease-out';
-        el.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)';
-        el.style.transform = '';
-      });
-    });
-  }
-
-  /* ── Hand-drawn marks: drawn in real pixels, redrawn on resize, animated once ── */
-  const NS = 'http://www.w3.org/2000/svg';
-  function shapeFor(w, h, em) {
-    const y = h + em * 0.06;
-    return `M ${w*0.01} ${y + em*0.04} Q ${w*0.5} ${y - em*0.1} ${w*0.99} ${y + em*0.02}
-            M ${w*0.06} ${y + em*0.16} Q ${w*0.5} ${y + em*0.04} ${w*0.93} ${y + em*0.12}`;
-  }
-  const marks = $$('[data-mark]').map(el => {
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-    const path = document.createElementNS(NS, 'path');
-    svg.appendChild(path); el.appendChild(svg);
-    // outline-fill words: each underline stroke gets its own path, so stroke one keeps pace with the fill
-    const path2 = el.dataset.mark === 'fill' ? svg.appendChild(document.createElementNS(NS, 'path')) : null;
-    // start when a reader reaches the word: ~240 ms per word before it in the heading (about 250 words a minute)
-    let delay = 0.15;
-    if (el.dataset.mark === 'fill') {
-      const head = el.closest('h1,h2'), r = document.createRange();
-      r.setStart(head, 0); r.setEndBefore(el);
-      const words = r.toString().trim().split(/\s+/).filter(Boolean).length;
-      delay = 0.15 + words * 0.24;
-      el.style.setProperty('--delay', delay + 's');
-    }
-    return { el, svg, path, path2, type: el.dataset.mark, drawn: false, done: false, delay, dur: el.dataset.mark === 'fill' ? 1.8 : 1.3 };
-  });
-  function layoutMark(m) {
-    // measure the text box only (svg is absolutely positioned, so it doesn't affect size)
-    const w = m.el.offsetWidth, h = m.el.offsetHeight;
-    if (!w || !h) return;
-    const em = parseFloat(getComputedStyle(m.el).fontSize);
-    m.svg.setAttribute('width', w); m.svg.setAttribute('height', h);
-    m.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const d = shapeFor(w, h, em);
-    const parts = m.path2 ? d.trim().split(/\s+(?=M)/) : [d];
-    [m.path, m.path2].forEach((p, i) => {
-      if (!p) return;
-      p.setAttribute('d', parts[i]);
-      p.style.strokeWidth = Math.max(2, em * 0.07) + 'px';
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = `${len} ${len + 10}`;
-      if (!m.drawn) { p.style.transition = 'none'; p.style.strokeDashoffset = len; }
-      else if (m.done) { p.style.transition = 'none'; p.style.strokeDashoffset = 0; }
-    });
-  }
-  function drawMark(m) {
-    if (m.drawn) return;
-    m.drawn = true;
-    m.el.classList.add('drawn');
-    const paths = [m.path, m.path2].filter(Boolean);
-    if (reduce) { m.done = true; paths.forEach(p => p.style.strokeDashoffset = 0); m.el.dispatchEvent(new CustomEvent('markstart', { detail: { end: 0 } })); return; }
-    m.path.getBoundingClientRect(); // commit the start state before animating
-    paths.forEach((p, i) => {
-      p.style.transition = `stroke-dashoffset ${m.dur}s cubic-bezier(.65,0,.35,1) ${m.delay + i * 0.25}s`;
-      p.style.strokeDashoffset = 0;
-    });
-    setTimeout(() => { m.done = true; }, (m.dur + m.delay + 0.3) * 1000 + 100);
-    m.el.dispatchEvent(new CustomEvent('markstart', { detail: { end: m.delay + m.dur + (m.path2 ? 0.25 : 0) } }));
-  }
-  const relayout = () => marks.forEach(layoutMark);
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(entries => entries.forEach(en => { const m = marks.find(x => x.el === en.target); if (m) layoutMark(m); }));
-    marks.forEach(m => ro.observe(m.el));
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
-  relayout();
-
-  /* ── Reveal + mark drawing on enter ── */
-  const IO = window.IntersectionObserver || class { constructor(cb) { this.cb = cb; } observe(el) { this.cb([{ isIntersecting: true, target: el }]); } unobserve() {} };
-  const io = new IO(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add('in');
-      io.unobserve(en.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('.rv').forEach(el => io.observe(el));
-  const fontsReady = (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve());
-  const mio = new IO(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const m = marks.find(x => x.el === en.target);
-      if (m) fontsReady.then(() => { layoutMark(m); setTimeout(() => drawMark(m), 250); });
-      mio.unobserve(en.target);
-    });
-  }, { threshold: 0.6 });
-  marks.forEach(m => mio.observe(m.el));
-
-  /* ── Process rail + steps light up as you scroll ── */
-  const steps = $$('.step'), railFill = $('#railFill'), stepsBox = $('#steps'), rail = railFill.parentNode;
-  // the rail runs from the first step's dot to the last one's; each step lights up as the fill reaches its dot
-  let stops = steps.map((_, i) => i / Math.max(1, steps.length - 1));
-  function layoutRail() {
-    // layout positions (offsetLeft/Top), so the steps' fade-in slide and the lit dot's scale don't skew them
-    const horizontal = innerWidth >= 900, nodes = steps.map(s => $('.node', s)), box = { width: stepsBox.clientWidth, height: stepsBox.clientHeight };
-    const mid = n => horizontal ? n.parentNode.offsetLeft + n.offsetLeft + n.offsetWidth / 2 : n.parentNode.offsetTop + n.offsetTop + n.offsetHeight / 2;
-    const a = mid(nodes[0]), z = mid(nodes[nodes.length - 1]), len = Math.max(1, z - a);
-    rail.style.right = horizontal ? (box.width - z) + 'px' : '';
-    rail.style.bottom = horizontal ? '' : (box.height - z) + 'px';
-    stops = nodes.map(n => (mid(n) - a) / len);
-  }
-  function updateSteps() {
-    const r = stepsBox.getBoundingClientRect();
-    const vh = innerHeight;
-    const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.1)));
-    const horizontal = innerWidth >= 900;
-    railFill.style.transform = horizontal ? `scaleX(${p})` : `scaleY(${p})`;
-    steps.forEach((s, i) => s.classList.toggle('on', p >= Math.min(0.98, stops[i] + 0.02)));
-  }
-  layoutRail(); fontsReady.then(() => { layoutRail(); updateSteps(); });
-
-  /* ── Footer wordmark and nav logo lean with scroll speed (velocity tilt) ── */
-  const giant = $('#giant'), logo = $('.nav .wordmark');
-  let lastY = scrollY, lastT = performance.now(), skew = 0, skewTarget = 0, raf = null;
-  function tiltLoop() {
-    skew += (skewTarget - skew) * 0.12;
-    skewTarget *= 0.88;
-    giant.style.transform = logo.style.transform = `skewX(${skew.toFixed(2)}deg)`;
-    if (Math.abs(skew) > 0.02 || Math.abs(skewTarget) > 0.02) raf = requestAnimationFrame(tiltLoop);
-    else { giant.style.transform = logo.style.transform = giant.style.willChange = logo.style.willChange = ''; raf = null; }
-  }
-
-  /* ── Cursor glow: a faint orange light that eases after the pointer ── */
-  const glow = $('#glow');
-  if (fine && !reduce) {
-    let gx = innerWidth / 2, gy = innerHeight / 2, cx = gx, cy = gy, glowRaf = null;
-    const glowLoop = () => {
-      cx += (gx - cx) * 0.08; cy += (gy - cy) * 0.08;
-      glow.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-      glowRaf = (Math.abs(gx - cx) > 0.3 || Math.abs(gy - cy) > 0.3) ? requestAnimationFrame(glowLoop) : null;
-    };
-    addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      gx = e.clientX; gy = e.clientY;
-      glow.classList.add('on');
-      if (!glowRaf) glowRaf = requestAnimationFrame(glowLoop);
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
-  }
-
-  /* ── Playful dot: the orange full stop in both logos dodges the cursor, then springs home ── */
-  if (fine && !reduce) {
-    const dots = [$('.nav .wordmark span'), $('#giant span')].filter(Boolean).map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }));
-    let dotRaf = null, dotLast = 0;
-    const SK = 260, SD = 13; // a loose spring: overshoots and wobbles a little on the way home
-    const dotLoop = now => {
-      const dt = Math.min(0.034, dotLast ? (now - dotLast) / 1000 : 0.016); dotLast = now;
-      let moving = false;
-      for (const d of dots) {
-        d.vx += ((d.tx - d.x) * SK - d.vx * SD) * dt; d.vy += ((d.ty - d.y) * SK - d.vy * SD) * dt;
-        d.x += d.vx * dt; d.y += d.vy * dt;
-        if (Math.abs(d.tx - d.x) > 0.1 || Math.abs(d.ty - d.y) > 0.1 || Math.abs(d.vx) > 0.1 || Math.abs(d.vy) > 0.1) moving = true;
-        else { d.x = d.tx; d.y = d.ty; d.vx = d.vy = 0; }
-        d.el.style.transform = d.x || d.y ? `translate(${d.x.toFixed(2)}px,${d.y.toFixed(2)}px)` : '';
-      }
-      if (moving) dotRaf = requestAnimationFrame(dotLoop); else { dotRaf = null; dotLast = 0; }
-    };
-    const dotKick = () => { if (!dotRaf) dotRaf = requestAnimationFrame(dotLoop); };
-    let px = -1e4, py = -1e4; // last cursor position, so scrolling under a still cursor re-checks the dots
-    const aim = () => {
-      for (const d of dots) {
-        const em = parseFloat(getComputedStyle(d.el).fontSize), r = d.el.getBoundingClientRect();
-        // where the dot sits at rest (its box minus the current dodge); the glyph sits low in its box
-        const cx = r.left + r.width / 2 - d.x, cy = r.top + r.height * 0.68 - d.y;
-        const reach = Math.max(70, em * 0.9), most = Math.max(16, em * 0.3);
-        const dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy);
-        let tx = 0, ty = 0;
-        if (dist < reach) {
-          const f = 1 - dist / reach, push = most * f * (2 - f); // stronger the closer the cursor gets
-          const ux = dist > 1 ? dx / dist : Math.SQRT1_2, uy = dist > 1 ? dy / dist : -Math.SQRT1_2;
-          tx = ux * push; ty = uy * push;
-        }
-        if (tx !== d.tx || ty !== d.ty) { d.tx = tx; d.ty = ty; dotKick(); }
-      }
-    };
-    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; aim(); }, { passive: true });
-    addEventListener('scroll', () => { if (dots.some(d => d.tx || d.ty)) aim(); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; dots.forEach(d => { d.tx = d.ty = 0; }); dotKick(); });
-  }
-
-  /* ── Viewfinder: frames the screen, then glides to the keyword nearest the middle of the view ── */
-  const vf = $('#vf'), corners = $$('i', vf), focusEls = $$('[data-focus]'), tc = $('#tc');
-  const lbls = { rec: $('.rec', vf), tc, meta: $('.meta', vf) };
-  const heroMark = $('#heroMark'), heroBtn = $('[data-rewrite][data-focus]');
-  const small = () => innerWidth < 600;
-  const t0 = performance.now(), pad2 = n => String(n).padStart(2, '0');
-  const tcDraw = () => { const f = Math.floor((performance.now() - t0) / 40), sec = Math.floor(f / 25);
-    tc.textContent = `${pad2(Math.floor(sec / 3600) % 100)}:${pad2(Math.floor(sec / 60) % 60)}:${pad2(sec % 60)}:${pad2(f % 25)}`; };
-  let tcTimer = null;
-  // runs only while the labels show: full frame, tab visible, wide screen, motion allowed, and not idle
-  function tcSync() {
-    const show = !reduce && !document.hidden && !small() && innerHeight > 600 && vf.classList.contains('live') && !vf.classList.contains('focus') && !vf.classList.contains('idle');
-    if (show && !tcTimer) { tcDraw(); tcTimer = setInterval(tcDraw, 40); }
-    else if (!show && tcTimer) { clearInterval(tcTimer); tcTimer = null; }
-  }
-  // the hero word only takes focus once a reader has reached it (same timing as its fill)
-  let heroPhase = 0; // 0: full frame, 1: "referrals", 2: "Get a free rewrite"
-  // once "referrals" has filled and its underline has drawn, hold the full frame 0.5s, then pull focus onto it
-  if (heroMark) heroMark.addEventListener('markstart', e => {
-    const t1 = reduce ? 0 : (e.detail.end + 0.5) * 1000;
-    setTimeout(() => { heroPhase = Math.max(heroPhase, 1); kick(); }, t1);
-    setTimeout(() => { heroPhase = 2; kick(); }, t1 + 1800);
-  }, { once: true });
-  if (!heroMark) heroPhase = 2;
-  const frame = () => {
-    const m = small() ? 12 : 24, top = small() ? 92 : 104;
-    return { x: m, y: top, w: innerWidth - m * 2, h: innerHeight - top - m };
-  };
-  const vfLogo = $('#giant');
-  // hovering a booking button pulls the frame onto it; leaving lets it glide back to where it was
-  let hoverEl = null;
-  if (fine) $$('[data-hoverframe]').forEach(b => {
-    b.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; hoverEl = b; if (b.closest('#nav')) vf.classList.add('top'); kick(); });
-    b.addEventListener('pointerleave', () => { if (hoverEl === b) { hoverEl = null; kick(); } });
-  });
-  // the box a keyword takes up: text extent for words, the element itself for a button
-  function rectOf(el) {
-    if (el.dataset.focus === 'text') { // width from the letters, height from the tight line box
-      const r = document.createRange(), dot = $('span', el); r.selectNodeContents(el);
-      if (dot) r.setEndBefore(dot); // the dot may be dodging the cursor: count its resting width, not where it is
-      const t = r.getBoundingClientRect(), e = el.getBoundingClientRect();
-      return { left: t.left, width: t.width + (dot ? dot.offsetWidth : 0), top: e.top, height: e.height };
-    }
-    return el.getBoundingClientRect();
-  }
-  function target() {
-    const mid = innerHeight * 0.5, band = innerHeight * 0.36;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 48;
-    let best = null, bestD = Infinity, bestEl = null;
-    if (hoverEl) { best = hoverEl.getBoundingClientRect(); bestEl = hoverEl; }
-    else if (atEnd) { best = rectOf(vfLogo); bestEl = vfLogo; }
-    else focusEls.forEach(el => {
-      if (el === heroMark && heroPhase !== 1) return;
-      if (el === heroBtn && heroPhase < 2) return;
-      if (el === vfLogo) return; // the logo is the last stop, held for the end of the page
-      const r = rectOf(el);
-      if (!r.width) return;
-      const d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < band && d < bestD) { best = r; bestD = d; bestEl = el; }
-    });
-    if (!best) return { box: frame(), focus: false };
-    let px, pt, pb;
-    if (bestEl === hoverEl || bestEl.dataset.focus === 'box') { px = pt = pb = small() ? 8 : 12; }
-    else if (bestEl === vfLogo) { const em = parseFloat(getComputedStyle(vfLogo).fontSize); px = em * 0.05; pt = em * 0.02; pb = em * 0.02; }
-    else { const em = parseFloat(getComputedStyle(bestEl).fontSize); px = em * 0.22; pt = em * 0.06; pb = bestEl.dataset.mark ? em * 0.34 : em * 0.16; }
-    return { box: { x: best.left - px, y: best.top - pt, w: best.width + px * 2, h: best.height + pt + pb }, focus: true };
-  }
-  // start as a small box in the middle, like a camera powering on, then open out to the full frame
-  const f0 = frame();
-  let cur = { x: f0.x + f0.w * 0.35, y: f0.y + f0.h * 0.35, w: f0.w * 0.3, h: f0.h * 0.3 };
-  const vel = { x: 0, y: 0, w: 0, h: 0 };
-  let vfRaf = null, lastFrame = 0, started = false, lastActive = performance.now(), amp = 0;
-  let lastArm = -1;
-  const BREATHE = 6000, FADE = 2000; // breathe for 6 s after the last scroll or mouse move, then ease to still over 2 s
-  function place(b, focus) {
-    const arm = focus ? Math.max(12, Math.min(34, b.h * 0.3)) : (small() ? 28 : 48);
-    if (arm !== lastArm) { vf.style.setProperty('--arm', arm + 'px'); lastArm = arm; }
-    corners[0].style.transform = `translate3d(${b.x}px,${b.y}px,0)`;
-    corners[1].style.transform = `translate3d(${b.x + b.w - arm}px,${b.y}px,0)`;
-    corners[2].style.transform = `translate3d(${b.x}px,${b.y + b.h - arm}px,0)`;
-    corners[3].style.transform = `translate3d(${b.x + b.w - arm}px,${b.y + b.h - arm}px,0)`;
-    lbls.rec.style.transform = `translate3d(${b.x + arm + 14}px,${b.y + 12}px,0)`;
-    lbls.tc.style.transform = `translate3d(${b.x + b.w - arm - 14 - lbls.tc.offsetWidth}px,${b.y + 12}px,0)`;
-    lbls.meta.style.transform = `translate3d(${b.x + arm + 14}px,${b.y + b.h - 25}px,0)`;
-  }
-  // a soft spring: settles with a slight overshoot, so each lock-on reads as a focus pull
-  const K = 150, D = 19;
-  function vfLoop(now) {
-    const dt = Math.min(0.034, lastFrame ? (now - lastFrame) / 1000 : 0.016); lastFrame = now;
-    const t = target();
-    if (vf.classList.contains('focus') !== t.focus) { vf.classList.toggle('focus', t.focus); tcSync(); }
-    const want = t.focus || reduce ? 0 : Math.max(0, Math.min(1, 1 - (now - lastActive - BREATHE) / FADE));
-    if (t.focus || reduce) amp = 0; // a framed keyword never breathes
-    else { amp += (want - amp) * Math.min(1, dt * 4); if (amp < 0.005 && !want) amp = 0; } // eases back in when activity resumes
-    if (amp) { // full frame breathes a few pixels, like a lens hunting for focus
-      const br = Math.sin(now / 900) * (small() ? 3 : 6) * amp;
-      t.box = { x: t.box.x + br, y: t.box.y + br, w: t.box.w - br * 2, h: t.box.h - br * 2 };
-    }
-    let moving = amp > 0 || want > 0;
-    for (const key of ['x', 'y', 'w', 'h']) {
-      if (reduce) { cur[key] = t.box[key]; continue; }
-      const d = t.box[key] - cur[key];
-      vel[key] += (d * K - vel[key] * D) * dt;
-      cur[key] += vel[key] * dt;
-      if (Math.abs(d) > 0.3 || Math.abs(vel[key]) > 0.3) moving = true;
-      else { cur[key] = t.box[key]; vel[key] = 0; }
-    }
-    place(cur, t.focus);
-    if (moving) vfRaf = requestAnimationFrame(vfLoop);
-    else {
-      vfRaf = null; lastFrame = 0; if (!hoverEl) vf.classList.remove('top');
-      // nothing has moved for 8 s: the camera pauses (timecode holds, REC stops blinking) so an idle tab does no work
-      if (!t.focus) { vf.classList.add('idle'); tcSync(); }
-    }
-  }
-  function kick() {
-    lastActive = performance.now();
-    if (vf.classList.contains('idle')) { vf.classList.remove('idle'); tcSync(); }
-    if (started && !vfRaf && !document.hidden) vfRaf = requestAnimationFrame(vfLoop);
-  }
-  place(cur, false);
-  setTimeout(() => { started = true; vf.classList.add('on'); kick(); }, 150);
-  setTimeout(() => { vf.classList.add('live'); tcSync(); }, 900);
-  addEventListener('resize', () => { kick(); tcSync(); }, { passive: true });
-  if (fine) addEventListener('pointermove', e => { if (e.pointerType !== 'touch') kick(); }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && vfRaf) { cancelAnimationFrame(vfRaf); vfRaf = null; lastFrame = 0; }
-    tcSync(); if (!document.hidden) kick();
-  });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(kick);
-  kick();
-
-  /* ── One scroll handler, throttled to frames ── */
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      onScrollNav(); activeSection(); updateSteps(); kick();
-      if (!reduce) {
-        const now = performance.now(), dy = scrollY - lastY, dt = Math.max(16, now - lastT);
-        const v = dy / dt; // px per ms
-        skewTarget = Math.max(-8, Math.min(8, -v * 6));
-        if (!raf) { giant.style.willChange = logo.style.willChange = 'transform'; raf = requestAnimationFrame(tiltLoop); }
-        lastY = scrollY; lastT = now;
-      }
-      ticking = false;
-    });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { activeSection(); layoutRail(); updateSteps(); current && movePill(current, true); }, { passive: true });
-  onScroll();
-})();
-</script>
-<script src="lenis.min.js" defer></script>
-<script>
-addEventListener('DOMContentLoaded', () => {
-  if (!window.Lenis || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const lenis = window.__lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
-  let id = 0;
-  const tick = t => { lenis.raf(t); id = lenis.animate.isRunning ? requestAnimationFrame(tick) : 0; };
-  // restart from a zero time step, so the first frame after a pause doesn't jump straight to the target
-  const wake = () => { if (!id) { lenis.time = 0; id = requestAnimationFrame(tick); } };
-  addEventListener('wheel', wake, { passive: true });
-  const scrollTo = lenis.scrollTo.bind(lenis);
-  lenis.scrollTo = (...a) => { scrollTo(...a); wake(); };
-});
-</script>
-<script>
-/* "Get a free rewrite": on a laptop, let the visitor pick Gmail, Outlook or their mail app; on a phone, open the mail app straight away */
-(() => {
-  const TO = 'hello@ferrohq.com', SUBJ = 'Free rewrite';
-  const BODY = "Hi Samarth,\n\nHere's the cold email we send now:\n\n[paste it here]\n\nStudio name:\nWebsite:\n";
-  const e = encodeURIComponent;
-  const links = {
-    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${e(SUBJ)}&body=${e(BODY)}`,
-    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${TO}&subject=${e(SUBJ)}&body=${e(BODY)}`,
-    app: `mailto:${TO}?subject=${e(SUBJ)}&body=${e(BODY)}`
-  };
-  if (!matchMedia('(pointer: fine)').matches) return; // phones: the plain mailto link opens their mail app
-  const pick = document.createElement('div');
-  pick.className = 'mailpick'; pick.id = 'mailpick';
-  pick.setAttribute('role', 'menu'); pick.setAttribute('aria-label', 'Email us your current cold email');
-  pick.innerHTML = `<p aria-hidden="true">Email us your current cold email</p>
-    <a role="menuitem" href="${links.gmail}" target="_blank" rel="noopener">Open in Gmail<span class="sr-only"> (opens in a new tab)</span></a>
-    <a role="menuitem" href="${links.outlook}" target="_blank" rel="noopener">Open in Outlook<span class="sr-only"> (opens in a new tab)</span></a>
-    <a role="menuitem" href="${links.app}">Use my mail app</a>
-    <button type="button" role="menuitem" data-copy>Copy ${TO}</button>`;
-  document.body.appendChild(pick);
-  const items = [...pick.querySelectorAll('[role="menuitem"]')], copyBtn = pick.querySelector('[data-copy]');
-  const COPY = 'Copy ' + TO;
-  let owner = null, openY = 0, copyTimer = 0, parkTimer = 0;
-  const close = (refocus) => {
-    if (!owner) return;
-    const b = owner;
-    pick.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); owner = null;
-    clearTimeout(copyTimer); copyBtn.textContent = COPY;
-    // once it has faded out, park it at the top-left so a hidden menu can't widen the page (e.g. after a resize)
-    clearTimeout(parkTimer); parkTimer = setTimeout(() => { if (!owner) { pick.style.left = '0px'; pick.style.top = '0px'; } }, 300);
-    if (refocus) b.focus({ preventScroll: true });
-  };
-  const open = (btn, focusLast) => {
-    clearTimeout(parkTimer);
-    owner = btn; btn.setAttribute('aria-expanded', 'true');
-    const r = btn.getBoundingClientRect(), w = Math.max(240, r.width);
-    pick.style.minWidth = w + 'px';
-    pick.style.left = Math.max(scrollX + 16, Math.min(r.left + scrollX, scrollX + innerWidth - w - 16)) + 'px';
-    // open below the button, or above it when there isn't room below
-    const h = pick.offsetHeight, below = innerHeight - r.bottom, above = r.top;
-    const up = below < h + 16 && above > below;
-    pick.style.top = (up ? r.top + scrollY - h - 8 : r.bottom + scrollY + 8) + 'px';
-    pick.style.transformOrigin = up ? 'bottom' : 'top';
-    openY = scrollY;
-    pick.classList.add('open');
-    items[focusLast ? items.length - 1 : 0].focus({ preventScroll: true });
-  };
-  document.querySelectorAll('[data-rewrite]').forEach(btn => {
-    btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mailpick');
-    btn.addEventListener('click', ev => {
-      ev.preventDefault();
-      if (owner === btn) return close();
-      if (owner) close();
-      open(btn);
-    });
-    // keyboard: Space / Arrow Down open on the first item, Arrow Up on the last (Enter already clicks)
-    btn.addEventListener('keydown', ev => {
-      if (ev.key === ' ' || ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (owner !== btn) { if (owner) close(); open(btn, ev.key === 'ArrowUp'); } }
-    });
-  });
-  pick.addEventListener('keydown', ev => {
-    const i = items.indexOf(document.activeElement);
-    const to = k => { ev.preventDefault(); items[(k + items.length) % items.length].focus(); };
-    if (ev.key === 'ArrowDown') to(i + 1);
-    else if (ev.key === 'ArrowUp') to(i - 1);
-    else if (ev.key === 'Home') to(0);
-    else if (ev.key === 'End') to(items.length - 1);
-    else if (ev.key === 'Tab') close(true); // focus goes back to the button, then Tab carries on from there
-  });
-  // copy the address; if the browser won't allow it, show the address so it can be copied by hand
-  const fallbackCopy = () => {
-    const t = document.createElement('textarea'); t.value = TO; t.setAttribute('readonly', '');
-    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
-    t.remove(); copyBtn.focus({ preventScroll: true }); return ok;
-  };
-  const copied = ok => {
-    copyBtn.textContent = ok ? 'Copied ' + TO : 'Email us at ' + TO;
-    clearTimeout(copyTimer);
-    if (ok) copyTimer = setTimeout(() => close(true), 1200);
-  };
-  pick.addEventListener('click', ev => {
-    if (ev.target.closest('[data-copy]')) {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(TO).then(() => copied(true), () => copied(fallbackCopy()));
-      else copied(fallbackCopy());
-      return;
-    }
-    if (ev.target.closest('a')) close();
-  });
-  document.addEventListener('click', ev => { if (owner && !pick.contains(ev.target) && !owner.contains(ev.target)) close(); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && owner) close(true); });
-  // close only once the page has really moved, so a smooth scroll still settling doesn't shut it straight away
-  addEventListener('scroll', () => owner && Math.abs(scrollY - openY) > 60 && close(), { passive: true });
-  addEventListener('resize', () => close());
-})();
-</script>
-<script>
-/* In-page links scroll smoothly without putting #top, #about etc. in the address bar */
-(() => {
-  const OFFSET = 104;
-  const go = (id, smooth) => {
-    const el = id === 'top' ? null : document.getElementById(id);
-    if (id !== 'top' && !el) return false;
-    const y = el ? Math.max(0, el.getBoundingClientRect().top + scrollY - OFFSET) : 0;
-    if (window.__lenis && smooth) window.__lenis.scrollTo(y);
-    else scrollTo({ top: y, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-    if (el && id === 'main') { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
-    return true;
-  };
-  const dec = h => { try { return decodeURIComponent(h); } catch (e) { return h; } };
-  const clean = () => { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); };
-  document.addEventListener('click', ev => {
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    const a = ev.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = dec(a.getAttribute('href').slice(1));
-    if (!id) return;
-    if (go(id, true)) { ev.preventDefault(); clean(); }
-  });
-  // an old link with a hash still lands on its section, then the hash is removed
-  if (location.hash) {
-    const id = dec(location.hash.slice(1));
-    addEventListener('load', () => { go(id, false); clean(); }, { once: true });
-  }
-})();
-</script>
+<script src="logo.js?v=30" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="film.js?v=30" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
