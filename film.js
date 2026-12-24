@@ -128,17 +128,17 @@ function layout() {
   L.env = [W / 2 - ew / 2, P ? H * .24 : Math.max(H * .135, tall ? nh + 52 : 0), ew, eh];
   setV('--ex', L.env[0]); setV('--ey', L.env[1]); setV('--ew', ew); setV('--eh', eh);
   const spec = {};
-  H1GAP = P || H < 540 ? .4 : .95;
+  const gap0 = P || H < 540 ? .4 : .95; H1GAP = gap0 / 2; // the headline's two sentences sit half as far apart as before; type size and the circle stay where gap0 puts them
   for (const k in HEADS) {
     const [q, m, mp] = HEADS[k], el = $(q), lines = (P && el.dataset.plines || el.dataset.lines).split('|');
-    const cut = k === 'h3' || k === 'c3', lead = cut ? LEAD : TLEAD, tail = cut ? 0 : .27; let mh = (P ? mp : !tall && k === 'h1' ? .49 : !tall && k === 'h2' ? .27 : m) * H * (cut ? 1 : 1.08); if (k === 'h1' && !P && H >= 540) mh *= (4.78 + H1GAP) / 5.08; if (k === 'h5') mh = eh * (P ? .56 : .62);
-    const wide = Math.max(...lines.map(l => units(l, cut))), size = Math.min(el.clientWidth / wide, mh / (1 + (lines.length - 1) * lead + (k === 'h1' ? H1GAP : 0)));
+    const cut = k === 'h3' || k === 'c3', lead = cut ? LEAD : TLEAD, tail = cut ? 0 : .27; let mh = (P ? mp : !tall && k === 'h1' ? .49 : !tall && k === 'h2' ? .27 : m) * H * (cut ? 1 : 1.08); if (k === 'h1' && !P && H >= 540) mh *= (4.78 + gap0) / 5.08; if (k === 'h5') mh = eh * (P ? .56 : .62);
+    const wide = Math.max(...lines.map(l => units(l, cut))), size = Math.min(el.clientWidth / wide, mh / (1 + (lines.length - 1) * lead + (k === 'h1' ? gap0 : 0)));
     const h = size * (1 + tail + (lines.length - 1) * lead + (k === 'h1' ? H1GAP : 0)); el.style.height = h + 'px'; spec[k] = [el, lines, size, cut, wide];
     if (/^[hab]/.test(k)) setV('--h' + k[1], h);
   }
   for (const k in spec) { const [el, lines, size, cut, wide] = spec[k], r = el.getBoundingClientRect(); heads[k] = setLines(lines, r.left, r.top, size, cut, k === 'h1' ? H1GAP : 0); heads[k].box = [r.left, r.top, wide * size, r.height]; }
   // 1: the giant full stop after EMAILS
-  const b = heads.h1.box, bottom = b[1] + b[3];
+  const b0 = heads.h1.box, b = [b0[0], b0[1], b0[2], b0[3] + (gap0 - H1GAP) * heads.h1.size], bottom = b[1] + b[3]; // measured as if the old gap were there, so the circle doesn't move
   if (P) { const top = $('.s1 .acts').getBoundingClientRect().top, r = Math.min(W / 2 - pad, (top - bottom - 48) / 2); L.disc = [W / 2, (bottom + top) / 2, r]; }
   else if (tall) { // sized against the taller headline there used to be, then taken down 8%
     const r = .92 * Math.min((W - pad - b[0] - b[2] - 40) / 2, H * .345, (b[1] + .49 * 1.08 * H - nh - 40) / 2); L.disc = [W - pad - r, Math.max(nh + 40 + r, b[1] + b[3] / 2), r]; }
@@ -148,7 +148,7 @@ function layout() {
   const m2 = P ? W * .5 / 100 : Math.min(W * .3, H * .42) / 100, m3 = P ? Math.min(W * .86, H * .46) / 100 : Math.min(W * .44, H * .72) / 100;
   L.proj = [P ? pad * .6 : pad, H - 96 * m2 - (P ? 30 : tall ? Math.max(58, H * .072) : H * .035), m2];
   L.phone = [P ? (W - 100 * m3) / 2 : W * .055, P ? H - 98 * m3 - 28 : H * .56 - 60 * m3, m3];
-  const sy = Math.max(H * .36, $('.s2 .copy').getBoundingClientRect().bottom + 20); // the projected picture starts under the words
+  const sy = Math.max(H * .36, $('.s2 .cut').getBoundingClientRect().bottom + 20); // the projected picture starts under the headline (the small line is gone)
   L.screen = P ? [W * .2, sy, W * .8 - pad, H * .62 - sy] : [W * .47, H * .15, tall ? W * .53 - pad : W * .48, H * .565];
   const ew2 = (W - 2 * pad) / 2.1; // phone: the eye and its shadow (a tenth further right) sit inside the margins
   L.eye = P ? [W / 2 - ew2 * .05, H * .37, ew2, ew2 * .535] : tall ? [W / 2, H * .475, Math.min(W * .27, H * .45), Math.min(H * .175, W * .13)] : [W / 2, H * .455, Math.min(W * .29, H * .48), Math.min(H * .19, W * .14)];
@@ -584,7 +584,10 @@ function theme(t, save) {
 // once the film is up, a viewfinder focuses on the night mode button and lets go. Not for people who have already used it
 function offerNight() { let used = null; try { used = localStorage.getItem('theme'); } catch (e) {} if (!used) themeB.classList.add('lit'); }
 themeB.addEventListener('animationend', () => { themeB.classList.remove('lit'); });
-theme(root.dataset.theme || 'light'); themeB.onclick = () => { themeB.classList.remove('lit'); theme(LIGHT ? 'dark' : 'light', true); paint(); kick(); };
+theme(root.dataset.theme || 'light');
+// switching modes cuts like the film does: a hard slanted wipe (style.css, mode-wipe). The canvas is redrawn inside the swap so the wipe reveals the new mode's film. Instant where motion is off or the browser has no view transitions
+const swapTheme = () => { theme(LIGHT ? 'dark' : 'light', true); paint(); kick(); };
+themeB.onclick = () => { themeB.classList.remove('lit'); if (document.startViewTransition && !calm.matches) { root.classList.add('wiping'); document.startViewTransition(swapTheme).finished.finally(() => root.classList.remove('wiping')); } else swapTheme(); };
 layout(); sizeW = W; sizeH = H;
 const hash = location.hash.slice(1); if (hash in JUMP) { history.replaceState(null, '', location.pathname); requestAnimationFrame(() => go(JUMP[hash])); }
 else if (scrollY < 40 && !calm.matches) opening = 0;

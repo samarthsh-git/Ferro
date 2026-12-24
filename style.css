@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .js .s1 .btn.b2{background:var(--night);color:var(--white)}
 .js .s1 .btn:hover{background:var(--ox);border-color:var(--white);color:var(--white)}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
+.s1 .acts .less{display:none}
 
 /* ---------- without JavaScript: plain posters, one after another ---------- */
 .cut{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(44px,8vw,110px);line-height:1;letter-spacing:-.02em}
@@ -295,7 +296,7 @@ html,body{background:var(--stage)}
 @media (prefers-reduced-motion:reduce){.hint svg{animation:none!important}}
 @media (max-width:820px) and (max-aspect-ratio:85/100){
   .js .hint{display:flex;left:0;right:0;justify-content:center;bottom:8px;min-height:44px}.hint span{display:none}.hint svg{height:30px}
-  .js .s1 .acts{bottom:60px}.s1 .acts .more{display:none}
+  .js .s1 .acts{bottom:60px}.s1 .acts .more{display:none}.s1 .acts .less{display:inline}
 }
 /* the mouse pointer is a viewfinder */
 #cur{position:fixed;left:0;top:0;width:54px;height:42px;z-index:20;pointer-events:none;opacity:0;color:#f2f1ed;--l:11px;--w:2px;
@@ -328,3 +329,9 @@ html:not(.js) #theme{display:none}
 /* phone credits: everything must end above the big logo */
 @media (max-width:820px) and (max-aspect-ratio:85/100){.js .roll{top:calc(var(--navh) + 4.5vh)}.roll dl{gap:10px}.roll dl div{grid-template-columns:1fr 10em}.roll>p{font-size:15px;line-height:1.4;margin-top:22px}}
 @media (max-width:820px) and (max-height:640px) and (max-aspect-ratio:85/100){.js .roll{top:calc(var(--navh) + 8px)}.roll dl{gap:3px}.roll dl div{font-size:15px}.roll>p{font-size:13.5px;margin-top:10px}}
+/* day/night switch: the new mode cuts in with the film's hard slanted wipe, right to left, 0.6 s (same edge as sheet() in film.js) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:mode-wipe .6s cubic-bezier(.65,0,.35,1) both}
+@keyframes mode-wipe{from{clip-path:polygon(calc(100% + 44vmin) 0,calc(100% + 66vmin) 0,calc(100% + 66vmin) 100%,calc(100% + 22vmin) 100%)}to{clip-path:polygon(-22vmin 0,calc(100% + 66vmin) 0,calc(100% + 66vmin) 100%,-44vmin 100%)}}
+.wiping .btn{transition:none} /* no soft colour fade on buttons inside the hard wipe */
+@media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
