@@ -115,7 +115,7 @@ html:not(.js) .s{color:var(--night)}html:not(.js) .roll dt{color:var(--night)}ht
 .c3 .copy{margin-top:12px}
 /* 9 offer */
 .js .s9 .cut{position:absolute;left:var(--pad);top:var(--top);width:min(50vw,900px)}
-.js .offer{position:absolute;right:var(--pad);bottom:9vh;width:min(32vw,440px);display:grid;gap:22px}
+.js .offer{position:absolute;right:var(--pad);bottom:9vh;width:clamp(264px,32vw,440px);display:grid;gap:22px}
 .s9 .addr{font-weight:700;font-size:21px}
 /* 10 end credits */
 .s10{color:var(--white)}
@@ -335,3 +335,16 @@ html:not(.js) #theme{display:none}
 @keyframes mode-wipe{from{clip-path:polygon(calc(100% + 44vmin) 0,calc(100% + 66vmin) 0,calc(100% + 66vmin) 100%,calc(100% + 22vmin) 100%)}to{clip-path:polygon(-22vmin 0,calc(100% + 66vmin) 0,calc(100% + 66vmin) 100%,-44vmin 100%)}}
 .wiping .btn{transition:none} /* no soft colour fade on buttons inside the hard wipe */
 @media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
+/* short laptop windows: the credits move up so the last line clears the big logo */
+@media (min-aspect-ratio:85/100) and (min-height:541px) and (max-height:600px){.js .roll{top:calc(var(--navh) + 16px)}}
+/* narrow windows that are not phone-shaped: the arrow drops under the two buttons, as it does on phones */
+@media (max-width:660px) and (min-aspect-ratio:85/100) and (min-height:541px){
+  .js .hint{left:0;right:0;justify-content:center;bottom:8px;min-height:44px}.hint span{display:none}.hint svg{height:30px}
+  .js .s1 .acts{bottom:60px}
+}
+@media (max-width:520px) and (max-height:540px) and (min-aspect-ratio:85/100){.js .hint{display:none}}
+/* keyboard focus stays visible on the first "Book a call" and on the dot at night */
+.js .s1 .btn:focus-visible{outline-color:var(--on)}
+[data-theme=dark] #dot:focus-visible{outline-color:#f2f1ed;box-shadow:0 0 0 4px #100e0e}
+/* without this the wide-screen grid shows the empty, hidden notes block */
+#after[hidden]{display:none}

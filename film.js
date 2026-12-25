@@ -546,7 +546,8 @@ const stopAll = () => { hurryUp(); tween = null; stopPlay(); };
 addEventListener('scroll', () => { hurryUp(); kick(); }, {passive:true});
 // grain: one small noise tile, drawn once, never moves
 { const k = document.createElement('canvas'); k.width = k.height = 160; const x = k.getContext('2d'), d = x.createImageData(160, 160); for (let i = 0; i < d.data.length; i += 4) { const v = rnd(i * .37) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); $('#grain').style.backgroundImage = `url(${k.toDataURL()})`; }
-['wheel', 'touchstart'].forEach(e => addEventListener(e, stopAll, {passive:true}));
+// a touch on Pause is left to its click, or the click would start the film again
+['wheel', 'touchstart'].forEach(e => addEventListener(e, ev => { if (e === 'wheel' || !playB.contains(ev.target)) stopAll(); }, {passive:true}));
 addEventListener('pointerdown', hurryUp);
 addEventListener('pointermove', e => { if (e.pointerType === 'touch' || calm.matches || T < 3.3 || T > 5.3) return; const v = Math.hypot(W, H) * .35, x = e.clientX - L.eye[0], y = e.clientY - L.eye[1], d = Math.hypot(x, y) || 1, k = Math.min(1, d / v); look.tx = x / d * k; look.ty = y / d * k; kick(); }, {passive:true});
 document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Then it goes quiet…' : TITLE; if (document.hidden) { stopPlay(); cancelAnimationFrame(raf); raf = 0; } else kick(); });
